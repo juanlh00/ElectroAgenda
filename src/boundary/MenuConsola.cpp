@@ -1,0 +1,455 @@
+/**
+ * @file MenuConsola.cpp
+ * @brief Implementación de las pantallas de la consola.
+ *
+ * Los textos visibles se escriben sin tildes para que se lean bien en cualquier
+ * terminal de Windows o Linux, independientemente de su codificación.
+ */
+#include "electroagenda/boundary/MenuConsola.h"
+
+#include <algorithm>
+#include <cstdint>
+#include <exception>
+#include <iomanip>
+#include <iostream>
+#include <optional>
+
+#include "electroagenda/boundary/FormatoConsola.h"
+#include "electroagenda/entity/ErrorDeNegocio.h"
+
+namespace electroagenda {
+
+namespace {
+
+/** @brief Opciones del menú principal (evita números mágicos en el switch). */
+enum class OpcionMenu : std::uint8_t {
+    SALIR = 0,
+    REGISTRAR_EQUIPO = 1,
+    VER_INVENTARIO = 2,
+    PROGRAMAR_TAREA = 3,
+    PANEL_ALERTAS = 4,
+    REGISTRAR_SERVICIO = 5,
+    HISTORIAL = 6,
+    DAR_DE_BAJA = 7,
+};
+
+constexpr int kOpcionMinima = static_cast<int>(OpcionMenu::SALIR);
+constexpr int kOpcionMaxima = static_cast<int>(OpcionMenu::DAR_DE_BAJA);
+constexpr int kCodigoMaximo = 999999;
+constexpr int kRegistrarTecnicoNuevo = -1;
+constexpr int kSinTecnico = 0;
+constexpr char kSalirDelAcceso[] = "0";
+
+}  // namespace
+
+MenuConsola::MenuConsola(AutenticacionController& autenticacion, InventarioController& inventario,
+                         MantenimientoController& mantenimiento, AlertaController& alertas)
+    : autenticacion(autenticacion), inventario(inventario), mantenimiento(mantenimiento), alertas(alertas) {}
+
+// ----------------------------------------------------------------------------- ciclo principal
+
+void MenuConsola::ejecutar() {
+    std::cout << "================================================================\n"
+              << "  ELECTROAGENDA - Mantenimiento preventivo de electrodomesticos\n"
+              << "  Sprint 1 - Nucleo funcional del MVP\n"
+              << "================================================================\n";
+    try {
+        while (true) {
+            if (!autenticacion.sesionVigente()) {
+                if (!pantallaAcceso()) {
+                    break;
+                }
+                mostrarResumenAlertas();
+            }
+            const int opcion = mostrarMenuPrincipal();
+            if (!autenticacion.sesionVigente()) {
+                std::cout << "\n[!] La sesion expiro tras " << AutenticacionController::MINUTOS_INACTIVIDAD
+                          << " minutos de inactividad. Inicie sesion de nuevo.\n";
+                continue;
+            }
+            autenticacion.registrarActividad();
+            if (opcion == static_cast<int>(OpcionMenu::SALIR)) {
+                autenticacion.cerrarSesion();
+                std::cout << "\nSesion cerrada. Hasta pronto.\n";
+                break;
+            }
+            ejecutarOpcion(opcion);
+            autenticacion.registrarActividad();
+        }
+    } catch (const FinDeEntrada&) {
+        std::cout << "\n\nEntrada finalizada. ElectroAgenda se cierra de forma segura.\n";
+    }
+}
+
+int MenuConsola::mostrarMenuPrincipal() {
+    formato::titulo(std::cout, "MENU PRINCIPAL - Sesion: " + autenticacion.getPropietarioActivo().getNombre());
+    std::cout << "  1. Registrar electrodomestico\n"
+              << "  2. Ver inventario\n"
+              << "  3. Programar tarea de mantenimiento\n"
+              << "  4. Consultar panel de alertas\n"
+              << "  5. Registrar servicio tecnico\n"
+              << "  6. Consultar historial de un equipo\n"
+              << "  7. Dar de baja un electrodomestico\n"
+              << "  0. Cerrar sesion y salir\n";
+    return lector.leerEntero("Seleccione una opcion", kOpcionMinima, kOpcionMaxima);
+}
+
+void MenuConsola::ejecutarOpcion(int opcion) {
+    try {
+        switch (static_cast<OpcionMenu>(opcion)) {
+            case OpcionMenu::REGISTRAR_EQUIPO:
+                pantallaRegistrarEquipo();
+                break;
+            case OpcionMenu::VER_INVENTARIO:
+                pantallaInventario();
+                break;
+            case OpcionMenu::PROGRAMAR_TAREA:
+                pantallaProgramarTarea(0);
+                break;
+            case OpcionMenu::PANEL_ALERTAS:
+                pantallaPanelAlertas();
+                break;
+            case OpcionMenu::REGISTRAR_SERVICIO:
+                pantallaRegistrarServicio();
+                break;
+            case OpcionMenu::HISTORIAL:
+                pantallaHistorial();
+                break;
+            case OpcionMenu::DAR_DE_BAJA:
+                pantallaDarDeBaja();
+                break;
+            case OpcionMenu::SALIR:
+                break;
+        }
+    } catch (const ErrorDeNegocio& error) {
+        std::cout << "\n[!] No se pudo completar la operacion: " << error.what() << "\n";
+    } catch (const FinDeEntrada&) {
+        throw;  // Se maneja en ejecutar().
+    } catch (const std::exception& error) {
+        std::cout << "\n[!] Error inesperado: " << error.what() << "\n";
+    }
+}
+
+// ----------------------------------------------------------------------------- CU-01 Iniciar sesion
+
+bool MenuConsola::pantallaAcceso() {
+    if (!autenticacion.existeCuenta()) {
+        formato::titulo(std::cout, "PRIMER USO: CREAR LA CUENTA DEL PROPIETARIO");
+        pantallaCrearCuenta();
+    }
+    formato::titulo(std::cout, "INICIAR SESION");
+    while (true) {
+        const std::string usuario = lector.leerTexto("Usuario (0 para salir)", true);
+        if (usuario == kSalirDelAcceso) {
+            return false;
+        }
+        const std::string contrasena = lector.leerTexto("Contrasena", true);
+        switch (autenticacion.iniciarSesion(usuario, contrasena)) {
+            case ResultadoAcceso::EXITOSO:
+                std::cout << "\n[OK] Bienvenido(a), " << autenticacion.getPropietarioActivo().getNombre() << ".\n";
+                return true;
+            case ResultadoAcceso::CREDENCIALES_INVALIDAS:
+                std::cout << "  [!] Usuario o contrasena incorrectos. Intentos restantes: "
+                          << autenticacion.intentosRestantes() << "\n";
+                break;
+            case ResultadoAcceso::ACCESO_BLOQUEADO:
+                std::cout << "  [!] Acceso bloqueado por " << AutenticacionController::MAX_INTENTOS
+                          << " intentos fallidos. Espere " << autenticacion.segundosDeBloqueoRestantes()
+                          << " segundos.\n";
+                break;
+        }
+    }
+}
+
+void MenuConsola::pantallaCrearCuenta() {
+    while (true) {
+        const std::string nombre = lector.leerTexto("Nombre completo", true);
+        const std::string usuario = lector.leerTexto("Usuario (4 a 20 letras o numeros)", true);
+        const std::string contrasena = lector.leerTexto("Contrasena (minimo 8 caracteres, letras y numeros)", true);
+        const std::string confirmacion = lector.leerTexto("Repita la contrasena", true);
+        if (contrasena != confirmacion) {
+            std::cout << "  [!] Las contrasenas no coinciden. Intente de nuevo.\n";
+            continue;
+        }
+        try {
+            autenticacion.crearCuenta(nombre, usuario, contrasena);
+            std::cout << "[OK] Cuenta creada. La contrasena se guardo cifrada (SHA-256 con sal).\n";
+            return;
+        } catch (const ErrorDeNegocio& error) {
+            std::cout << "  [!] " << error.what() << "\n";
+        }
+    }
+}
+
+void MenuConsola::mostrarResumenAlertas() {
+    const PanelAlertas panel = alertas.generarPanel(Fecha::hoy());
+    const int vencidas = panel.contar(EstadoTarea::VENCIDA);
+    const int proximas = panel.contar(EstadoTarea::PROXIMA);
+    if (vencidas + proximas == 0) {
+        std::cout << "  No tiene alertas pendientes.\n";
+        return;
+    }
+    std::cout << "  Tiene " << vencidas << " alerta(s) vencida(s) y " << proximas
+              << " proxima(s). Revise la opcion 4.\n";
+}
+
+// ----------------------------------------------------------------------------- CU-02 Registrar electrodomestico
+
+void MenuConsola::pantallaRegistrarEquipo() {
+    formato::titulo(std::cout, "REGISTRAR ELECTRODOMESTICO");
+    const std::string tipo = seleccionarTipoEquipo();
+    const std::string marca = lector.leerTexto("Marca", true);
+    const std::string modelo = lector.leerTexto("Modelo (opcional)", false);
+    const std::string serie = lector.leerTexto("Numero de serie (opcional)", false);
+    const std::string ubicacion = lector.leerTexto("Ubicacion en la vivienda (opcional)", false);
+    const Fecha fechaCompra = lector.leerFecha("Fecha de compra");
+    const std::optional<Fecha> garantia = lector.leerFechaOpcional("Vencimiento de la garantia");
+
+    const int idEquipo =
+        inventario.registrarElectrodomestico(tipo, marca, modelo, serie, ubicacion, fechaCompra, garantia);
+    std::cout << "\n[OK] Electrodomestico registrado con el codigo #" << idEquipo << ".\n";
+    if (lector.confirmar("Desea programar sus tareas de mantenimiento ahora?")) {
+        pantallaProgramarTarea(idEquipo);
+    }
+}
+
+std::string MenuConsola::seleccionarTipoEquipo() {
+    const auto tipos = inventario.listarTiposSugeridos();
+    for (std::size_t i = 0; i < tipos.size(); ++i) {
+        std::cout << "  " << (i + 1) << ". " << tipos[i] << "\n";
+    }
+    const int opcionOtro = static_cast<int>(tipos.size()) + 1;
+    std::cout << "  " << opcionOtro << ". Otro tipo\n";
+    const int opcion = lector.leerEntero("Tipo de electrodomestico", 1, opcionOtro);
+    if (opcion == opcionOtro) {
+        return lector.leerTexto("Escriba el tipo", true);
+    }
+    return tipos[static_cast<std::size_t>(opcion - 1)];
+}
+
+void MenuConsola::pantallaInventario() {
+    formato::titulo(std::cout, "INVENTARIO DE ELECTRODOMESTICOS ACTIVOS");
+    const auto activos = inventario.listarActivos();
+    if (activos.empty()) {
+        std::cout << "  No hay electrodomesticos registrados.\n";
+        return;
+    }
+    std::cout << "  " << std::left << std::setw(5) << "Cod" << std::setw(20) << "Tipo" << std::setw(24)
+              << "Marca / modelo" << std::setw(16) << "Ubicacion" << std::setw(8) << "Tareas" << "Garantia hasta\n";
+    for (const auto& equipo : activos) {
+        const auto& garantia = equipo.getGarantia();
+        std::cout << "  " << std::left << std::setw(5) << equipo.getId() << std::setw(20)
+                  << formato::recortar(equipo.getTipo(), 19) << std::setw(24)
+                  << formato::recortar(equipo.getMarca() + " " + equipo.getModelo(), 23) << std::setw(16)
+                  << formato::recortar(equipo.getUbicacion(), 15) << std::setw(8) << equipo.getTareas().size()
+                  << (garantia ? garantia->getFechaVencimiento().aTexto() : "Sin garantia") << "\n";
+    }
+}
+
+int MenuConsola::seleccionarEquipo() {
+    const auto activos = inventario.listarActivos();
+    if (activos.empty()) {
+        throw ErrorDeNegocio("No hay electrodomesticos activos. Registre uno primero (opcion 1).");
+    }
+    std::cout << "  Electrodomesticos activos:\n";
+    for (const auto& equipo : activos) {
+        std::cout << "    " << equipo.descripcionCorta() << "\n";
+    }
+    return lector.leerEntero("Codigo del electrodomestico", 1, kCodigoMaximo);
+}
+
+// ----------------------------------------------------------------------------- CU-03 Programar tarea
+
+void MenuConsola::pantallaProgramarTarea(int idEquipo) {
+    formato::titulo(std::cout, "PROGRAMAR TAREA DE MANTENIMIENTO");
+    if (idEquipo == 0) {
+        idEquipo = seleccionarEquipo();
+    }
+    const Electrodomestico equipo = inventario.obtenerEquipo(idEquipo);
+    std::cout << "  Equipo: " << equipo.descripcionCorta() << "\n";
+    do {
+        programarUnaTarea(idEquipo, equipo);
+        autenticacion.registrarActividad();
+    } while (lector.confirmar("Programar otra tarea para este equipo?"));
+}
+
+void MenuConsola::programarUnaTarea(int idEquipo, const Electrodomestico& equipo) {
+    const auto sugerencias = mantenimiento.sugerirTareas(idEquipo);
+    int eleccion = 0;
+    if (!sugerencias.empty()) {
+        std::cout << "  Tareas sugeridas para " << equipo.getTipo() << ":\n";
+        for (std::size_t i = 0; i < sugerencias.size(); ++i) {
+            std::cout << "    " << (i + 1) << ". " << sugerencias[i].getNombre() << " (cada "
+                      << sugerencias[i].getFrecuenciaDias() << " dias)\n";
+        }
+        std::cout << "    0. Crear una tarea personalizada\n";
+        eleccion = lector.leerEntero("Opcion", 0, static_cast<int>(sugerencias.size()));
+    }
+    std::string nombre;
+    int frecuencia = 0;
+    if (eleccion > 0) {  // <<extend>> Aplicar tarea sugerida
+        const PlantillaTarea& plantilla = sugerencias[static_cast<std::size_t>(eleccion - 1)];
+        nombre = plantilla.getNombre();
+        frecuencia = plantilla.getFrecuenciaDias();
+    } else {
+        nombre = lector.leerTexto("Nombre de la tarea", true);
+        frecuencia = lector.leerEntero("Frecuencia en dias (1 a 3650)", 1, TareaMantenimiento::FRECUENCIA_MAXIMA);
+    }
+    const Fecha ultimo = lector.leerFechaConValorPorDefecto("Fecha del ultimo mantenimiento", equipo.getFechaCompra());
+    try {
+        const TareaMantenimiento tarea = mantenimiento.programarTarea(idEquipo, nombre, frecuencia, ultimo);
+        std::cout << "[OK] Tarea programada. Proximo mantenimiento: " << tarea.calcularProximaFecha().aTexto() << " ("
+                  << aTexto(tarea.obtenerEstado(Fecha::hoy())) << ").\n";
+    } catch (const ErrorDeNegocio& error) {
+        std::cout << "  [!] " << error.what() << "\n";
+    }
+}
+
+// ----------------------------------------------------------------------------- CU-04 Panel de alertas
+
+void MenuConsola::pantallaPanelAlertas() {
+    const Fecha hoy = Fecha::hoy();
+    formato::titulo(std::cout, "PANEL DE ALERTAS - " + hoy.aTexto());
+    const PanelAlertas panel = alertas.generarPanel(hoy);
+    std::cout << "  Vencidas: " << panel.contar(EstadoTarea::VENCIDA)
+              << "   |   Proximas: " << panel.contar(EstadoTarea::PROXIMA)
+              << "   |   Tareas al dia: " << panel.getTareasAlDia() << "\n\n";
+    if (panel.estaVacio()) {
+        std::cout << "  No hay alertas: todos los mantenimientos estan al dia.\n";
+        return;
+    }
+    for (const auto& alerta : panel.getAlertas()) {
+        std::cout << "  " << std::left << std::setw(10) << ("[" + aTexto(alerta->getNivel()) + "]")
+                  << alerta->getEquipo().descripcionCorta() << "\n"
+                  << "            " << alerta->getMensaje() << " - fecha limite " << alerta->getFechaObjetivo().aTexto()
+                  << "\n";
+    }
+}
+
+// ----------------------------------------------------------------------------- CU-05 Registrar servicio
+
+void MenuConsola::pantallaRegistrarServicio() {
+    formato::titulo(std::cout, "REGISTRAR SERVICIO TECNICO");
+    const int idEquipo = seleccionarEquipo();
+    const Electrodomestico equipo = inventario.obtenerEquipo(idEquipo);
+    const Fecha hoy = Fecha::hoy();
+    std::cout << "  Plan de mantenimiento de " << equipo.descripcionCorta() << ":\n";
+    formato::tablaTareas(std::cout, equipo, hoy);
+
+    const Fecha fecha = lector.leerFechaConValorPorDefecto("Fecha del servicio", hoy);
+    const int opcionTipo = lector.leerEntero("Tipo de servicio (1 = preventivo, 2 = correctivo)", 1, 2);
+    const TipoServicio tipo = opcionTipo == 1 ? TipoServicio::PREVENTIVO : TipoServicio::CORRECTIVO;
+    const int idTarea = seleccionarTareaCumplida(equipo, tipo);
+    const std::string descripcion = lector.leerTexto("Descripcion del trabajo realizado", true);
+    const double costo = lector.leerDecimal("Costo en pesos", 0.0);
+    const int idTecnico = seleccionarTecnico();
+
+    const RegistroServicio servicio =
+        mantenimiento.registrarServicio(idEquipo, fecha, tipo, descripcion, costo, idTarea, idTecnico);
+    std::cout << "\n[OK] Servicio #" << servicio.getId() << " registrado (" << aTexto(servicio.getTipo()) << ", "
+              << formato::moneda(servicio.getCosto()) << ").\n";
+    if (!servicio.cumpleTarea()) {
+        return;
+    }
+    const Electrodomestico actualizado = inventario.obtenerEquipo(idEquipo);
+    if (const TareaMantenimiento* tarea = actualizado.buscarTarea(servicio.getIdTarea()); tarea != nullptr) {
+        std::cout << "     Plan actualizado: proximo \"" << tarea->getNombre() << "\" el "
+                  << tarea->calcularProximaFecha().aTexto() << " (" << aTexto(tarea->obtenerEstado(hoy)) << ").\n";
+    }
+}
+
+int MenuConsola::seleccionarTareaCumplida(const Electrodomestico& equipo, TipoServicio tipo) {
+    if (tipo != TipoServicio::PREVENTIVO || equipo.getTareas().empty()) {
+        return RegistroServicio::SIN_TAREA;
+    }
+    return lector.leerEntero("Codigo de la tarea que cumple (0 = ninguna)", RegistroServicio::SIN_TAREA, kCodigoMaximo);
+}
+
+int MenuConsola::seleccionarTecnico() {
+    const auto tecnicos = mantenimiento.listarTecnicos();
+    std::cout << "  Tecnicos registrados:\n";
+    if (tecnicos.empty()) {
+        std::cout << "    (ninguno)\n";
+    }
+    int codigoMaximo = kSinTecnico;
+    for (const auto& tecnico : tecnicos) {
+        std::cout << "    " << tecnico->getId() << ". " << tecnico->describir() << "\n";
+        codigoMaximo = std::max(codigoMaximo, tecnico->getId());
+    }
+    const int opcion = lector.leerEntero("Codigo del tecnico (0 = sin tecnico, -1 = registrar uno nuevo)",
+                                         kRegistrarTecnicoNuevo, codigoMaximo);
+    if (opcion != kRegistrarTecnicoNuevo) {
+        return opcion;
+    }
+    // <<extend>> Registrar tecnico nuevo
+    const std::string nombre = lector.leerTexto("Nombre del tecnico o empresa", true);
+    const std::string telefono = lector.leerTexto("Telefono (opcional)", false);
+    const auto tecnico = mantenimiento.registrarTecnico(nombre, telefono);
+    std::cout << "  [OK] Tecnico registrado con el codigo " << tecnico->getId() << ".\n";
+    return tecnico->getId();
+}
+
+// ----------------------------------------------------------------------------- CU-06 Historial
+
+void MenuConsola::pantallaHistorial() {
+    formato::titulo(std::cout, "HISTORIAL DEL ELECTRODOMESTICO");
+    const int idEquipo = seleccionarEquipo();
+    const Electrodomestico equipo = mantenimiento.consultarHistorial(idEquipo);
+    const Fecha hoy = Fecha::hoy();
+    std::cout << "\n  " << equipo.descripcionCorta() << "\n"
+              << "  Serie: " << (equipo.getNumeroSerie().empty() ? "-" : equipo.getNumeroSerie())
+              << "   Compra: " << equipo.getFechaCompra().aTexto() << "   Estado: " << aTexto(equipo.getEstado())
+              << "\n";
+    if (const auto& garantia = equipo.getGarantia(); garantia.has_value()) {
+        std::cout << "  Garantia: hasta " << garantia->getFechaVencimiento().aTexto();
+        if (garantia->estaVigente(hoy)) {
+            std::cout << " (vigente, " << garantia->diasRestantes(hoy) << " dias restantes)\n";
+        } else {
+            std::cout << " (vencida)\n";
+        }
+    } else {
+        std::cout << "  Garantia: no registrada\n";
+    }
+    std::cout << "\n  Plan de mantenimiento:\n";
+    formato::tablaTareas(std::cout, equipo, hoy);
+    mostrarCostos(equipo);
+}
+
+void MenuConsola::mostrarCostos(const Electrodomestico& equipo) {
+    std::cout << "\n  Servicios realizados:\n";
+    if (equipo.getServicios().empty()) {
+        std::cout << "  (Sin servicios registrados)\n";
+        return;
+    }
+    double costoPreventivo = 0.0;
+    double costoCorrectivo = 0.0;
+    std::cout << "  " << std::left << std::setw(12) << "Fecha" << std::setw(12) << "Tipo" << std::setw(42)
+              << "Descripcion" << std::setw(22) << "Tecnico" << "Costo\n";
+    for (const auto& servicio : equipo.getServicios()) {
+        (servicio.esPreventivo() ? costoPreventivo : costoCorrectivo) += servicio.getCosto();
+        const auto& tecnico = servicio.getTecnico();
+        std::cout << "  " << std::left << std::setw(12) << servicio.getFecha().aTexto() << std::setw(12)
+                  << aTexto(servicio.getTipo()) << std::setw(42) << formato::recortar(servicio.getDescripcion(), 41)
+                  << std::setw(22) << formato::recortar(tecnico ? tecnico->getNombre() : "-", 21)
+                  << formato::moneda(servicio.getCosto()) << "\n";
+    }
+    std::cout << "\n  Costo preventivo: " << formato::moneda(costoPreventivo)
+              << "   Costo correctivo: " << formato::moneda(costoCorrectivo)
+              << "   Total: " << formato::moneda(equipo.calcularCostoTotal()) << "\n";
+}
+
+// ----------------------------------------------------------------------------- CU-07 Dar de baja
+
+void MenuConsola::pantallaDarDeBaja() {
+    formato::titulo(std::cout, "DAR DE BAJA UN ELECTRODOMESTICO");
+    const int idEquipo = seleccionarEquipo();
+    const Electrodomestico equipo = inventario.obtenerEquipo(idEquipo);
+    if (!lector.confirmar("Confirma dar de baja " + equipo.descripcionCorta() + "?")) {
+        std::cout << "  Operacion cancelada.\n";
+        return;
+    }
+    inventario.darDeBaja(idEquipo);
+    std::cout << "[OK] El equipo fue dado de baja. Su historial se conserva.\n";
+}
+
+}  // namespace electroagenda
