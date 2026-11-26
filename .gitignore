@@ -1,0 +1,19 @@
+# Compilación
+build/
+bin/
+*.o
+*.obj
+*.exe
+compile_commands.json
+
+# Datos generados al ejecutar la aplicación
+datos/
+datos_demo/
+
+# Documentación generada por Doxygen
+docs/api/
+
+# Editores
+.vscode/
+.idea/
+*.swp

@@ -1,0 +1,25 @@
+# Formato del código de ElectroAgenda (basado en Google C++ Style Guide).
+# Aplicar con:  clang-format -i include/electroagenda/*/*.h src/*/*.cpp src/main.cpp tests/*.cpp tests/*/*.h
+---
+Language: Cpp
+BasedOnStyle: Google
+Standard: c++17
+IndentWidth: 4
+ColumnLimit: 120
+AccessModifierOffset: -4
+AllowShortFunctionsOnASingleLine: Inline
+AllowShortIfStatementsOnASingleLine: Never
+AllowShortLoopsOnASingleLine: false
+AllowShortBlocksOnASingleLine: Never
+DerivePointerAlignment: false
+PointerAlignment: Left
+IncludeBlocks: Regroup
+IncludeCategories:
+  # 1. Encabezados de la biblioteca estándar de C y C++.
+  - Regex: '^<.*>'
+    Priority: 1
+  # 2. Encabezados del proyecto.
+  - Regex: '^".*"'
+    Priority: 2
+SortIncludes: CaseSensitive
+SpacesBeforeTrailingComments: 2
