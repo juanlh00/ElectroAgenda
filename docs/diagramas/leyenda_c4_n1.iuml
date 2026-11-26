@@ -1,0 +1,10 @@
+skinparam legendFontColor #222222
+skinparam legendBackgroundColor #FFFFFF
+skinparam legendBorderColor #BBBBBB
+skinparam legendFontSize 12
+legend right
+|<back:#08427B>     </back>| Persona (usuario del sistema) |
+|<back:#686868>     </back>| Persona externa |
+|<back:#1168BD>     </back>| Sistema de software del proyecto |
+|<back:#999999>     </back>| Sistema externo |
+endlegend

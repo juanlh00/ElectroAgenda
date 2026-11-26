@@ -1,0 +1,495 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" height="1817.2917px" preserveAspectRatio="none" style="width:1381px;height:1817px;background:#FFFFFF;" version="1.1" viewBox="0 0 1381 1817" width="1381.875px" zoomAndPan="magnify"><defs><filter height="1" id="b12vtq57d2xxtp0" width="1" x="0" y="0"><feFlood flood-color="#08427B" result="flood"/><feComposite in="SourceGraphic" in2="flood" operator="over"/></filter><filter height="1" id="b12vtq57d2xxtp1" width="1" x="0" y="0"><feFlood flood-color="#686868" result="flood"/><feComposite in="SourceGraphic" in2="flood" operator="over"/></filter><filter height="1" id="b12vtq57d2xxtp2" width="1" x="0" y="0"><feFlood flood-color="#1168BD" result="flood"/><feComposite in="SourceGraphic" in2="flood" operator="over"/></filter><filter height="1" id="b12vtq57d2xxtp3" width="1" x="0" y="0"><feFlood flood-color="#999999" result="flood"/><feComposite in="SourceGraphic" in2="flood" operator="over"/></filter></defs><g><!--MD5=[8bb76d1f3c4c6ea418b990cbd2991f3e]
+entity propietario--><g id="elem_propietario"><rect fill="#08427B" height="394.2965" rx="5.7292" ry="5.7292" style="stroke:#073B6F;stroke-width:1.1458333333333333;" width="495" x="20.625" y="16.0417"/><image height="110" width="110" x="213.125" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAIAAADYYG7QAAACNElEQVR4Xu2YoY6DQBCGT/YReIR7BWwdhgfgHoAEjVtFkD0khjTIYkgQNRgSahuqUA0JqkgqKmrvxCaX3s4uzC7HlUvuz68adubLdHaH5WW1JovyC/zpuZ4EZLjxdn8squZ0vpzOl7SsSZS/vr3DJ/FWBHKC7Hq7fwhUVI1uh3AVxtJAmumfzhcWgScS5XD5qOWANNMfKAzUZneAQYYtB4SszaOcIINxBiwBRKKczYaTZvowmshYIM302TxobfdHGFBkLJATZGweGcGAImOBiqphk8jIcGMYk2sskNTmgsIfAVggNoOk8Pv/zwK1Xc8mkRH+NMICpWXNJpHRzzf1lG1/vd1hQJGxQFM2Gr6B5ICWNTqoFY5Hy0tgnAHLAWmmL7Xd8Ofhl+WAqJF1kq0NtQrQak0sLxkoVVrWUn3zaEUgat0OSZSnZV1UTVE12/3RCTJlFOpJQHP4zwK9vr1bXkKifLM7bHaH0VuO5SX0SSfIDDfG/4/jQCTKuf3bdj1tGsONdTvU7dBwYxLloj1YVA1mog0BGW6sPC5EKqpmuFpCIOVBMaq26weu23ygKbMdo+vtLqoTB0i3QzbADCqqBqbmA4m68sfFnS0s0O+Uh6rt+nGg7f7IrptTsLtZIO6RM5/gyz8LxK6YWfDt9hvQlC8KakrLellAcPP/A33X4oBGemjKbVBN8FrCAs09Vh/FHbEs0GpNNrsDu3QGtV3Pfe3kANFmMtzY8pKZzEUZAnqiFwf0CWbsoALTscK7AAAAAElFTkSuQmCC" y="38.9583"/><text fill="#FFFFFF" font-family="&quot;DejaVu Sans&quot;" font-size="36.6667" font-weight="bold" lengthAdjust="spacing" textLength="378.125" x="79.0625" y="184.4792">Propietario del hogar</text><text fill="#FFFFFF" font-family="&quot;DejaVu Sans&quot;" font-size="32.0833" lengthAdjust="spacing" textLength="9.1667" x="263.5417" y="224.4043"> </text><text fill="#FFFFFF" font-family="&quot;DejaVu Sans&quot;" font-size="32.0833" lengthAdjust="spacing" textLength="183.3333" x="176.4583" y="263.2239">Registra sus</text><text fill="#FFFFFF" font-family="&quot;DejaVu Sans&quot;" font-size="32.0833" lengthAdjust="spacing" textLength="440" x="43.5417" y="302.0435">electrodomésticos, programa</text><text fill="#FFFFFF" font-family="&quot;DejaVu Sans&quot;" font-size="32.0833" lengthAdjust="spacing" textLength="380.4167" x="73.3333" y="340.863">mantenimientos, consulta</text><text fill="#FFFFFF" font-family="&quot;DejaVu Sans&quot;" font-size="32.0833" lengthAdjust="spacing" textLength="401.0417" x="67.6042" y="379.6826">alertas y registra servicios.</text></g><!--MD5=[e5f9e875bb6bd75ea357ca3320ad813e]
+entity tecnico--><g id="elem_tecnico"><rect fill="#686868" height="394.2965" rx="5.7292" ry="5.7292" style="stroke:#8A8A8A;stroke-width:1.1458333333333333;" width="497.2917" x="871.9792" y="16.0417"/><image height="110" width="110" x="1065.625" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAIAAADYYG7QAAAB5ElEQVR4Xu2YsY7DIAxA73MzM2dm9szM7DkzM7Pnzszsd1KQTqkDiU3KNZXujVWwn1yDQ76mm/HFf3g3l4QAIIRARI+VGCMizvPMn9PQKeS9zzl/NyAiay1fI0MtZIx5PB5coQYi8sUCdELGmIPC7FmWhYc4QyckrM0W7z2PcohCCBF5NhnGGB6rjVTIGMPziAkh8HBtpELee55HAw/XRipERDyJBgDgERtIhVSba4/8CJAK8QxK5Pv/Y4VSSjyJBvlpJBWKMfIkGl7f1Fe2fc6Zh2sjFbqy0eQNpBO61+godByPzjke5RCdkDFGtd3k5+EvOqGCsE7a2hR6hKZpcs4dlCrGqOqbLZ1CBWstIsYYaSWE4L3vVilcEhrBxwrN8+ycQ8Rl5fSW45wrT3rvAUD+P54LIWK1f1NKpWkAwK4AACK29iARSSbakRAAdI+LFkR0XK2mUPegOCWldHDdrgtdme0Scs6tOlWErLU8wACIiCdeqQi1uvLlVGcLF/qb8hRSSix7RSiEwNeNZN/dXKh65Ixj//LPhfiKwezfbp+ErnxR6CPGuBV4v9B+8/8LPXM7oZMeunIb7GN/LeFCo8fqluqI5ULTNC3LwpcOIKVUfe2sCJVmAgA3jKpKoS70Rm4n9ANbRegxOcCY4wAAAABJRU5ErkJggg==" y="38.9583"/><text fill="#FFFFFF" font-family="&quot;DejaVu Sans&quot;" font-size="36.6667" font-weight="bold" lengthAdjust="spacing" textLength="352.9167" x="944.1667" y="184.4792">Técnico de servicio</text><text fill="#FFFFFF" font-family="&quot;DejaVu Sans&quot;" font-size="32.0833" lengthAdjust="spacing" textLength="9.1667" x="1116.0417" y="224.4043"> </text><text fill="#FFFFFF" font-family="&quot;DejaVu Sans&quot;" font-size="32.0833" lengthAdjust="spacing" textLength="430.8333" x="905.2083" y="263.2239">Realiza los mantenimientos e</text><text fill="#FFFFFF" font-family="&quot;DejaVu Sans&quot;" font-size="32.0833" lengthAdjust="spacing" textLength="352.9167" x="939.5833" y="302.0435">informa al propietario el</text><text fill="#FFFFFF" font-family="&quot;DejaVu Sans&quot;" font-size="32.0833" lengthAdjust="spacing" textLength="451.4583" x="894.8958" y="340.863">trabajo hecho, los repuestos y</text><text fill="#FFFFFF" font-family="&quot;DejaVu Sans&quot;" font-size="32.0833" lengthAdjust="spacing" textLength="126.0417" x="1057.6042" y="379.6826">el costo.</text></g><!--MD5=[d865abdc823df004c5a405ad7316e64e]
+entity electroagenda--><g id="elem_electroagenda"><rect fill="#1168BD" height="361.9356" rx="5.7292" ry="5.7292" style="stroke:#3C7FC0;stroke-width:1.1458333333333333;" width="495" x="20.625" y="685.2083"/><text fill="#FFFFFF" font-family="&quot;DejaVu Sans&quot;" font-size="36.6667" font-weight="bold" lengthAdjust="spacing" textLength="268.125" x="134.0625" y="743.6458">ElectroAgenda</text><text fill="#FFFFFF" font-family="&quot;DejaVu Sans&quot;" font-size="32.0833" lengthAdjust="spacing" textLength="9.1667" x="263.5417" y="783.571"> </text><text fill="#FFFFFF" font-family="&quot;DejaVu Sans&quot;" font-size="32.0833" lengthAdjust="spacing" textLength="373.5417" x="81.3542" y="822.3905">Aplicación de consola en</text><text fill="#FFFFFF" font-family="&quot;DejaVu Sans&quot;" font-size="32.0833" lengthAdjust="spacing" textLength="440" x="43.5417" y="861.2101">C++17. Controla el inventario,</text><text fill="#FFFFFF" font-family="&quot;DejaVu Sans&quot;" font-size="32.0833" lengthAdjust="spacing" textLength="375.8333" x="75.625" y="900.0297">el plan de mantenimiento</text><text fill="#FFFFFF" font-family="&quot;DejaVu Sans&quot;" font-size="32.0833" lengthAdjust="spacing" textLength="378.125" x="74.4792" y="938.8493">preventivo, las alertas de</text><text fill="#FFFFFF" font-family="&quot;DejaVu Sans&quot;" font-size="32.0833" lengthAdjust="spacing" textLength="414.7917" x="56.1458" y="977.6689">vencimiento y el historial de</text><text fill="#FFFFFF" font-family="&quot;DejaVu Sans&quot;" font-size="32.0833" lengthAdjust="spacing" textLength="139.7917" x="198.2292" y="1016.4884">servicios.</text></g><!--MD5=[cbf3ffb352d9865303b7d468db07b81d]
+entity so--><g id="elem_so"><rect fill="#999999" height="245.4769" rx="5.7292" ry="5.7292" style="stroke:#8A8A8A;stroke-width:1.1458333333333333;" width="504.1667" x="16.0417" y="1322.2917"/><text fill="#FFFFFF" font-family="&quot;DejaVu Sans&quot;" font-size="36.6667" font-weight="bold" lengthAdjust="spacing" textLength="327.7083" x="104.2708" y="1380.7292">Sistema operativo</text><text fill="#FFFFFF" font-family="&quot;DejaVu Sans&quot;" font-size="32.0833" lengthAdjust="spacing" textLength="9.1667" x="263.5417" y="1420.6543"> </text><text fill="#FFFFFF" font-family="&quot;DejaVu Sans&quot;" font-size="32.0833" lengthAdjust="spacing" textLength="412.5" x="61.875" y="1459.4739">Windows o Linux. Provee el</text><text fill="#FFFFFF" font-family="&quot;DejaVu Sans&quot;" font-size="32.0833" lengthAdjust="spacing" textLength="458.3333" x="38.9583" y="1498.2935">reloj del sistema (fecha actual)</text><text fill="#FFFFFF" font-family="&quot;DejaVu Sans&quot;" font-size="32.0833" lengthAdjust="spacing" textLength="446.875" x="44.6875" y="1537.113">y el sistema de archivos local.</text></g><!--MD5=[c011665c1ff86bba689f6879d71981a4]
+link propietario to electroagenda--><g id="link_propietario_electroagenda"><path d="M79.9104,410.5062 C66.2521,432.3917 54.4729,455.3542 45.8333,478.9583 C24.8646,536.3646 23.9708,559.3958 45.8333,616.4583 C52.6625,634.2646 61.4167,651.5667 71.4771,668.25 " fill="none" id="propietario-to-electroagenda" style="stroke:#666666;stroke-width:2.2916666666666665;"/><polygon fill="#666666" points="81.9729,684.7042,77.912,665.5499,66.3187,672.9431,81.9729,684.7042" style="stroke:#666666;stroke-width:2.2916666666666665;"/><text fill="#666666" font-family="&quot;DejaVu Sans&quot;" font-size="27.5" font-weight="bold" lengthAdjust="spacing" textLength="327.7083" x="48.125" y="507.8906">Registra equipos, tareas</text><text fill="#666666" font-family="&quot;DejaVu Sans&quot;" font-size="27.5" font-weight="bold" lengthAdjust="spacing" textLength="272.7083" x="75.625" y="541.1646">y servicios; consulta</text><text fill="#666666" font-family="&quot;DejaVu Sans&quot;" font-size="27.5" font-weight="bold" lengthAdjust="spacing" textLength="226.875" x="101.9792" y="574.4385">alertas e historial</text><text fill="#666666" font-family="&quot;DejaVu Sans&quot;" font-size="27.5" font-style="italic" lengthAdjust="spacing" textLength="254.375" x="88.2292" y="607.7124">[Teclado / terminal]</text></g><!--MD5=[3502bd0f40040ffe713d4e03ede22f16]
+reverse link propietario to electroagenda--><g id="link_propietario_electroagenda"><path d="M379.5917,428.6333 C385.3896,445.3625 390.3854,462.2521 394.1667,478.9583 C407.6875,538.5646 408.4208,557.0354 394.1667,616.4583 C388.7125,639.1917 380.8062,662.2 371.5479,684.5667 " fill="none" id="propietario-backto-electroagenda" style="stroke:#666666;stroke-width:2.2916666666666665;"/><polygon fill="#666666" points="372.9917,410.5521,372.8198,430.1313,385.7362,425.4166,372.9917,410.5521" style="stroke:#666666;stroke-width:2.2916666666666665;"/><text fill="#666666" font-family="&quot;DejaVu Sans&quot;" font-size="27.5" font-weight="bold" lengthAdjust="spacing" textLength="323.125" x="405.625" y="525.0781">Muestra menús, alertas,</text><text fill="#666666" font-family="&quot;DejaVu Sans&quot;" font-size="27.5" font-weight="bold" lengthAdjust="spacing" textLength="224.5833" x="458.3333" y="558.3521">planes e historial</text><text fill="#666666" font-family="&quot;DejaVu Sans&quot;" font-size="27.5" font-style="italic" lengthAdjust="spacing" textLength="245.2083" x="448.0208" y="591.626">[Salida de consola]</text></g><!--MD5=[f27ee9a3d5490987b77dec6fa6e06c5a]
+reverse link propietario to tecnico--><g id="link_propietario_tecnico"><path d="M534.3708,213.125 C642.0563,213.125 765.6687,213.125 871.5437,213.125 " fill="none" id="propietario-backto-tecnico" style="stroke:#666666;stroke-width:2.2916666666666665;"/><polygon fill="#666666" points="515.8542,213.125,534.1875,220,534.1875,206.25,515.8542,213.125" style="stroke:#666666;stroke-width:2.2916666666666665;"/><text fill="#666666" font-family="&quot;DejaVu Sans&quot;" font-size="27.5" font-weight="bold" lengthAdjust="spacing" textLength="245.2083" x="567.7604" y="132.0573">Informa el servicio</text><text fill="#666666" font-family="&quot;DejaVu Sans&quot;" font-size="27.5" font-weight="bold" lengthAdjust="spacing" textLength="265.8333" x="560.8854" y="165.3312">realizado y su costo</text><text fill="#666666" font-family="&quot;DejaVu Sans&quot;" font-size="27.5" font-style="italic" lengthAdjust="spacing" textLength="272.7083" x="557.4479" y="198.6051">[Presencial / factura]</text></g><!--MD5=[6f616e67c2c03a3a17f2804ce70b9aa6]
+link electroagenda to so--><g id="link_electroagenda_so"><path d="M268.125,1047.8188 C268.125,1129.9979 268.125,1225.9729 268.125,1302.7208 " fill="none" id="electroagenda-to-so" style="stroke:#666666;stroke-width:2.2916666666666665;"/><polygon fill="#666666" points="268.125,1321.7875,275,1303.4542,261.25,1303.4542,268.125,1321.7875" style="stroke:#666666;stroke-width:2.2916666666666665;"/><text fill="#666666" font-family="&quot;DejaVu Sans&quot;" font-size="27.5" font-weight="bold" lengthAdjust="spacing" textLength="325.4167" x="270.4167" y="1144.974">Consulta la fecha actual;</text><text fill="#666666" font-family="&quot;DejaVu Sans&quot;" font-size="27.5" font-weight="bold" lengthAdjust="spacing" textLength="224.5833" x="320.8333" y="1178.2479">lee y escribe sus</text><text fill="#666666" font-family="&quot;DejaVu Sans&quot;" font-size="27.5" font-weight="bold" lengthAdjust="spacing" textLength="238.3333" x="317.3958" y="1211.5218">archivos de datos</text><text fill="#666666" font-family="&quot;DejaVu Sans&quot;" font-size="27.5" font-style="italic" lengthAdjust="spacing" textLength="327.7083" x="272.7083" y="1244.7957">[&lt;ctime&gt;, std::filesystem]</text></g><rect fill="#FFFFFF" height="165.179" id="_legend" rx="17.1875" ry="17.1875" style="stroke:#BBBBBB;stroke-width:2.2916666666666665;" width="506.4583" x="816.9792" y="1606.7269"/><text fill="#222222" filter="url(#b12vtq57d2xxtp0)" font-family="&quot;DejaVu Sans&quot;" font-size="27.5" lengthAdjust="spacing" textLength="34.375" x="828.4375" y="1649.4092">     </text><text fill="#222222" font-family="&quot;DejaVu Sans&quot;" font-size="27.5" lengthAdjust="spacing" textLength="382.7083" x="869.6875" y="1649.4092">Persona (usuario del sistema)</text><text fill="#222222" filter="url(#b12vtq57d2xxtp1)" font-family="&quot;DejaVu Sans&quot;" font-size="27.5" lengthAdjust="spacing" textLength="34.375" x="828.4375" y="1682.6831">     </text><text fill="#222222" font-family="&quot;DejaVu Sans&quot;" font-size="27.5" lengthAdjust="spacing" textLength="215.4167" x="869.6875" y="1682.6831">Persona externa</text><text fill="#222222" filter="url(#b12vtq57d2xxtp2)" font-family="&quot;DejaVu Sans&quot;" font-size="27.5" lengthAdjust="spacing" textLength="34.375" x="828.4375" y="1715.957">     </text><text fill="#222222" font-family="&quot;DejaVu Sans&quot;" font-size="27.5" lengthAdjust="spacing" textLength="435.4167" x="869.6875" y="1715.957">Sistema de software del proyecto</text><text fill="#222222" filter="url(#b12vtq57d2xxtp3)" font-family="&quot;DejaVu Sans&quot;" font-size="27.5" lengthAdjust="spacing" textLength="34.375" x="828.4375" y="1749.231">     </text><text fill="#222222" font-family="&quot;DejaVu Sans&quot;" font-size="27.5" lengthAdjust="spacing" textLength="213.125" x="869.6875" y="1749.231">Sistema externo</text><line style="stroke:#222222;stroke-width:2.2916666666666665;" x1="828.4375" x2="1311.9792" y1="1622.7686" y2="1622.7686"/><line style="stroke:#222222;stroke-width:2.2916666666666665;" x1="828.4375" x2="1311.9792" y1="1656.0425" y2="1656.0425"/><line style="stroke:#222222;stroke-width:2.2916666666666665;" x1="828.4375" x2="1311.9792" y1="1689.3164" y2="1689.3164"/><line style="stroke:#222222;stroke-width:2.2916666666666665;" x1="828.4375" x2="1311.9792" y1="1722.5903" y2="1722.5903"/><line style="stroke:#222222;stroke-width:2.2916666666666665;" x1="828.4375" x2="1311.9792" y1="1755.8643" y2="1755.8643"/><line style="stroke:#222222;stroke-width:2.2916666666666665;" x1="828.4375" x2="828.4375" y1="1622.7686" y2="1755.8643"/><line style="stroke:#222222;stroke-width:2.2916666666666665;" x1="862.8125" x2="862.8125" y1="1622.7686" y2="1755.8643"/><line style="stroke:#222222;stroke-width:2.2916666666666665;" x1="1311.9792" x2="1311.9792" y1="1622.7686" y2="1755.8643"/><!--MD5=[41f723ee4b73369fa26638569288ba72]
+@startuml fig2_c4_contexto
+!include <C4/C4_Context>
+skinparam dpi 220
+skinparam defaultFontName "DejaVu Sans"
+LAYOUT_TOP_DOWN()
+HIDE_STEREOTYPE()
+
+Person(propietario, "Propietario del hogar", "Registra sus electrodomésticos, programa mantenimientos, consulta alertas y registra servicios.")
+Person_Ext(tecnico, "Técnico de servicio", "Realiza los mantenimientos e informa al propietario el trabajo hecho, los repuestos y el costo.")
+System(electroagenda, "ElectroAgenda", "Aplicación de consola en C++17. Controla el inventario, el plan de mantenimiento preventivo, las alertas de vencimiento y el historial de servicios.")
+System_Ext(so, "Sistema operativo", "Windows o Linux. Provee el reloj del sistema (fecha actual) y el sistema de archivos local.")
+
+Rel(propietario, electroagenda, "Registra equipos, tareas y servicios; consulta alertas e historial", "Teclado / terminal")
+Rel_Back(propietario, electroagenda, "Muestra menús, alertas, planes e historial", "Salida de consola")
+Rel_L(tecnico, propietario, "Informa el servicio realizado y su costo", "Presencial / factura")
+Rel(electroagenda, so, "Consulta la fecha actual; lee y escribe sus archivos de datos", "<ctime>, std::filesystem")
+!include leyenda_c4_n1.iuml
+@enduml
+
+@startuml fig2_c4_contexto
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+skinparam defaultTextAlignment center
+
+skinparam wrapWidth 200
+skinparam maxMessageSize 150
+
+skinparam LegendBorderColor transparent
+skinparam LegendBackgroundColor transparent
+skinparam LegendFontColor #FFFFFF
+
+skinparam shadowing<<legendArea>> false
+skinparam rectangle<<legendArea>> {
+    backgroundcolor #00000000
+    bordercolor #00000000
+}
+
+skinparam rectangle {
+    StereotypeFontSize 12
+    shadowing false
+}
+
+skinparam database {
+    StereotypeFontSize 12
+    shadowing false
+}
+
+skinparam queue {
+    StereotypeFontSize 12
+    shadowing false
+}
+
+skinparam arrow {
+    Color #666666
+    FontColor #666666
+    FontSize 12
+}
+
+skinparam actor {
+    StereotypeFontSize 12
+    shadowing false
+    style awesome
+}
+
+skinparam person {
+    StereotypeFontSize 12
+    shadowing false
+}
+
+skinparam package {
+    StereotypeFontSize 6
+    StereotypeFontColor transparent
+    FontStyle plain
+    BackgroundColor transparent
+}
+
+skinparam rectangle<<boundary>> {
+    Shadowing false
+    StereotypeFontSize 6
+    StereotypeFontColor transparent
+    FontColor #444444
+    BorderColor #444444
+    BackgroundColor transparent
+    BorderStyle dashed
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+skinparam rectangle<<person>> {
+    StereotypeFontColor #FFFFFF
+    FontColor #FFFFFF
+    BackgroundColor #08427B
+    BorderColor #073B6F
+}
+skinparam database<<person>> {
+    StereotypeFontColor #FFFFFF
+    FontColor #FFFFFF
+    BackgroundColor #08427B
+    BorderColor #073B6F
+}
+skinparam queue<<person>> {
+    StereotypeFontColor #FFFFFF
+    FontColor #FFFFFF
+    BackgroundColor #08427B
+    BorderColor #073B6F
+}
+skinparam actor<<person>> {
+    StereotypeFontColor #08427B
+    FontColor #08427B
+    BackgroundColor #08427B
+    BorderColor #073B6F
+}
+skinparam person<<person>> {
+    StereotypeFontColor #FFFFFF
+    FontColor #FFFFFF
+    BackgroundColor #08427B
+    BorderColor #073B6F
+}
+
+
+skinparam rectangle<<external_person>> {
+    StereotypeFontColor #FFFFFF
+    FontColor #FFFFFF
+    BackgroundColor #686868
+    BorderColor #8A8A8A
+}
+skinparam database<<external_person>> {
+    StereotypeFontColor #FFFFFF
+    FontColor #FFFFFF
+    BackgroundColor #686868
+    BorderColor #8A8A8A
+}
+skinparam queue<<external_person>> {
+    StereotypeFontColor #FFFFFF
+    FontColor #FFFFFF
+    BackgroundColor #686868
+    BorderColor #8A8A8A
+}
+skinparam actor<<external_person>> {
+    StereotypeFontColor #686868
+    FontColor #686868
+    BackgroundColor #686868
+    BorderColor #8A8A8A
+}
+skinparam person<<external_person>> {
+    StereotypeFontColor #FFFFFF
+    FontColor #FFFFFF
+    BackgroundColor #686868
+    BorderColor #8A8A8A
+}
+
+
+skinparam rectangle<<system>> {
+    StereotypeFontColor #FFFFFF
+    FontColor #FFFFFF
+    BackgroundColor #1168BD
+    BorderColor #3C7FC0
+}
+skinparam database<<system>> {
+    StereotypeFontColor #FFFFFF
+    FontColor #FFFFFF
+    BackgroundColor #1168BD
+    BorderColor #3C7FC0
+}
+skinparam queue<<system>> {
+    StereotypeFontColor #FFFFFF
+    FontColor #FFFFFF
+    BackgroundColor #1168BD
+    BorderColor #3C7FC0
+}
+skinparam actor<<system>> {
+    StereotypeFontColor #1168BD
+    FontColor #1168BD
+    BackgroundColor #1168BD
+    BorderColor #3C7FC0
+}
+skinparam person<<system>> {
+    StereotypeFontColor #FFFFFF
+    FontColor #FFFFFF
+    BackgroundColor #1168BD
+    BorderColor #3C7FC0
+}
+
+
+skinparam rectangle<<external_system>> {
+    StereotypeFontColor #FFFFFF
+    FontColor #FFFFFF
+    BackgroundColor #999999
+    BorderColor #8A8A8A
+}
+skinparam database<<external_system>> {
+    StereotypeFontColor #FFFFFF
+    FontColor #FFFFFF
+    BackgroundColor #999999
+    BorderColor #8A8A8A
+}
+skinparam queue<<external_system>> {
+    StereotypeFontColor #FFFFFF
+    FontColor #FFFFFF
+    BackgroundColor #999999
+    BorderColor #8A8A8A
+}
+skinparam actor<<external_system>> {
+    StereotypeFontColor #999999
+    FontColor #999999
+    BackgroundColor #999999
+    BorderColor #8A8A8A
+}
+skinparam person<<external_system>> {
+    StereotypeFontColor #FFFFFF
+    FontColor #FFFFFF
+    BackgroundColor #999999
+    BorderColor #8A8A8A
+}
+
+
+
+
+
+sprite $person [48x48/16] {
+000000000000000000000000000000000000000000000000
+000000000000000000000000000000000000000000000000
+0000000000000000000049BCCA7200000000000000000000
+0000000000000000006EFFFFFFFFB3000000000000000000
+00000000000000001CFFFFFFFFFFFF700000000000000000
+0000000000000001EFFFFFFFFFFFFFF80000000000000000
+000000000000000CFFFFFFFFFFFFFFFF6000000000000000
+000000000000007FFFFFFFFFFFFFFFFFF100000000000000
+00000000000001FFFFFFFFFFFFFFFFFFF900000000000000
+00000000000006FFFFFFFFFFFFFFFFFFFF00000000000000
+0000000000000BFFFFFFFFFFFFFFFFFFFF40000000000000
+0000000000000EFFFFFFFFFFFFFFFFFFFF70000000000000
+0000000000000FFFFFFFFFFFFFFFFFFFFF80000000000000
+0000000000000FFFFFFFFFFFFFFFFFFFFF80000000000000
+0000000000000DFFFFFFFFFFFFFFFFFFFF60000000000000
+0000000000000AFFFFFFFFFFFFFFFFFFFF40000000000000
+00000000000006FFFFFFFFFFFFFFFFFFFE00000000000000
+00000000000000EFFFFFFFFFFFFFFFFFF800000000000000
+000000000000007FFFFFFFFFFFFFFFFFF100000000000000
+000000000000000BFFFFFFFFFFFFFFFF5000000000000000
+0000000000000001DFFFFFFFFFFFFFF70000000000000000
+00000000000000000BFFFFFFFFFFFF500000000000000000
+0000000000000000005DFFFFFFFFA1000000000000000000
+0000000000000000000037ABB96100000000000000000000
+000000000000000000000000000000000000000000000000
+000000000000000000000000000000000000000000000000
+000000000000025788300000000005886410000000000000
+000000000007DFFFFFFD9643347BFFFFFFFB400000000000
+0000000004EFFFFFFFFFFFFFFFFFFFFFFFFFFB1000000000
+000000007FFFFFFFFFFFFFFFFFFFFFFFFFFFFFD200000000
+00000006FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFE10000000
+0000003FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFB0000000
+000000BFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF5000000
+000003FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFD000000
+000009FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF200000
+00000DFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF600000
+00000FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF800000
+00001FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFA00000
+00001FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFB00000
+00001FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFB00000
+00001FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFB00000
+00001FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFA00000
+00000EFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF700000
+000006FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFE100000
+0000008FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFD3000000
+000000014555555555555555555555555555555300000000
+000000000000000000000000000000000000000000000000
+000000000000000000000000000000000000000000000000
+}
+
+sprite $person2 [48x48/16] {
+0000000000000000000049BCCA7200000000000000000000
+0000000000000000006EFFFFFFFFB3000000000000000000
+00000000000000001CFFFFFFFFFFFF700000000000000000
+0000000000000001EFFFFFFFFFFFFFF80000000000000000
+000000000000000CFFFFFFFFFFFFFFFF6000000000000000
+000000000000007FFFFFFFFFFFFFFFFFF100000000000000
+00000000000001FFFFFFFFFFFFFFFFFFF900000000000000
+00000000000006FFFFFFFFFFFFFFFFFFFF00000000000000
+0000000000000BFFFFFFFFFFFFFFFFFFFF40000000000000
+0000000000000EFFFFFFFFFFFFFFFFFFFF70000000000000
+0000000000000FFFFFFFFFFFFFFFFFFFFF80000000000000
+0000000000000FFFFFFFFFFFFFFFFFFFFF80000000000000
+0000000000000DFFFFFFFFFFFFFFFFFFFF60000000000000
+0000000000000AFFFFFFFFFFFFFFFFFFFF40000000000000
+00000000000006FFFFFFFFFFFFFFFFFFFE00000000000000
+00000000000000EFFFFFFFFFFFFFFFFFF800000000000000
+000000000000007FFFFFFFFFFFFFFFFFF100000000000000
+000000000000000BFFFFFFFFFFFFFFFF5000000000000000
+0000000000000001DFFFFFFFFFFFFFF70000000000000000
+00000000000000000BFFFFFFFFFFFF500000000000000000
+0000000000000000005DFFFFFFFFA1000000000000000000
+0000000000000000000037ABB96100000000000000000000
+000000000002578888300000000005888864100000000000
+0000000007DFFFFFFFFD9643347BFFFFFFFFFB4000000000
+00000004EFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFB10000000
+0000007FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFD2000000
+000006FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFE100000
+00003FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFB00000
+0000BFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF50000
+0003FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFD0000
+0009FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF2000
+000DFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF6000
+000FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF8000
+001FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFB000
+001FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFB000
+001FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFB000
+001FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFA000
+000FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF8000
+000DFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF6000
+0009FFFFFFFF8FFFFFFFFFFFFFFFFFFFFFF8FFFFFFFF2000
+0003FFFFFFFF8FFFFFFFFFFFFFFFFFFFFFF8FFFFFFFD0000
+0000BFFFFFFF8FFFFFFFFFFFFFFFFFFFFFF8FFFFFFF50000
+00003FFFFFFF8FFFFFFFFFFFFFFFFFFFFFF8FFFFFFB00000
+000006FFFFFF8FFFFFFFFFFFFFFFFFFFFFF8FFFFFE100000
+0000007FFFFF8FFFFFFFFFFFFFFFFFFFFFF8FFFFD2000000
+00000004EFFF8FFFFFFFFFFFFFFFFFFFFFF8FFFB10000000
+0000000007DF8FFFFFFFFFFFFFFFFFFFFFF8FB4000000000
+000000000002578888888888888888888864100000000000
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+skinparam dpi 220
+skinparam defaultFontName "DejaVu Sans"
+top to bottom direction
+hide stereotype
+
+rectangle "<$person>\n==Propietario del hogar\n\n Registra sus electrodomésticos, programa mantenimientos, consulta alertas y registra servicios." <<person>> as propietario 
+rectangle "<$person>\n==Técnico de servicio\n\n Realiza los mantenimientos e informa al propietario el trabajo hecho, los repuestos y el costo." <<external_person>> as tecnico 
+rectangle "==ElectroAgenda\n\n Aplicación de consola en C++17. Controla el inventario, el plan de mantenimiento preventivo, las alertas de vencimiento y el historial de servicios." <<system>> as electroagenda 
+rectangle "==Sistema operativo\n\n Windows o Linux. Provee el reloj del sistema (fecha actual) y el sistema de archivos local." <<external_system>> as so 
+
+propietario - ->> electroagenda : **Registra equipos, tareas y servicios; consulta alertas e historial**\n//<size:12>[Teclado / terminal]</size>//
+propietario <<- - electroagenda : **Muestra menús, alertas, planes e historial**\n//<size:12>[Salida de consola]</size>//
+tecnico -LEFT->> propietario : **Informa el servicio realizado y su costo**\n//<size:12>[Presencial / factura]</size>//
+electroagenda - ->> so : **Consulta la fecha actual; lee y escribe sus archivos de datos**\n//<size:12>[<ctime>, std::filesystem]</size>//
+skinparam legendFontColor #222222
+skinparam legendBackgroundColor #FFFFFF
+skinparam legendBorderColor #BBBBBB
+skinparam legendFontSize 12
+legend right
+|<back:#08427B>     </back>| Persona (usuario del sistema) |
+|<back:#686868>     </back>| Persona externa |
+|<back:#1168BD>     </back>| Sistema de software del proyecto |
+|<back:#999999>     </back>| Sistema externo |
+endlegend
+@enduml
+
+PlantUML version 1.2022.12(Sun Oct 23 13:12:26 COT 2022)
+(GPL source distribution)
+Java Runtime: OpenJDK Runtime Environment
+JVM: OpenJDK 64-Bit Server VM
+Default Encoding: UTF-8
+Language: en
+Country: US
+--></g></svg>

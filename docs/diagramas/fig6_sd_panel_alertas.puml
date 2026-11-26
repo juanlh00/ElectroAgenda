@@ -1,0 +1,76 @@
+@startuml fig6_sd_panel_alertas
+!include estilo_sd.iuml
+mainframe **sd** Consultar panel de alertas (CU-04)
+
+actor "propietario:\nPropietario" as P
+boundary "menu:\nMenuConsola" as M
+control "alertas:\nAlertaController" as A
+collections "repoEquipos:\nRepositorioElectrodomesticos" as RE
+entity "equipo:\nElectrodomestico" as E
+entity "tarea:\nTareaMantenimiento" as T
+entity "garantia:\nGarantia" as G
+
+P -> M : seleccionarOpcion(4)
+activate M
+M -> M : hoy = Fecha::hoy() : Fecha
+M -> A : generarPanel(hoy) : PanelAlertas
+activate A
+A -> RE : listarTodos() : vector<Electrodomestico>
+activate RE
+RE --> A : equipos
+deactivate RE
+create entity "panel:\nPanelAlertas" as PA
+A -> PA : <<create>> PanelAlertas(hoy)
+
+loop para cada equipo activo de equipos
+  A -> E : getTareas() : vector<TareaMantenimiento>
+  activate E
+  E --> A : tareas
+  deactivate E
+  loop para cada tarea de tareas
+    A -> T : obtenerEstado(hoy) : EstadoTarea
+    activate T
+    T -> T : diasParaVencer(hoy) : int
+    T --> A : estado
+    deactivate T
+    alt estado == AL_DIA
+      A -> PA : registrarTareaAlDia() : void
+    else estado == VENCIDA o PROXIMA
+      create entity "am:\nAlertaMantenimiento" as AM
+      A -> AM : <<create>> AlertaMantenimiento(equipo, tarea, hoy)
+      A -> PA : agregar(am) : void
+    end
+  end
+  A -> E : getGarantia() : optional<Garantia>
+  activate E
+  E --> A : garantia
+  deactivate E
+  opt garantia.has_value()
+    A -> G : requiereAviso(hoy) : bool
+    activate G
+    G --> A : avisar
+    deactivate G
+    opt avisar == true
+      create entity "ag:\nAlertaGarantia" as AG
+      A -> AG : <<create>> AlertaGarantia(equipo, garantia, hoy)
+      A -> PA : agregar(ag) : void
+    end
+  end
+end
+A -> PA : ordenarPorUrgencia() : void
+A --> M : panel
+deactivate A
+
+M -> PA : contar(VENCIDA) : int
+M -> PA : contar(PROXIMA) : int
+M -> PA : getAlertas() : vector<unique_ptr<Alerta>>
+loop para cada alerta del panel
+  M -> AM : getMensaje() : string
+  note right of M : Llamada polimórfica: AlertaMantenimiento\no AlertaGarantia responde según su tipo
+end
+M --> P : muestra el panel ordenado por urgencia
+destroy PA
+destroy AM
+destroy AG
+deactivate M
+@enduml

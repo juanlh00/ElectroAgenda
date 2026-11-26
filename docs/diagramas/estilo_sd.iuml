@@ -1,0 +1,19 @@
+!include estilo.iuml
+skinparam dpi 200
+skinparam ParticipantBorderColor #3A4A5C
+skinparam ParticipantBackgroundColor #FFFFFF
+skinparam ActorBorderColor #3A4A5C
+skinparam ActorBackgroundColor #FFFFFF
+skinparam BoundaryBorderColor #3A4A5C
+skinparam BoundaryBackgroundColor #FFF3E0
+skinparam ControlBorderColor #3A4A5C
+skinparam ControlBackgroundColor #E8F5E9
+skinparam EntityBorderColor #3A4A5C
+skinparam EntityBackgroundColor #E8F1FB
+skinparam CollectionsBorderColor #3A4A5C
+skinparam CollectionsBackgroundColor #F3E9FB
+skinparam SequenceLifeLineBorderColor #7A8794
+skinparam SequenceGroupBorderColor #3A4A5C
+skinparam SequenceGroupHeaderFontStyle bold
+skinparam SequenceBoxBorderColor #3A4A5C
+skinparam responseMessageBelowArrow true

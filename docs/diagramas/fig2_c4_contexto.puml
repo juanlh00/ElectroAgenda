@@ -1,0 +1,18 @@
+@startuml fig2_c4_contexto
+!include <C4/C4_Context>
+skinparam dpi 220
+skinparam defaultFontName "DejaVu Sans"
+LAYOUT_TOP_DOWN()
+HIDE_STEREOTYPE()
+
+Person(propietario, "Propietario del hogar", "Registra sus electrodomésticos, programa mantenimientos, consulta alertas y registra servicios.")
+Person_Ext(tecnico, "Técnico de servicio", "Realiza los mantenimientos e informa al propietario el trabajo hecho, los repuestos y el costo.")
+System(electroagenda, "ElectroAgenda", "Aplicación de consola en C++17. Controla el inventario, el plan de mantenimiento preventivo, las alertas de vencimiento y el historial de servicios.")
+System_Ext(so, "Sistema operativo", "Windows o Linux. Provee el reloj del sistema (fecha actual) y el sistema de archivos local.")
+
+Rel(propietario, electroagenda, "Registra equipos, tareas y servicios; consulta alertas e historial", "Teclado / terminal")
+Rel_Back(propietario, electroagenda, "Muestra menús, alertas, planes e historial", "Salida de consola")
+Rel_L(tecnico, propietario, "Informa el servicio realizado y su costo", "Presencial / factura")
+Rel(electroagenda, so, "Consulta la fecha actual; lee y escribe sus archivos de datos", "<ctime>, std::filesystem")
+!include leyenda_c4_n1.iuml
+@enduml

@@ -1,0 +1,61 @@
+@startuml fig1_casos_de_uso
+!include estilo.iuml
+left to right direction
+skinparam packageStyle rectangle
+skinparam usecase {
+  BackgroundColor #EEF4FB
+  BorderColor #2B5C8A
+  BackgroundColor<<sprint2>> #F2F2F2
+  BorderColor<<sprint2>> #9A9A9A
+  FontColor<<sprint2>> #666666
+  StereotypeFontColor<<sprint2>> #888888
+}
+skinparam actor {
+  BorderColor #2B5C8A
+  BackgroundColor #FFFFFF
+}
+skinparam rectangle {
+  BorderColor #2B5C8A
+  FontStyle bold
+}
+
+actor "Propietario\ndel hogar" as P
+
+rectangle "Sistema ElectroAgenda" {
+  usecase "CU-01\nIniciar sesión" as CU01
+  usecase "Crear cuenta\ndel propietario" as CREAR
+  usecase "CU-02\nRegistrar\nelectrodoméstico" as CU02
+  usecase "CU-03\nProgramar tarea\nde mantenimiento" as CU03
+  usecase "Aplicar tarea\nsugerida" as SUG
+  usecase "Calcular\npróxima fecha" as CALC
+  usecase "CU-04\nConsultar panel\nde alertas" as CU04
+  usecase "CU-05\nRegistrar servicio\ntécnico" as CU05
+  usecase "Actualizar plan\nde mantenimiento" as ACT
+  usecase "Registrar\ntécnico nuevo" as TECN
+  usecase "CU-06\nConsultar historial\ndel equipo" as CU06
+  usecase "CU-07\nDar de baja\nelectrodoméstico" as CU07
+  usecase "CU-08\nPosponer alerta" <<sprint2>> as CU08
+  usecase "CU-09\nGenerar hoja\nde vida (PDF)" <<sprint2>> as CU09
+  usecase "CU-10\nConsultar reporte\nde costos" <<sprint2>> as CU10
+}
+
+actor "Técnico de\nservicio" as T
+
+P --> CU01
+P --> CU02
+P --> CU03
+P --> CU04
+P --> CU05
+P --> CU06
+P --> CU07
+P --> CU08
+P --> CU09
+P --> CU10
+CU09 --> T
+
+CU01 <.. CREAR : <<extend>>
+CU03 <.. SUG : <<extend>>
+CU03 ..> CALC : <<include>>
+CU05 ..> ACT : <<include>>
+CU05 <.. TECN : <<extend>>
+@enduml

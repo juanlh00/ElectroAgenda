@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" height="2658.3333px" preserveAspectRatio="none" style="width:1381px;height:2658px;background:#FFFFFF;" version="1.1" viewBox="0 0 1381 2658" width="1381.875px" zoomAndPan="magnify"><defs/><g><!--MD5=[36323b471aaf2e1bfb5c8affafb0e7fd]
+cluster Sistema ElectroAgenda--><g id="cluster_Sistema ElectroAgenda"><rect fill="none" height="2390.2083" rx="9.1667" ry="9.1667" style="stroke:#2B5C8A;stroke-width:2.2916666666666665;" width="1102.2917" x="265.8333" y="16.0417"/><text fill="#000000" font-family="&quot;DejaVu Sans&quot;" font-size="27.5" font-weight="bold" lengthAdjust="spacing" textLength="311.6667" x="661.1458" y="47.2656">Sistema ElectroAgenda</text></g><g id="elem_CU01"><ellipse cx="495.7131" cy="146.7439" fill="#EEF4FB" rx="146.234" ry="53.9314" style="stroke:#2B5C8A;stroke-width:1.1458333333333333;"/><text fill="#000000" font-family="&quot;DejaVu Sans&quot;" font-size="27.5" lengthAdjust="spacing" textLength="84.7917" x="453.3173" y="135.5273">CU-01</text><text fill="#000000" font-family="&quot;DejaVu Sans&quot;" font-size="27.5" lengthAdjust="spacing" textLength="169.5833" x="410.9215" y="168.8012">Iniciar sesión</text></g><g id="elem_CREAR"><ellipse cx="1140.0309" cy="146.7439" fill="#EEF4FB" rx="159.1976" ry="53.9314" style="stroke:#2B5C8A;stroke-width:1.1458333333333333;"/><text fill="#000000" font-family="&quot;DejaVu Sans&quot;" font-size="27.5" lengthAdjust="spacing" textLength="171.875" x="1054.0934" y="135.5273">Crear cuenta</text><text fill="#000000" font-family="&quot;DejaVu Sans&quot;" font-size="27.5" lengthAdjust="spacing" textLength="187.9167" x="1046.0726" y="168.8012">del propietario</text></g><g id="elem_CU02"><ellipse cx="496.1203" cy="359.3347" fill="#EEF4FB" rx="186.7453" ry="77.4597" style="stroke:#2B5C8A;stroke-width:1.1458333333333333;"/><text fill="#000000" font-family="&quot;DejaVu Sans&quot;" font-size="27.5" lengthAdjust="spacing" textLength="89.375" x="451.4328" y="331.4811">CU-02</text><text fill="#000000" font-family="&quot;DejaVu Sans&quot;" font-size="27.5" lengthAdjust="spacing" textLength="119.1667" x="436.537" y="364.755">Registrar</text><text fill="#000000" font-family="&quot;DejaVu Sans&quot;" font-size="27.5" lengthAdjust="spacing" textLength="226.875" x="382.6828" y="398.0289">electrodoméstico</text></g><g id="elem_CU03"><ellipse cx="496.3983" cy="595.3763" fill="#EEF4FB" rx="191.6066" ry="77.4597" style="stroke:#2B5C8A;stroke-width:1.1458333333333333;"/><text fill="#000000" font-family="&quot;DejaVu Sans&quot;" font-size="27.5" lengthAdjust="spacing" textLength="89.375" x="451.7108" y="567.5227">CU-03</text><text fill="#000000" font-family="&quot;DejaVu Sans&quot;" font-size="27.5" lengthAdjust="spacing" textLength="217.7083" x="387.5441" y="600.7967">Programar tarea</text><text fill="#000000" font-family="&quot;DejaVu Sans&quot;" font-size="27.5" lengthAdjust="spacing" textLength="233.75" x="379.5233" y="634.0706">de mantenimiento</text></g><g id="elem_SUG"><ellipse cx="1140.3427" cy="682.9939" fill="#EEF4FB" rx="144.6135" ry="53.9314" style="stroke:#2B5C8A;stroke-width:1.1458333333333333;"/><text fill="#000000" font-family="&quot;DejaVu Sans&quot;" font-size="27.5" lengthAdjust="spacing" textLength="167.2917" x="1056.6968" y="671.7773">Aplicar tarea</text><text fill="#000000" font-family="&quot;DejaVu Sans&quot;" font-size="27.5" lengthAdjust="spacing" textLength="112.2917" x="1084.1968" y="705.0512">sugerida</text></g><g id="elem_CALC"><ellipse cx="1140.0309" cy="495.0773" fill="#EEF4FB" rx="159.1976" ry="53.9314" style="stroke:#2B5C8A;stroke-width:1.1458333333333333;"/><text fill="#000000" font-family="&quot;DejaVu Sans&quot;" font-size="27.5" lengthAdjust="spacing" textLength="110" x="1085.0309" y="483.8606">Calcular</text><text fill="#000000" font-family="&quot;DejaVu Sans&quot;" font-size="27.5" lengthAdjust="spacing" textLength="187.9167" x="1046.0726" y="517.1346">próxima fecha</text></g><g id="elem_CU04"><ellipse cx="495.9574" cy="831.418" fill="#EEF4FB" rx="170.5408" ry="77.4597" style="stroke:#2B5C8A;stroke-width:1.1458333333333333;"/><text fill="#000000" font-family="&quot;DejaVu Sans&quot;" font-size="27.5" lengthAdjust="spacing" textLength="91.6667" x="450.1241" y="803.5644">CU-04</text><text fill="#000000" font-family="&quot;DejaVu Sans&quot;" font-size="27.5" lengthAdjust="spacing" textLength="203.9583" x="393.9783" y="836.8383">Consultar panel</text><text fill="#000000" font-family="&quot;DejaVu Sans&quot;" font-size="27.5" lengthAdjust="spacing" textLength="128.3333" x="431.7908" y="870.1122">de alertas</text></g><g id="elem_CU05"><ellipse cx="496.5949" cy="1067.4597" fill="#EEF4FB" rx="188.3657" ry="77.4597" style="stroke:#2B5C8A;stroke-width:1.1458333333333333;"/><text fill="#000000" font-family="&quot;DejaVu Sans&quot;" font-size="27.5" lengthAdjust="spacing" textLength="89.375" x="451.9074" y="1039.6061">CU-05</text><text fill="#000000" font-family="&quot;DejaVu Sans&quot;" font-size="27.5" lengthAdjust="spacing" textLength="229.1667" x="382.0116" y="1072.88">Registrar servicio</text><text fill="#000000" font-family="&quot;DejaVu Sans&quot;" font-size="27.5" lengthAdjust="spacing" textLength="96.25" x="448.4699" y="1106.1539">técnico</text></g><g id="elem_ACT"><ellipse cx="1140.3566" cy="1155.0773" fill="#EEF4FB" rx="191.6066" ry="53.9314" style="stroke:#2B5C8A;stroke-width:1.1458333333333333;"/><text fill="#000000" font-family="&quot;DejaVu Sans&quot;" font-size="27.5" lengthAdjust="spacing" textLength="194.7917" x="1042.9608" y="1143.8606">Actualizar plan</text><text fill="#000000" font-family="&quot;DejaVu Sans&quot;" font-size="27.5" lengthAdjust="spacing" textLength="233.75" x="1023.4816" y="1177.1346">de mantenimiento</text></g><g id="elem_TECN"><ellipse cx="1140.2275" cy="967.1606" fill="#EEF4FB" rx="155.9567" ry="53.9314" style="stroke:#2B5C8A;stroke-width:1.1458333333333333;"/><text fill="#000000" font-family="&quot;DejaVu Sans&quot;" font-size="27.5" lengthAdjust="spacing" textLength="119.1667" x="1080.6442" y="955.944">Registrar</text><text fill="#000000" font-family="&quot;DejaVu Sans&quot;" font-size="27.5" lengthAdjust="spacing" textLength="183.3333" x="1048.5608" y="989.2179">técnico nuevo</text></g><g id="elem_CU06"><ellipse cx="495.7271" cy="1303.5013" fill="#EEF4FB" rx="193.2271" ry="77.4597" style="stroke:#2B5C8A;stroke-width:1.1458333333333333;"/><text fill="#000000" font-family="&quot;DejaVu Sans&quot;" font-size="27.5" lengthAdjust="spacing" textLength="89.375" x="451.0396" y="1275.6477">CU-06</text><text fill="#000000" font-family="&quot;DejaVu Sans&quot;" font-size="27.5" lengthAdjust="spacing" textLength="236.0417" x="377.7063" y="1308.9217">Consultar historial</text><text fill="#000000" font-family="&quot;DejaVu Sans&quot;" font-size="27.5" lengthAdjust="spacing" textLength="132.9167" x="429.2688" y="1342.1956">del equipo</text></g><g id="elem_CU07"><ellipse cx="496.1203" cy="1539.543" fill="#EEF4FB" rx="186.7453" ry="77.4597" style="stroke:#2B5C8A;stroke-width:1.1458333333333333;"/><text fill="#000000" font-family="&quot;DejaVu Sans&quot;" font-size="27.5" lengthAdjust="spacing" textLength="89.375" x="451.4328" y="1511.6894">CU-07</text><text fill="#000000" font-family="&quot;DejaVu Sans&quot;" font-size="27.5" lengthAdjust="spacing" textLength="148.9583" x="421.6411" y="1544.9633">Dar de baja</text><text fill="#000000" font-family="&quot;DejaVu Sans&quot;" font-size="27.5" lengthAdjust="spacing" textLength="226.875" x="382.6828" y="1578.2372">electrodoméstico</text></g><g id="elem_CU08"><ellipse cx="496.0094" cy="1769.1994" fill="#F2F2F2" rx="159.1344" ry="71.0744" style="stroke:#9A9A9A;stroke-width:1.1458333333333333;"/><text fill="#888888" font-family="DejaVu Sans" font-size="27.5" font-style="italic" lengthAdjust="spacing" textLength="130.625" x="420.1994" y="1737.5144">«sprint2»</text><text fill="#666666" font-family="&quot;DejaVu Sans&quot;" font-size="27.5" lengthAdjust="spacing" textLength="89.375" x="440.8244" y="1770.6406">CU-08</text><text fill="#666666" font-family="&quot;DejaVu Sans&quot;" font-size="27.5" lengthAdjust="spacing" textLength="206.25" x="382.3869" y="1803.9145">Posponer alerta</text></g><g id="elem_CU09"><ellipse cx="496.1259" cy="2014.1689" fill="#F2F2F2" rx="139.7717" ry="93.7522" style="stroke:#9A9A9A;stroke-width:1.1458333333333333;"/><text fill="#888888" font-family="DejaVu Sans" font-size="27.5" font-style="italic" lengthAdjust="spacing" textLength="130.625" x="421.495" y="1966.2751">«sprint2»</text><text fill="#666666" font-family="&quot;DejaVu Sans&quot;" font-size="27.5" lengthAdjust="spacing" textLength="89.375" x="442.12" y="1999.4013">CU-09</text><text fill="#666666" font-family="&quot;DejaVu Sans&quot;" font-size="27.5" lengthAdjust="spacing" textLength="169.5833" x="402.0158" y="2032.6752">Generar hoja</text><text fill="#666666" font-family="&quot;DejaVu Sans&quot;" font-size="27.5" lengthAdjust="spacing" textLength="174.1667" x="399.7242" y="2065.9491">de vida (PDF)</text></g><g id="elem_CU10"><ellipse cx="496.2088" cy="2280.7564" fill="#F2F2F2" rx="170.7921" ry="91.0689" style="stroke:#9A9A9A;stroke-width:1.1458333333333333;"/><text fill="#888888" font-family="DejaVu Sans" font-size="27.5" font-style="italic" lengthAdjust="spacing" textLength="130.625" x="412.2211" y="2232.445">«sprint2»</text><text fill="#666666" font-family="&quot;DejaVu Sans&quot;" font-size="27.5" lengthAdjust="spacing" textLength="84.7917" x="435.1378" y="2265.5712">CU-10</text><text fill="#666666" font-family="&quot;DejaVu Sans&quot;" font-size="27.5" lengthAdjust="spacing" textLength="229.1667" x="362.9503" y="2298.8451">Consultar reporte</text><text fill="#666666" font-family="&quot;DejaVu Sans&quot;" font-size="27.5" lengthAdjust="spacing" textLength="123.75" x="415.6586" y="2332.119">de costos</text></g><!--MD5=[626ad08abde0879284d52f51a0eb42aa]
+entity P--><g id="elem_P"><ellipse cx="85.9375" cy="1141.25" fill="#FFFFFF" rx="18.3333" ry="18.3333" style="stroke:#2B5C8A;stroke-width:1.1458333333333333;"/><path d="M85.9375,1159.5833 L85.9375,1221.4583 M56.1458,1177.9167 L115.7292,1177.9167 M85.9375,1221.4583 L56.1458,1255.8333 M85.9375,1221.4583 L115.7292,1255.8333 " fill="none" style="stroke:#2B5C8A;stroke-width:1.1458333333333333;"/><text fill="#000000" font-family="&quot;DejaVu Sans&quot;" font-size="27.5" lengthAdjust="spacing" textLength="144.375" x="13.75" y="1285.9115">Propietario</text><text fill="#000000" font-family="&quot;DejaVu Sans&quot;" font-size="27.5" lengthAdjust="spacing" textLength="121.4583" x="13.75" y="1319.1854">del hogar</text></g><!--MD5=[1daea32f23ea6c81361d0f13801d7efd]
+entity T--><g id="elem_T"><ellipse cx="1140.1042" cy="2461.25" fill="#FFFFFF" rx="18.3333" ry="18.3333" style="stroke:#2B5C8A;stroke-width:1.1458333333333333;"/><path d="M1140.1042,2479.5833 L1140.1042,2541.4583 M1110.3125,2497.9167 L1169.8958,2497.9167 M1140.1042,2541.4583 L1110.3125,2575.8333 M1140.1042,2541.4583 L1169.8958,2575.8333 " fill="none" style="stroke:#2B5C8A;stroke-width:1.1458333333333333;"/><text fill="#000000" font-family="&quot;DejaVu Sans&quot;" font-size="27.5" lengthAdjust="spacing" textLength="144.375" x="1067.9167" y="2605.9115">Técnico de</text><text fill="#000000" font-family="&quot;DejaVu Sans&quot;" font-size="27.5" lengthAdjust="spacing" textLength="103.125" x="1067.9167" y="2639.1854">servicio</text></g><!--MD5=[2bd233308b08382e62bfe5521a7384c2]
+link P to CU01--><g id="link_P_CU01"><path d="M92.125,1121.6104 C102.5979,898.0125 138.4396,374.5271 247.5,240.625 C273.7854,208.3354 312.4917,187.1375 351.4729,173.2271 " fill="none" id="P-to-CU01" style="stroke:#3A4A5C;stroke-width:2.2916666666666665;"/><polygon fill="#3A4A5C" points="362.4729,169.4917,339.9924,167.4802,351.6291,173.1936,345.9156,184.8303,362.4729,169.4917" style="stroke:#3A4A5C;stroke-width:2.2916666666666665;"/></g><!--MD5=[16baae5356c068ec3c223e7445dc719a]
+link P to CU02--><g id="link_P_CU02"><path d="M98.7937,1121.5188 C119.2125,941.0729 169.1708,575.7583 247.5,476.6667 C269.6604,448.6396 300.1625,426.9833 332.1542,410.3688 " fill="none" id="P-to-CU02" style="stroke:#3A4A5C;stroke-width:2.2916666666666665;"/><polygon fill="#3A4A5C" points="343.0625,404.9375,320.5155,405.9624,332.8139,410.0618,328.7144,422.3602,343.0625,404.9375" style="stroke:#3A4A5C;stroke-width:2.2916666666666665;"/></g><!--MD5=[bdd8f13caff13f726b70268e0e483758]
+link P to CU03--><g id="link_P_CU03"><path d="M96.0667,1120.8542 C109.6333,1008.4021 146.6667,828.85 247.5,712.7083 C270.6458,686.0563 301.2167,665.0188 332.9104,648.5646 " fill="none" id="P-to-CU03" style="stroke:#3A4A5C;stroke-width:2.2916666666666665;"/><polygon fill="#3A4A5C" points="343.6813,643.1792,321.1356,644.2328,333.4392,648.3166,329.3554,660.6202,343.6813,643.1792" style="stroke:#3A4A5C;stroke-width:2.2916666666666665;"/></g><!--MD5=[b23e97fa5b720a33f434fc81348a1541]
+link P to CU04--><g id="link_P_CU04"><path d="M129.2271,1121.4729 C156.0625,1064.8 195.7542,996.4167 247.5,948.75 C276.375,922.1438 312.3771,900.5333 347.8979,883.4375 " fill="none" id="P-to-CU04" style="stroke:#3A4A5C;stroke-width:2.2916666666666665;"/><polygon fill="#3A4A5C" points="358.875,878.2813,336.3098,878.7589,348.5051,883.1554,344.1085,895.3508,358.875,878.2813" style="stroke:#3A4A5C;stroke-width:2.2916666666666665;"/></g><!--MD5=[bdb5ad607e2ee1171b3a4dbc7131fce0]
+link P to CU05--><g id="link_P_CU05"><path d="M158.8813,1196.6167 C210.375,1176.8167 282.0125,1149.2937 345.8125,1124.7958 " fill="none" id="P-to-CU05" style="stroke:#3A4A5C;stroke-width:2.2916666666666665;"/><polygon fill="#3A4A5C" points="356.8125,1120.5563,334.2709,1119.4184,346.1204,1124.6761,340.8627,1136.5257,356.8125,1120.5563" style="stroke:#3A4A5C;stroke-width:2.2916666666666665;"/></g><!--MD5=[e087ecde591fbac3126c3d7d0e37912e]
+link P to CU06--><g id="link_P_CU06"><path d="M158.8813,1237.7292 C200.8417,1246.025 256.1625,1256.9563 309.7417,1267.5438 " fill="none" id="P-to-CU06" style="stroke:#3A4A5C;stroke-width:2.2916666666666665;"/><polygon fill="#3A4A5C" points="321.1312,1269.8125,302.6826,1256.81,309.8917,1267.5842,299.1174,1274.7933,321.1312,1269.8125" style="stroke:#3A4A5C;stroke-width:2.2916666666666665;"/></g><!--MD5=[6952a59251a1cac4e65981371ff12951]
+link P to CU07--><g id="link_P_CU07"><path d="M157.5521,1326.6917 C183.1042,1359.5771 214.0646,1394.2958 247.5,1420.8333 C277.3375,1444.5292 312.675,1465.0625 347.1188,1482.1125 " fill="none" id="P-to-CU07" style="stroke:#3A4A5C;stroke-width:2.2916666666666665;"/><polygon fill="#3A4A5C" points="357.775,1487.2917,343.2492,1470.0168,347.4744,1482.2726,335.2187,1486.4978,357.775,1487.2917" style="stroke:#3A4A5C;stroke-width:2.2916666666666665;"/></g><!--MD5=[f281c09a2fcf841a0ca4111031b4fdff]
+link P to CU08--><g id="link_P_CU08"><path d="M102.8958,1326.6 C121.4354,1422.6437 161.975,1564.6354 247.5,1656.875 C275.55,1687.125 313.3167,1709.8125 350.8313,1726.6104 " fill="none" id="P-to-CU08" style="stroke:#3A4A5C;stroke-width:2.2916666666666665;"/><polygon fill="#3A4A5C" points="361.3958,1731.1708,346.1116,1714.5633,350.881,1726.6177,338.8266,1731.387,361.3958,1731.1708" style="stroke:#3A4A5C;stroke-width:2.2916666666666665;"/></g><!--MD5=[b920d113e65bd81734d3ecce17ba7ea3]
+link P to CU09--><g id="link_P_CU09"><path d="M88.3896,1326.05 C93.6604,1464.9937 121.6417,1714.8542 247.5,1879.1667 C276.3521,1916.8417 318.8396,1945.3958 360.4333,1966.3417 " fill="none" id="P-to-CU09" style="stroke:#3A4A5C;stroke-width:2.2916666666666665;"/><polygon fill="#3A4A5C" points="370.975,1971.4979,356.4936,1954.1858,360.6873,1966.4524,348.4208,1970.6461,370.975,1971.4979" style="stroke:#3A4A5C;stroke-width:2.2916666666666665;"/></g><!--MD5=[ec1ab138b56cb4ed7b205e6c550e16d8]
+link P to CU10--><g id="link_P_CU10"><path d="M94.6917,1325.9583 C109.8396,1537.9833 153.7021,2016.85 247.5,2147.2917 C271.3563,2180.475 306.1208,2206.1875 342.0542,2225.7813 " fill="none" id="P-to-CU10" style="stroke:#3A4A5C;stroke-width:2.2916666666666665;"/><polygon fill="#3A4A5C" points="352.2292,2231.1437,338.2636,2213.4129,342.0945,2225.7976,329.7098,2229.6285,352.2292,2231.1437" style="stroke:#3A4A5C;stroke-width:2.2916666666666665;"/></g><!--MD5=[557ee2f07310d82fb88162684c2096fd]
+link CU09 to T--><g id="link_CU09_T"><path d="M597.1396,2079.4354 C627.6417,2100.7708 660.8021,2125.2687 689.7917,2149.5833 C813.9313,2253.7396 825.3208,2301.2458 948.75,2406.25 C983.2167,2435.5833 1023.55,2465.4437 1058.0625,2489.8271 " fill="none" id="CU09-to-T" style="stroke:#3A4A5C;stroke-width:2.2916666666666665;"/><polygon fill="#3A4A5C" points="1067.6417,2496.5417,1056.0063,2477.2017,1058.2562,2489.9685,1045.4893,2492.2185,1067.6417,2496.5417" style="stroke:#3A4A5C;stroke-width:2.2916666666666665;"/></g><!--MD5=[45fa46917d79fb6407679a6fc999341a]
+reverse link CU01 to CREAR--><g id="link_CU01_CREAR"><path d="M655.4167,146.6667 C754.0958,146.6667 880.9854,146.6667 979.8708,146.6667 " fill="none" id="CU01-backto-CREAR" style="stroke:#3A4A5C;stroke-width:2.2916666666666665;stroke-dasharray:7.0,7.0;"/><polygon fill="#3A4A5C" points="643.5229,146.6667,664.1479,155.8333,654.9812,146.6667,664.1479,137.5,643.5229,146.6667" style="stroke:#3A4A5C;stroke-width:2.2916666666666665;"/><text fill="#000000" font-family="&quot;DejaVu Sans&quot;" font-size="25.2083" lengthAdjust="spacing" textLength="110" x="764.2708" y="139.0039">«extend»</text></g><!--MD5=[9be50ae9ab3cd40a8989e0226e6a9f5c]
+reverse link CU03 to SUG--><g id="link_CU03_SUG"><path d="M668.9375,640.6813 C698.6375,647.2583 729.3687,653.3083 758.5417,657.7083 C836.5271,669.4875 924.3438,675.7667 995.8208,679.1125 " fill="none" id="CU03-backto-SUG" style="stroke:#3A4A5C;stroke-width:2.2916666666666665;stroke-dasharray:7.0,7.0;"/><polygon fill="#3A4A5C" points="657.1812,638.0458,675.2807,651.5303,668.3582,640.5697,679.3188,633.6472,657.1812,638.0458" style="stroke:#3A4A5C;stroke-width:2.2916666666666665;"/><text fill="#000000" font-family="&quot;DejaVu Sans&quot;" font-size="25.2083" lengthAdjust="spacing" textLength="110" x="764.2708" y="650.0456">«extend»</text></g><!--MD5=[afa56f6f5b82f939f8c18a3eefb89914]
+link CU03 to CALC--><g id="link_CU03_CALC"><path d="M675.6979,567.875 C771.9021,552.7042 889.7396,534.1188 982.3229,519.5208 " fill="none" id="CU03-to-CALC" style="stroke:#3A4A5C;stroke-width:2.2916666666666665;stroke-dasharray:7.0,7.0;"/><polygon fill="#3A4A5C" points="994.6521,517.5729,972.8602,511.6963,983.3308,519.3398,975.6873,529.8104,994.6521,517.5729" style="stroke:#3A4A5C;stroke-width:2.2916666666666665;"/><text fill="#000000" font-family="&quot;DejaVu Sans&quot;" font-size="25.2083" lengthAdjust="spacing" textLength="116.875" x="760.8333" y="530.8789">«include»</text></g><!--MD5=[573ec73f5e9eb9d2743b92d67c3b882a]
+link CU05 to ACT--><g id="link_CU05_ACT"><path d="M655.0958,1109.6479 C689.0125,1117.4167 724.8083,1124.7042 758.5417,1129.7917 C816.6583,1138.5688 880.2292,1144.2979 938.4604,1148.0333 " fill="none" id="CU05-to-ACT" style="stroke:#3A4A5C;stroke-width:2.2916666666666665;stroke-dasharray:7.0,7.0;"/><polygon fill="#3A4A5C" points="950.0104,1148.7437,930.0011,1138.3013,938.5747,1148.0249,928.851,1156.5985,950.0104,1148.7437" style="stroke:#3A4A5C;stroke-width:2.2916666666666665;"/><text fill="#000000" font-family="&quot;DejaVu Sans&quot;" font-size="25.2083" lengthAdjust="spacing" textLength="116.875" x="760.8333" y="1122.1289">«include»</text></g><!--MD5=[970c78c715da8b99ddd7915faa21da0f]
+reverse link CU05 to TECN--><g id="link_CU05_TECN"><path d="M683.7646,1038.6979 C783.7729,1022.9083 905.2083,1003.7729 997.3333,989.2437 " fill="none" id="CU05-backto-TECN" style="stroke:#3A4A5C;stroke-width:2.2916666666666665;stroke-dasharray:7.0,7.0;"/><polygon fill="#3A4A5C" points="672.3063,1040.4854,694.1007,1046.3524,683.6268,1038.7135,691.2656,1028.2396,672.3063,1040.4854" style="stroke:#3A4A5C;stroke-width:2.2916666666666665;"/><text fill="#000000" font-family="&quot;DejaVu Sans&quot;" font-size="25.2083" lengthAdjust="spacing" textLength="110" x="764.2708" y="1002.9622">«extend»</text></g><!--MD5=[f5a5fd527625016ff39b2bdb10b1359f]
+@startuml fig1_casos_de_uso
+!include estilo.iuml
+left to right direction
+skinparam packageStyle rectangle
+skinparam usecase {
+  BackgroundColor #EEF4FB
+  BorderColor #2B5C8A
+  BackgroundColor<<sprint2>> #F2F2F2
+  BorderColor<<sprint2>> #9A9A9A
+  FontColor<<sprint2>> #666666
+  StereotypeFontColor<<sprint2>> #888888
+}
+skinparam actor {
+  BorderColor #2B5C8A
+  BackgroundColor #FFFFFF
+}
+skinparam rectangle {
+  BorderColor #2B5C8A
+  FontStyle bold
+}
+
+actor "Propietario\ndel hogar" as P
+
+rectangle "Sistema ElectroAgenda" {
+  usecase "CU-01\nIniciar sesión" as CU01
+  usecase "Crear cuenta\ndel propietario" as CREAR
+  usecase "CU-02\nRegistrar\nelectrodoméstico" as CU02
+  usecase "CU-03\nProgramar tarea\nde mantenimiento" as CU03
+  usecase "Aplicar tarea\nsugerida" as SUG
+  usecase "Calcular\npróxima fecha" as CALC
+  usecase "CU-04\nConsultar panel\nde alertas" as CU04
+  usecase "CU-05\nRegistrar servicio\ntécnico" as CU05
+  usecase "Actualizar plan\nde mantenimiento" as ACT
+  usecase "Registrar\ntécnico nuevo" as TECN
+  usecase "CU-06\nConsultar historial\ndel equipo" as CU06
+  usecase "CU-07\nDar de baja\nelectrodoméstico" as CU07
+  usecase "CU-08\nPosponer alerta" <<sprint2>> as CU08
+  usecase "CU-09\nGenerar hoja\nde vida (PDF)" <<sprint2>> as CU09
+  usecase "CU-10\nConsultar reporte\nde costos" <<sprint2>> as CU10
+}
+
+actor "Técnico de\nservicio" as T
+
+P - -> CU01
+P - -> CU02
+P - -> CU03
+P - -> CU04
+P - -> CU05
+P - -> CU06
+P - -> CU07
+P - -> CU08
+P - -> CU09
+P - -> CU10
+CU09 - -> T
+
+CU01 <.. CREAR : <<extend>>
+CU03 <.. SUG : <<extend>>
+CU03 ..> CALC : <<include>>
+CU05 ..> ACT : <<include>>
+CU05 <.. TECN : <<extend>>
+@enduml
+
+@startuml fig1_casos_de_uso
+skinparam dpi 220
+skinparam defaultFontName "DejaVu Sans"
+skinparam defaultFontSize 12
+skinparam shadowing false
+skinparam roundCorner 8
+skinparam ArrowColor #3A4A5C
+skinparam ArrowFontSize 11
+skinparam backgroundColor #FFFFFF
+left to right direction
+skinparam packageStyle rectangle
+skinparam usecase {
+  BackgroundColor #EEF4FB
+  BorderColor #2B5C8A
+  BackgroundColor<<sprint2>> #F2F2F2
+  BorderColor<<sprint2>> #9A9A9A
+  FontColor<<sprint2>> #666666
+  StereotypeFontColor<<sprint2>> #888888
+}
+skinparam actor {
+  BorderColor #2B5C8A
+  BackgroundColor #FFFFFF
+}
+skinparam rectangle {
+  BorderColor #2B5C8A
+  FontStyle bold
+}
+
+actor "Propietario\ndel hogar" as P
+
+rectangle "Sistema ElectroAgenda" {
+  usecase "CU-01\nIniciar sesión" as CU01
+  usecase "Crear cuenta\ndel propietario" as CREAR
+  usecase "CU-02\nRegistrar\nelectrodoméstico" as CU02
+  usecase "CU-03\nProgramar tarea\nde mantenimiento" as CU03
+  usecase "Aplicar tarea\nsugerida" as SUG
+  usecase "Calcular\npróxima fecha" as CALC
+  usecase "CU-04\nConsultar panel\nde alertas" as CU04
+  usecase "CU-05\nRegistrar servicio\ntécnico" as CU05
+  usecase "Actualizar plan\nde mantenimiento" as ACT
+  usecase "Registrar\ntécnico nuevo" as TECN
+  usecase "CU-06\nConsultar historial\ndel equipo" as CU06
+  usecase "CU-07\nDar de baja\nelectrodoméstico" as CU07
+  usecase "CU-08\nPosponer alerta" <<sprint2>> as CU08
+  usecase "CU-09\nGenerar hoja\nde vida (PDF)" <<sprint2>> as CU09
+  usecase "CU-10\nConsultar reporte\nde costos" <<sprint2>> as CU10
+}
+
+actor "Técnico de\nservicio" as T
+
+P - -> CU01
+P - -> CU02
+P - -> CU03
+P - -> CU04
+P - -> CU05
+P - -> CU06
+P - -> CU07
+P - -> CU08
+P - -> CU09
+P - -> CU10
+CU09 - -> T
+
+CU01 <.. CREAR : <<extend>>
+CU03 <.. SUG : <<extend>>
+CU03 ..> CALC : <<include>>
+CU05 ..> ACT : <<include>>
+CU05 <.. TECN : <<extend>>
+@enduml
+
+PlantUML version 1.2022.12(Sun Oct 23 13:12:26 COT 2022)
+(GPL source distribution)
+Java Runtime: OpenJDK Runtime Environment
+JVM: OpenJDK 64-Bit Server VM
+Default Encoding: UTF-8
+Language: en
+Country: US
+--></g></svg>

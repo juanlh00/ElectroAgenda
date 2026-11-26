@@ -1,0 +1,319 @@
+@startuml fig4_clases
+!include estilo.iuml
+skinparam dpi 180
+hide circle
+left to right direction
+skinparam classAttributeIconSize 0
+skinparam class {
+  BorderColor #3A4A5C
+  BackgroundColor #FFFFFF
+  BackgroundColor<<boundary>> #FFF3E0
+  BackgroundColor<<control>> #E8F5E9
+  BackgroundColor<<repository>> #F3E9FB
+  BackgroundColor<<entity>> #E8F1FB
+  BackgroundColor<<enumeration>> #F4F4F4
+  BackgroundColor<<dataType>> #F4F4F4
+  BackgroundColor<<utility>> #F4F4F4
+  BackgroundColor<<interface>> #FBF3FF
+  StereotypeFontSize 10
+}
+skinparam nodesep 40
+skinparam ranksep 55
+
+' ===================== CAPA BOUNDARY =====================
+class MenuConsola <<boundary>> {
+  + ejecutar() : void
+  - pantallaAcceso() : bool
+  - pantallaRegistrarEquipo() : void
+  - pantallaInventario() : void
+  - pantallaProgramarTarea(idEquipo : int) : void
+  - pantallaPanelAlertas() : void
+  - pantallaRegistrarServicio() : void
+  - pantallaHistorial() : void
+  - pantallaDarDeBaja() : void
+}
+class LectorEntrada <<boundary>> {
+  + leerTexto(etiqueta : string, obligatorio : bool) : string
+  + leerEntero(etiqueta : string, minimo : int, maximo : int) : int
+  + leerDecimal(etiqueta : string, minimo : double) : double
+  + leerFecha(etiqueta : string) : Fecha
+  + leerFechaConValorPorDefecto(etiqueta : string, porDefecto : Fecha) : Fecha
+  + leerFechaOpcional(etiqueta : string) : optional<Fecha>
+  + confirmar(pregunta : string) : bool
+}
+
+class FormatoConsola <<utility>> {
+  + {static} moneda(valor : double) : string
+  + {static} recortar(texto : string, ancho : size_t) : string
+  + {static} tablaTareas(salida : ostream, equipo : Electrodomestico, hoy : Fecha) : void
+}
+
+' ===================== CAPA CONTROL =====================
+class AutenticacionController <<control>> {
+  - ultimaActividad : time_point
+  - bloqueadoHasta : time_point
+  - intentosFallidos : int
+  + {static} MAX_INTENTOS : int = 3
+  + {static} MINUTOS_INACTIVIDAD : int = 15
+  + {static} SEGUNDOS_BLOQUEO : int = 60
+  + existeCuenta() : bool
+  + crearCuenta(nombre : string, usuario : string, contrasena : string) : void
+  + iniciarSesion(usuario : string, contrasena : string) : ResultadoAcceso
+  + sesionVigente() : bool
+  + registrarActividad() : void
+  + cerrarSesion() : void
+}
+class InventarioController <<control>> {
+  + registrarElectrodomestico(tipo : string, marca : string, modelo : string,\n      numeroSerie : string, ubicacion : string, fechaCompra : Fecha,\n      vencimientoGarantia : optional<Fecha>) : int
+  + listarActivos() : vector<Electrodomestico>
+  + obtenerEquipo(idEquipo : int) : Electrodomestico
+  + darDeBaja(idEquipo : int) : void
+  + listarTiposSugeridos() : vector<string>
+}
+class MantenimientoController <<control>> {
+  + sugerirTareas(idEquipo : int) : vector<PlantillaTarea>
+  + programarTarea(idEquipo : int, nombre : string, frecuenciaDias : int,\n      fechaUltimo : Fecha) : TareaMantenimiento
+  + registrarServicio(idEquipo : int, fecha : Fecha, tipo : TipoServicio,\n      descripcion : string, costo : double, idTarea : int,\n      idTecnico : int) : RegistroServicio
+  + registrarTecnico(nombre : string, telefono : string) : shared_ptr<Tecnico>
+  + listarTecnicos() : vector<shared_ptr<Tecnico>>
+  + consultarHistorial(idEquipo : int) : Electrodomestico
+}
+class AlertaController <<control>> {
+  - equiposConsultados : vector<Electrodomestico>
+  + generarPanel(hoy : Fecha) : PanelAlertas
+}
+enum ResultadoAcceso <<enumeration>> {
+  EXITOSO
+  CREDENCIALES_INVALIDAS
+  ACCESO_BLOQUEADO
+}
+
+' ===================== CAPA REPOSITORY =====================
+interface IRepositorioPropietarios <<interface>> {
+  + {abstract} guardar(propietario : Propietario) : void
+  + {abstract} buscarPorUsuario(usuario : string) : optional<Propietario>
+  + {abstract} existeAlguno() : bool
+  + {abstract} siguienteId() : int
+}
+interface IRepositorioElectrodomesticos <<interface>> {
+  + {abstract} guardar(equipo : Electrodomestico) : void
+  + {abstract} buscarPorId(id : int) : optional<Electrodomestico>
+  + {abstract} listarTodos() : vector<Electrodomestico>
+  + {abstract} siguienteId() : int
+}
+interface IRepositorioTecnicos <<interface>> {
+  + {abstract} guardar(tecnico : shared_ptr<Tecnico>) : void
+  + {abstract} buscarPorId(id : int) : shared_ptr<Tecnico>
+  + {abstract} listarTodos() : vector<shared_ptr<Tecnico>>
+  + {abstract} siguienteId() : int
+}
+class RepositorioPropietarios <<repository>> {
+  - lineasDescartadas : int
+  + guardar(propietario : Propietario) : void
+  + buscarPorUsuario(usuario : string) : optional<Propietario>
+  + existeAlguno() : bool
+  + siguienteId() : int
+  - cargar() : void
+  - persistir() : void
+}
+class RepositorioElectrodomesticos <<repository>> {
+  - lineasDescartadas : int
+  + guardar(equipo : Electrodomestico) : void
+  + buscarPorId(id : int) : optional<Electrodomestico>
+  + listarTodos() : vector<Electrodomestico>
+  + siguienteId() : int
+  - cargar() : void
+  - persistir() : void
+}
+class RepositorioTecnicos <<repository>> {
+  - lineasDescartadas : int
+  + guardar(tecnico : shared_ptr<Tecnico>) : void
+  + buscarPorId(id : int) : shared_ptr<Tecnico>
+  + listarTodos() : vector<shared_ptr<Tecnico>>
+  + siguienteId() : int
+  - cargar() : void
+  - persistir() : void
+}
+class ArchivoDeTexto <<repository>> {
+  - ruta : path
+  + {static} SEPARADOR : char = '|'
+  + leerLineas() : vector<string>
+  + escribirAtomico(lineas : vector<string>) : void
+  + {static} separarCampos(linea : string) : vector<string>
+  + {static} unirCampos(campos : vector<string>) : string
+  + {static} limpiarCampo(texto : string) : string
+}
+class CatalogoPlantillas <<repository>> {
+  + listarTipos() : vector<string>
+  + buscarPorTipo(tipoEquipo : string) : vector<PlantillaTarea>
+}
+
+' ===================== CAPA ENTITY =====================
+class Propietario <<entity>> {
+  - id : int
+  - nombre : string
+  - usuario : string
+  - sal : string
+  - hashContrasena : string
+  + {static} LONGITUD_MINIMA_CONTRASENA : int = 8
+  + {static} crear(id : int, nombre : string, usuario : string,\n      contrasena : string) : Propietario
+  + verificarContrasena(contrasena : string) : bool
+}
+class Electrodomestico <<entity>> {
+  - id : int
+  - tipo : string
+  - marca : string
+  - modelo : string
+  - numeroSerie : string
+  - ubicacion : string
+  - fechaCompra : Fecha
+  - estado : EstadoEquipo
+  - /costoTotal : double
+  + agregarTarea(nombre : string, frecuenciaDias : int,\n      fechaUltimo : Fecha) : TareaMantenimiento
+  + registrarServicio(fecha : Fecha, tipo : TipoServicio,\n      descripcion : string, costo : double, idTarea : int,\n      tecnico : shared_ptr<Tecnico>) : RegistroServicio
+  + darDeBaja() : void
+  + buscarTarea(idTarea : int) : TareaMantenimiento*
+  + calcularCostoTotal() : double
+  + estaActivo() : bool
+}
+class Garantia <<entity>> {
+  - fechaVencimiento : Fecha
+  + {static} DIAS_AVISO : int = 30
+  + estaVigente(hoy : Fecha) : bool
+  + diasRestantes(hoy : Fecha) : int
+  + requiereAviso(hoy : Fecha) : bool
+}
+class TareaMantenimiento <<entity>> {
+  - id : int
+  - nombre : string
+  - frecuenciaDias : int
+  - fechaUltimo : Fecha
+  - /proximaFecha : Fecha
+  + {static} DIAS_ANTICIPACION : int = 7
+  + {static} FRECUENCIA_MAXIMA : int = 3650
+  + calcularProximaFecha() : Fecha
+  + diasParaVencer(hoy : Fecha) : int
+  + obtenerEstado(hoy : Fecha) : EstadoTarea
+  + registrarCumplimiento(fecha : Fecha) : void
+}
+class RegistroServicio <<entity>> {
+  - id : int
+  - fecha : Fecha
+  - tipo : TipoServicio
+  - descripcion : string
+  - costo : double
+  - idTarea : int
+  + {static} SIN_TAREA : int = 0
+  + esPreventivo() : bool
+  + cumpleTarea() : bool
+}
+class Tecnico <<entity>> {
+  - id : int
+  - nombre : string
+  - telefono : string
+  + describir() : string
+}
+class PlantillaTarea <<entity>> {
+  - tipoEquipo : string
+  - nombre : string
+  - frecuenciaDias : int
+}
+class PanelAlertas <<entity>> {
+  - fechaConsulta : Fecha
+  - tareasAlDia : int
+  + agregar(alerta : unique_ptr<Alerta>) : void
+  + registrarTareaAlDia() : void
+  + ordenarPorUrgencia() : void
+  + contar(nivel : EstadoTarea) : int
+  + estaVacio() : bool
+}
+abstract class Alerta <<abstract>> <<entity>> {
+  # fechaObjetivo : Fecha
+  # diasRestantes : int
+  + {abstract} getMensaje() : string
+  + {abstract} getNivel() : EstadoTarea
+}
+class AlertaMantenimiento <<entity>> {
+  - nivel : EstadoTarea
+  + getMensaje() : string
+  + getNivel() : EstadoTarea
+}
+class AlertaGarantia <<entity>> {
+  + getMensaje() : string
+  + getNivel() : EstadoTarea
+}
+class Fecha <<dataType>> {
+  - anio : int
+  - mes : int
+  - dia : int
+  + {static} desdeTexto(texto : string) : Fecha
+  + {static} hoy() : Fecha
+  + sumarDias(dias : int) : Fecha
+  + diasHasta(otra : Fecha) : int
+  + aTexto() : string
+}
+enum EstadoEquipo <<enumeration>> {
+  ACTIVO
+  DADO_DE_BAJA
+}
+enum EstadoTarea <<enumeration>> {
+  AL_DIA
+  PROXIMA
+  VENCIDA
+}
+enum TipoServicio <<enumeration>> {
+  PREVENTIVO
+  CORRECTIVO
+}
+class Sha256 <<utility>> {
+  + {static} calcularHex(datos : string) : string
+  + {static} generarSalHex(bytes : int) : string
+}
+
+' ===================== RELACIONES =====================
+MenuConsola "1" *-- "1" LectorEntrada : lector
+MenuConsola "1" --> "1" AutenticacionController : autenticacion
+MenuConsola "1" --> "1" InventarioController : inventario
+MenuConsola "1" --> "1" MantenimientoController : mantenimiento
+MenuConsola "1" --> "1" AlertaController : alertas
+
+AutenticacionController "1" --> "1" IRepositorioPropietarios : repositorio
+AutenticacionController "1" --> "0..1" Propietario : propietarioActivo
+AutenticacionController ..> ResultadoAcceso
+InventarioController "1" --> "1" IRepositorioElectrodomesticos : repositorio
+InventarioController "1" --> "1" CatalogoPlantillas : catalogo
+MantenimientoController "1" --> "1" IRepositorioElectrodomesticos : repositorioEquipos
+MantenimientoController "1" --> "1" IRepositorioTecnicos : repositorioTecnicos
+MantenimientoController "1" --> "1" CatalogoPlantillas : catalogo
+AlertaController "1" --> "1" IRepositorioElectrodomesticos : repositorio
+AlertaController ..> PanelAlertas : <<create>>
+
+IRepositorioPropietarios <|.. RepositorioPropietarios
+IRepositorioElectrodomesticos <|.. RepositorioElectrodomesticos
+IRepositorioTecnicos <|.. RepositorioTecnicos
+RepositorioPropietarios "1" *-- "1" ArchivoDeTexto : archivo
+RepositorioElectrodomesticos "1" *-- "1" ArchivoDeTexto : archivo
+RepositorioTecnicos "1" *-- "1" ArchivoDeTexto : archivo
+RepositorioElectrodomesticos "1" --> "1" IRepositorioTecnicos : repositorioTecnicos
+RepositorioPropietarios "1" --> "0..*" Propietario : gestiona
+RepositorioElectrodomesticos "1" --> "0..*" Electrodomestico : gestiona
+RepositorioTecnicos "1" --> "0..*" Tecnico : gestiona
+CatalogoPlantillas "1" *-- "1..*" PlantillaTarea : plantillas
+
+Electrodomestico "1" *-- "0..1" Garantia : garantia
+Electrodomestico "1" *-- "0..*" TareaMantenimiento : tareas
+Electrodomestico "1" *-- "0..*" RegistroServicio : servicios
+RegistroServicio "0..*" o--> "0..1" Tecnico : tecnico
+RegistroServicio "0..*" --> "0..1" TareaMantenimiento : cumple (idTarea)
+PanelAlertas "1" *-- "0..*" Alerta : alertas
+Alerta <|-- AlertaMantenimiento
+Alerta <|-- AlertaGarantia
+Alerta "0..*" --> "1" Electrodomestico : equipo
+AlertaMantenimiento "0..*" --> "1" TareaMantenimiento : tarea
+Propietario ..> Sha256 : <<use>>
+MenuConsola ..> FormatoConsola : <<use>>
+Electrodomestico ..> EstadoEquipo
+TareaMantenimiento ..> EstadoTarea
+RegistroServicio ..> TipoServicio
+TareaMantenimiento ..> Fecha
+@enduml

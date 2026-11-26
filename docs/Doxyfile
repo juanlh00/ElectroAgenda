@@ -1,0 +1,22 @@
+# Configuración de Doxygen para generar la documentación de la API.
+# Uso (desde la carpeta del proyecto):  doxygen docs/Doxyfile
+# Resultado: docs/api/html/index.html
+PROJECT_NAME           = "ElectroAgenda"
+PROJECT_NUMBER         = "Sprint 1"
+PROJECT_BRIEF          = "Mantenimiento preventivo de electrodomesticos del hogar"
+OUTPUT_DIRECTORY       = docs/api
+OUTPUT_LANGUAGE        = Spanish
+INPUT                  = README.md include src
+INPUT_ENCODING         = UTF-8
+FILE_PATTERNS          = *.h *.cpp *.md
+RECURSIVE              = YES
+USE_MDFILE_AS_MAINPAGE = README.md
+EXTRACT_ALL            = YES
+EXTRACT_PRIVATE        = NO
+EXTRACT_STATIC         = YES
+JAVADOC_AUTOBRIEF      = YES
+GENERATE_HTML          = YES
+GENERATE_LATEX         = NO
+HAVE_DOT               = NO
+QUIET                  = YES
+WARN_IF_UNDOCUMENTED   = NO

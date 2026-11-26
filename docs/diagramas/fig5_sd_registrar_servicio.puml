@@ -1,0 +1,70 @@
+@startuml fig5_sd_registrar_servicio
+!include estilo_sd.iuml
+mainframe **sd** Registrar servicio técnico (CU-05)
+
+actor "propietario:\nPropietario" as P
+boundary "menu:\nMenuConsola" as M
+control "mantenimiento:\nMantenimientoController" as C
+collections "repoTecnicos:\nRepositorioTecnicos" as RT
+collections "repoEquipos:\nRepositorioElectrodomesticos" as RE
+entity "equipo:\nElectrodomestico" as E
+entity "tarea:\nTareaMantenimiento" as T
+
+P -> M : seleccionarOpcion(5)
+activate M
+P -> M : ingresarDatosServicio(idEquipo, fecha, tipo,\nidTarea, descripcion, costo, idTecnico)
+M -> C : registrarServicio(idEquipo, fecha, tipo, descripcion,\ncosto, idTarea, idTecnico) : RegistroServicio
+activate C
+
+alt fecha > Fecha::hoy()
+  C --> M : throw ErrorDeNegocio("fecha posterior a hoy")
+  M --> P : "[!] No se pudo completar la operación"
+else fecha válida
+  opt idTecnico != 0
+    C -> RT : buscarPorId(idTecnico) : shared_ptr<Tecnico>
+    activate RT
+    RT --> C : tecnico
+    deactivate RT
+  end
+  C -> RE : buscarPorId(idEquipo) : optional<Electrodomestico>
+  activate RE
+  create E
+  RE -> E : <<create>> Electrodomestico(...)\n[copia del agregado]
+  RE --> C : equipo
+  deactivate RE
+  C -> E : registrarServicio(fecha, tipo, descripcion, costo,\nidTarea, tecnico) : RegistroServicio
+  activate E
+  E -> E : buscarTarea(idTarea) : TareaMantenimiento*
+  activate E
+  deactivate E
+  create entity "servicio:\nRegistroServicio" as S
+  E -> S : <<create>> RegistroServicio(id, fecha, tipo,\ndescripcion, costo, idTarea, tecnico)
+  opt idTarea != 0
+    E -> T : registrarCumplimiento(fecha) : void
+    activate T
+    alt fecha < fechaUltimo
+      T --> E : throw ErrorDeNegocio
+      E --> C : throw ErrorDeNegocio
+      C --> M : throw ErrorDeNegocio
+      M --> P : "[!] La fecha del servicio es anterior\nal último mantenimiento"
+    else fecha válida
+      T -> T : fechaUltimo = fecha
+      T --> E
+      deactivate T
+    end
+  end
+  E --> C : servicio
+  deactivate E
+  C -> RE : guardar(equipo) : void
+  activate RE
+  RE -> RE : persistir() : void\n[ArchivoDeTexto::escribirAtomico: .tmp + rename]
+  RE --> C
+  deactivate RE
+  C --> M : servicio
+  destroy E
+  destroy S
+  deactivate C
+  M --> P : "[OK] Servicio registrado.\nPlan actualizado: próxima fecha"
+end
+deactivate M
+@enduml
