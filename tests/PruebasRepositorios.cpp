@@ -1,0 +1,99 @@
+/**
+ * @file PruebasRepositorios.cpp
+ * @brief Pruebas de la capa repository: persistencia real en archivos (RNF-03).
+ */
+#include <filesystem>
+#include <fstream>
+#include <iterator>
+#include <memory>
+#include <string>
+
+#include "MarcoPruebas.h"
+#include "electroagenda/repository/RepositorioElectrodomesticos.h"
+#include "electroagenda/repository/RepositorioPropietarios.h"
+#include "electroagenda/repository/RepositorioTecnicos.h"
+
+namespace pruebas {
+
+using electroagenda::Electrodomestico;
+using electroagenda::Fecha;
+using electroagenda::Propietario;
+using electroagenda::RegistroServicio;
+using electroagenda::RepositorioElectrodomesticos;
+using electroagenda::RepositorioPropietarios;
+using electroagenda::RepositorioTecnicos;
+using electroagenda::Tecnico;
+using electroagenda::TipoServicio;
+
+namespace {
+
+void prepararDatos(const std::filesystem::path& carpeta) {
+    RepositorioTecnicos tecnicos(carpeta / "tecnicos.txt");
+    RepositorioElectrodomesticos equipos(carpeta / "electrodomesticos.txt", tecnicos);
+    auto tecnico = std::make_shared<Tecnico>(1, "Servitec", "3001234567");
+    tecnicos.guardar(tecnico);
+
+    Electrodomestico lavadora(1, "Lavadora", "Samsung", "WF45 | Pro", "SN-1", "Patio", Fecha(2025, 3, 1), std::nullopt);
+    const int idTarea = lavadora.agregarTarea("Descalcificar y limpiar el tambor", 30, Fecha(2025, 3, 1)).getId();
+    (void)lavadora.registrarServicio(Fecha(2025, 4, 2), TipoServicio::PREVENTIVO, "Descalcificacion", 60000, idTarea,
+                                     tecnico);
+    (void)lavadora.registrarServicio(Fecha(2025, 5, 5), TipoServicio::CORRECTIVO, "Cambio de bomba", 180000,
+                                     RegistroServicio::SIN_TAREA, tecnico);
+    equipos.guardar(lavadora);
+}
+
+void pruebasElectrodomesticos() {
+    seccion("RepositorioElectrodomesticos");
+    const auto carpeta = carpetaTemporal("repositorios");
+    prepararDatos(carpeta);
+
+    RepositorioTecnicos tecnicos(carpeta / "tecnicos.txt");
+    RepositorioElectrodomesticos equipos(carpeta / "electrodomesticos.txt", tecnicos);
+    const auto encontrado = equipos.buscarPorId(1);
+    verificar(encontrado.has_value(), "Al reiniciar se recupera el equipo guardado");
+    if (!encontrado.has_value()) {
+        return;
+    }
+    const Electrodomestico& recuperado = *encontrado;
+    verificar(recuperado.getTareas().size() == 1 && recuperado.getServicios().size() == 2,
+              "El equipo recuperado conserva su tarea y sus 2 servicios");
+    verificar(recuperado.getTareas().front().getFechaUltimo() == Fecha(2025, 4, 2),
+              "Se recupera el plan actualizado por el servicio");
+    verificar(recuperado.getModelo() == "WF45 / Pro", "El separador | dentro de un texto no corrompe el archivo");
+    verificar(recuperado.getServicios().front().getTecnico() == recuperado.getServicios().back().getTecnico(),
+              "Ambos servicios comparten la misma instancia de Tecnico (agregacion)");
+    verificar(recuperado.calcularCostoTotal() == 240000.0, "Costo total recuperado = 240000");
+    verificar(!std::filesystem::exists(carpeta / "electrodomesticos.txt.tmp"),
+              "La escritura atomica no deja archivos temporales");
+
+    std::ofstream(carpeta / "electrodomesticos.txt", std::ios::app) << "E|linea|corrupta\n";
+    RepositorioElectrodomesticos conLineaCorrupta(carpeta / "electrodomesticos.txt", tecnicos);
+    verificar(conLineaCorrupta.getLineasDescartadas() == 1 && conLineaCorrupta.buscarPorId(1).has_value(),
+              "Una linea corrupta se descarta sin perder los demas registros");
+}
+
+void pruebasPropietarios() {
+    seccion("RepositorioPropietarios");
+    const auto carpeta = carpetaTemporal("propietarios");
+    {
+        RepositorioPropietarios repositorio(carpeta / "propietarios.txt");
+        repositorio.guardar(Propietario::crear(1, "Juan", "juan01", "Clave2026"));
+    }
+    std::ifstream archivo(carpeta / "propietarios.txt");
+    const std::string contenido((std::istreambuf_iterator<char>(archivo)), std::istreambuf_iterator<char>());
+    verificar(contenido.find("Clave2026") == std::string::npos, "El archivo no contiene la contrasena en texto plano");
+
+    RepositorioPropietarios recargado(carpeta / "propietarios.txt");
+    const auto propietario = recargado.buscarPorUsuario("juan01");
+    verificar(propietario.has_value() && propietario->verificarContrasena("Clave2026"),
+              "La cuenta recuperada valida la contrasena original");
+}
+
+}  // namespace
+
+void ejecutarPruebasRepositorios() {
+    pruebasElectrodomesticos();
+    pruebasPropietarios();
+}
+
+}  // namespace pruebas

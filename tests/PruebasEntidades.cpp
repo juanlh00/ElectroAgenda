@@ -1,0 +1,117 @@
+/**
+ * @file PruebasEntidades.cpp
+ * @brief Pruebas de la capa entity: reglas de negocio puras.
+ */
+#include <string>
+
+#include "MarcoPruebas.h"
+#include "electroagenda/entity/Electrodomestico.h"
+#include "electroagenda/entity/Fecha.h"
+#include "electroagenda/entity/Garantia.h"
+#include "electroagenda/entity/Propietario.h"
+#include "electroagenda/entity/TareaMantenimiento.h"
+#include "electroagenda/util/Sha256.h"
+
+namespace pruebas {
+
+using electroagenda::Electrodomestico;
+using electroagenda::EstadoTarea;
+using electroagenda::Fecha;
+using electroagenda::Garantia;
+using electroagenda::Propietario;
+using electroagenda::TareaMantenimiento;
+using electroagenda::TipoServicio;
+
+namespace {
+
+void pruebasFecha() {
+    seccion("Entidad Fecha");
+    verificar(Fecha::desdeTexto("2026-10-01").sumarDias(90) == Fecha(2026, 12, 30),
+              "2026-10-01 + 90 dias = 2026-12-30");
+    verificar(Fecha(2026, 12, 30).sumarDias(90) == Fecha(2027, 3, 30), "2026-12-30 + 90 dias = 2027-03-30");
+    verificar(Fecha(2028, 2, 28).sumarDias(1) == Fecha(2028, 2, 29), "2028 es bisiesto (28-feb + 1 = 29-feb)");
+    verificar(Fecha(2026, 1, 1).diasHasta(Fecha(2027, 1, 1)) == 365, "Entre 2026-01-01 y 2027-01-01 hay 365 dias");
+    verificar(lanzaErrorDeNegocio([] { (void)Fecha::desdeTexto("2026-02-30"); }), "Rechaza 2026-02-30");
+    verificar(lanzaErrorDeNegocio([] { (void)Fecha::desdeTexto("2026-13-01"); }), "Rechaza el mes 13");
+    verificar(lanzaErrorDeNegocio([] { (void)Fecha::desdeTexto("01/10/2026"); }),
+              "Rechaza un formato distinto de AAAA-MM-DD");
+}
+
+void pruebasTarea() {
+    seccion("Entidad TareaMantenimiento");
+    const TareaMantenimiento tarea(1, "Cambiar filtro de aire", 90, Fecha(2026, 10, 1));
+    verificar(tarea.calcularProximaFecha() == Fecha(2026, 12, 30), "Proxima fecha = ultimo + frecuencia");
+    verificar(tarea.obtenerEstado(Fecha(2026, 12, 22)) == EstadoTarea::AL_DIA, "8 dias antes: AL DIA");
+    verificar(tarea.obtenerEstado(Fecha(2026, 12, 23)) == EstadoTarea::PROXIMA, "7 dias antes: PROXIMA");
+    verificar(tarea.obtenerEstado(Fecha(2026, 12, 30)) == EstadoTarea::PROXIMA, "El mismo dia: PROXIMA");
+    verificar(tarea.obtenerEstado(Fecha(2026, 12, 31)) == EstadoTarea::VENCIDA, "Un dia despues: VENCIDA");
+    verificar(lanzaErrorDeNegocio([] { TareaMantenimiento(1, "X", 0, Fecha(2026, 1, 1)); }), "Rechaza frecuencia 0");
+}
+
+void pruebasElectrodomestico() {
+    seccion("Entidad Electrodomestico");
+    Electrodomestico equipo(1, "Aire acondicionado", "LG", "Dual", "S1", "Alcoba", Fecha(2026, 1, 10),
+                            Fecha(2027, 1, 10));
+    const int idTarea = equipo.agregarTarea("Cambiar filtro de aire", 90, Fecha(2026, 10, 1)).getId();
+    (void)equipo.registrarServicio(Fecha(2026, 12, 30), TipoServicio::PREVENTIVO, "Cambio de filtro", 85000, idTarea,
+                                   nullptr);
+    verificar(equipo.buscarTarea(idTarea)->calcularProximaFecha() == Fecha(2027, 3, 30),
+              "Un servicio preventivo actualiza el plan (proxima 2027-03-30)");
+    verificar(lanzaErrorDeNegocio([&equipo, idTarea] {
+                  (void)equipo.registrarServicio(Fecha(2026, 11, 1), TipoServicio::CORRECTIVO, "Fuga", 10, idTarea,
+                                                 nullptr);
+              }),
+              "Un servicio correctivo no puede cumplir una tarea");
+    verificar(lanzaErrorDeNegocio([&equipo, idTarea] {
+                  (void)equipo.registrarServicio(Fecha(2026, 11, 1), TipoServicio::PREVENTIVO, "Filtro", 10, idTarea,
+                                                 nullptr);
+              }),
+              "Rechaza un servicio anterior al ultimo mantenimiento");
+    verificar(equipo.getServicios().size() == 1, "Los servicios rechazados no quedan registrados (todo o nada)");
+    verificar(
+        lanzaErrorDeNegocio([&equipo] { (void)equipo.agregarTarea("Cambiar filtro de aire", 30, Fecha(2026, 2, 1)); }),
+        "Rechaza una tarea con nombre repetido");
+    verificar(lanzaErrorDeNegocio(
+                  [] { Electrodomestico(2, "Lavadora", "X", "", "", "", Fecha(2026, 5, 1), Fecha(2026, 4, 1)); }),
+              "Rechaza una garantia que vence antes de la compra");
+    equipo.darDeBaja();
+    verificar(lanzaErrorDeNegocio([&equipo] { (void)equipo.agregarTarea("Otra", 30, Fecha(2026, 2, 1)); }),
+              "Un equipo dado de baja no admite tareas nuevas");
+}
+
+void pruebasGarantia() {
+    seccion("Entidad Garantia");
+    const Garantia garantia(Fecha(2026, 12, 15));
+    verificar(garantia.requiereAviso(Fecha(2026, 11, 25)), "Avisa cuando faltan 20 dias");
+    verificar(!garantia.requiereAviso(Fecha(2026, 11, 1)), "No avisa cuando faltan 44 dias");
+    verificar(!garantia.estaVigente(Fecha(2026, 12, 16)), "Vence despues de su fecha");
+}
+
+void pruebasPropietario() {
+    seccion("Entidad Propietario y SHA-256 (RNF-01)");
+    verificar(
+        electroagenda::Sha256::calcularHex("abc") == "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad",
+        "SHA-256(\"abc\") coincide con el vector oficial de NIST");
+    const Propietario propietario = Propietario::crear(1, "Juan", "juan01", "Clave2026");
+    verificar(propietario.getHashContrasena().find("Clave2026") == std::string::npos &&
+                  propietario.getHashContrasena().size() == 64,
+              "La contrasena no se guarda en texto plano");
+    verificar(propietario.verificarContrasena("Clave2026") && !propietario.verificarContrasena("clave2026"),
+              "Verifica la contrasena distinguiendo mayusculas");
+    verificar(lanzaErrorDeNegocio([] { (void)Propietario::crear(1, "Juan", "juan01", "corta1"); }),
+              "Rechaza contrasenas de menos de 8 caracteres");
+    verificar(lanzaErrorDeNegocio([] { (void)Propietario::crear(1, "Juan", "juan 01", "Clave2026"); }),
+              "Rechaza usuarios con espacios");
+}
+
+}  // namespace
+
+void ejecutarPruebasEntidades() {
+    pruebasFecha();
+    pruebasTarea();
+    pruebasElectrodomestico();
+    pruebasGarantia();
+    pruebasPropietario();
+}
+
+}  // namespace pruebas
