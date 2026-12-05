@@ -127,7 +127,8 @@ void pruebasFallaDeEscritura() {
     verificar(!equipos.buscarPorId(2).has_value(), "Un equipo nuevo que no se pudo guardar no queda registrado");
     std::filesystem::remove(carpeta / "electrodomesticos.txt.tmp");
     RepositorioElectrodomesticos recargado(carpeta / "electrodomesticos.txt", tecnicos);
-    verificar(recargado.buscarPorId(1)->getUbicacion() == "Patio", "El archivo en disco quedo intacto");
+    const auto enDisco = recargado.buscarPorId(1);
+    verificar(enDisco.has_value() && enDisco->getUbicacion() == "Patio", "El archivo en disco quedo intacto");
 
     BitacoraErrores bitacora(carpeta / "registro" / "errores.log");
     bitacora.registrar("persistencia", "No se pudo escribir el archivo\nX.tmp");

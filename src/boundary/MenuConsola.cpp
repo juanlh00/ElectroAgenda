@@ -403,7 +403,7 @@ void MenuConsola::pantallaPosponerAlerta(const PanelAlertas& panel, const Fecha&
     const TareaMantenimiento tarea =
         mantenimiento.posponerTarea(alerta.getEquipo().getId(), alerta.getTarea().getId(), dias, hoy);
     std::cout << "\n[OK] La alerta \"" << tarea.getNombre() << "\" no se mostrara hasta el "
-              << tarea.getPospuestaHasta()->aTexto() << ".\n"
+              << tarea.getPospuestaHasta().value_or(hoy).aTexto() << ".\n"
               << "     La fecha del mantenimiento no cambia: " << tarea.calcularProximaFecha().aTexto() << ".\n";
 }
 
