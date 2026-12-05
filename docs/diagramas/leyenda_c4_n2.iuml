@@ -5,5 +5,6 @@ skinparam legendFontSize 12
 legend right
 |<back:#08427B>     </back>| Persona (usuario del sistema) |
 |<back:#438DD5>     </back>| Contenedor (unidad ejecutable o de datos) |
+|<back:#686868>     </back>| Persona externa |
 |<back:#999999>     </back>| Sistema externo |
 endlegend
