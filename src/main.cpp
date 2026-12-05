@@ -17,6 +17,7 @@
 #include "electroagenda/control/MantenimientoController.h"
 #include "electroagenda/control/ReporteController.h"
 #include "electroagenda/repository/CatalogoPlantillas.h"
+#include "electroagenda/repository/RepositorioDocumentos.h"
 #include "electroagenda/repository/RepositorioElectrodomesticos.h"
 #include "electroagenda/repository/RepositorioPropietarios.h"
 #include "electroagenda/repository/RepositorioTecnicos.h"
@@ -28,13 +29,14 @@ int main() {
         RepositorioTecnicos repositorioTecnicos(carpetaDatos / "tecnicos.txt");
         RepositorioElectrodomesticos repositorioEquipos(carpetaDatos / "electrodomesticos.txt", repositorioTecnicos);
         RepositorioPropietarios repositorioPropietarios(carpetaDatos / "propietarios.txt");
+        RepositorioDocumentos repositorioDocumentos(carpetaDatos / "hojas_de_vida");
         const CatalogoPlantillas catalogo;
 
         AutenticacionController autenticacion(repositorioPropietarios);
         InventarioController inventario(repositorioEquipos, catalogo);
         MantenimientoController mantenimiento(repositorioEquipos, repositorioTecnicos, catalogo);
         AlertaController alertas(repositorioEquipos);
-        ReporteController reportes(repositorioEquipos);
+        ReporteController reportes(repositorioEquipos, repositorioDocumentos);
 
         MenuConsola menu(autenticacion, inventario, mantenimiento, alertas, reportes);
         menu.ejecutar();
