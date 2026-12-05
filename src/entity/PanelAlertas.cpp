@@ -19,6 +19,10 @@ void PanelAlertas::registrarTareaAlDia() {
     ++tareasAlDia;
 }
 
+void PanelAlertas::registrarTareaPospuesta() {
+    ++tareasPospuestas;
+}
+
 void PanelAlertas::ordenarPorUrgencia() {
     std::stable_sort(alertas.begin(), alertas.end(),
                      [](const std::unique_ptr<Alerta>& primera, const std::unique_ptr<Alerta>& segunda) {

@@ -13,6 +13,8 @@
 #include "electroagenda/control/InventarioController.h"
 #include "electroagenda/control/MantenimientoController.h"
 #include "electroagenda/control/ReporteController.h"
+#include "electroagenda/entity/Fecha.h"
+#include "electroagenda/entity/PanelAlertas.h"
 
 namespace electroagenda {
 
@@ -52,11 +54,12 @@ private:
     void pantallaInventario();                  // RF-04
     void pantallaProgramarTarea(int idEquipo);  // CU-03 (kPedirEquipo = el usuario elige el equipo)
     void pantallaPanelAlertas();                // CU-04
-    void pantallaRegistrarServicio();           // CU-05
-    void pantallaHistorial();                   // CU-06
-    void pantallaDarDeBaja();                   // CU-07
-    void pantallaReporteCostos();               // CU-10
-    void pantallaHojaDeVida();                  // CU-09
+    void pantallaPosponerAlerta(const PanelAlertas& panel, const Fecha& hoy);  // CU-08 (extiende CU-04)
+    void pantallaRegistrarServicio();                                          // CU-05
+    void pantallaHistorial();                                                  // CU-06
+    void pantallaDarDeBaja();                                                  // CU-07
+    void pantallaReporteCostos();                                              // CU-10
+    void pantallaHojaDeVida();                                                 // CU-09
 
     // Apoyo.
     [[nodiscard]] int mostrarMenuPrincipal();

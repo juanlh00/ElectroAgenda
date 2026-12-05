@@ -65,6 +65,14 @@ public:
     /** @brief Técnicos registrados, en orden de código. */
     [[nodiscard]] std::vector<std::shared_ptr<Tecnico>> listarTecnicos() const;
 
+    /**
+     * @brief Pospone @p dias días la alerta de una tarea vencida o próxima (RF-13, CU-08).
+     * @return La tarea actualizada, con su fecha de fin de posposición.
+     * @throws ErrorDeNegocio si el equipo no existe o está dado de baja, si la tarea no existe,
+     *         si la tarea está al día o si @p dias está fuera de 1..30.
+     */
+    TareaMantenimiento posponerTarea(int idEquipo, int idTarea, int dias, const Fecha& hoy);
+
     /** @brief Equipo con su garantía, plan y servicios (RF-12); incluye equipos dados de baja. */
     [[nodiscard]] Electrodomestico consultarHistorial(int idEquipo) const;
 

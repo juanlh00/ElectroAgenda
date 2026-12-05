@@ -23,6 +23,8 @@ PanelAlertas AlertaController::generarPanel(const Fecha& hoy) {
         for (const auto& tarea : equipo.getTareas()) {
             if (tarea.obtenerEstado(hoy) == EstadoTarea::AL_DIA) {
                 panel.registrarTareaAlDia();
+            } else if (tarea.estaPospuesta(hoy)) {
+                panel.registrarTareaPospuesta();  // RF-13: no se muestra hasta que termine la posposición.
             } else {
                 panel.agregar(std::make_unique<AlertaMantenimiento>(equipo, tarea, hoy));
             }

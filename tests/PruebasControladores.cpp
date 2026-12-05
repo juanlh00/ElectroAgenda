@@ -111,6 +111,33 @@ void pruebasAlertas() {
     verificar(panel.getAlertas().front()->getDiasRestantes() < 0, "La alerta mas urgente aparece primero");
 }
 
+void pruebasPosponerAlertas() {
+    seccion("Posponer alertas (CU-08, HU-14)");
+    RepositorioElectrodomesticosEnMemoria equipos;
+    RepositorioTecnicosEnMemoria tecnicos;
+    const CatalogoPlantillas catalogo;
+    MantenimientoController mantenimiento(equipos, tecnicos, catalogo);
+    AlertaController alertas(equipos);
+    Electrodomestico lavadora(1, "Lavadora", "Samsung", "WW90", "", "Patio", Fecha(2025, 6, 15), std::nullopt);
+    const int idTarea = lavadora.agregarTarea("Limpiar filtro de la bomba", 30, Fecha(2026, 10, 31)).getId();
+    equipos.guardar(lavadora);
+    const Fecha hoy(2026, 11, 25);
+
+    (void)mantenimiento.posponerTarea(1, idTarea, 10, hoy);
+    const PanelAlertas durante = alertas.generarPanel(Fecha(2026, 12, 1));
+    verificar(durante.estaVacio() && durante.getTareasPospuestas() == 1,
+              "Mientras esta pospuesta no aparece y el panel la cuenta como pospuesta");
+    const PanelAlertas despues = alertas.generarPanel(Fecha(2026, 12, 5));
+    verificar(despues.contar(EstadoTarea::VENCIDA) == 1 && despues.getTareasPospuestas() == 0,
+              "El 2026-12-05 vuelve al panel como VENCIDA");
+    verificar(lanzaErrorDeNegocio([&mantenimiento, &hoy] { (void)mantenimiento.posponerTarea(1, 99, 5, hoy); }),
+              "Rechaza una tarea inexistente");
+
+    (void)mantenimiento.registrarServicio(1, hoy, TipoServicio::PREVENTIVO, "Limpieza del filtro", 40000, idTarea, 0);
+    verificar(!mantenimiento.consultarHistorial(1).buscarTarea(idTarea)->getPospuestaHasta().has_value(),
+              "El servicio preventivo que cumple la tarea elimina la posposicion");
+}
+
 void pruebasAutenticacion() {
     seccion("AutenticacionController (CU-01, RNF-01)");
     RepositorioPropietariosEnMemoria repositorio;
@@ -165,6 +192,7 @@ void ejecutarPruebasControladores() {
     pruebasInventario();
     pruebasMantenimiento();
     pruebasAlertas();
+    pruebasPosponerAlertas();
     pruebasAutenticacion();
     pruebasReportes();
 }

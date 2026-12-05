@@ -31,6 +31,9 @@ public:
     /** @brief Cuenta una tarea que no genera alerta porque está al día. */
     void registrarTareaAlDia();
 
+    /** @brief Cuenta una tarea vencida o próxima cuya alerta está pospuesta (RF-13). */
+    void registrarTareaPospuesta();
+
     /** @brief Ordena de la más urgente (menos días restantes) a la menos urgente. */
     void ordenarPorUrgencia();
 
@@ -38,6 +41,7 @@ public:
     [[nodiscard]] int contar(EstadoTarea nivel) const;
     [[nodiscard]] bool estaVacio() const { return alertas.empty(); }
     [[nodiscard]] int getTareasAlDia() const { return tareasAlDia; }
+    [[nodiscard]] int getTareasPospuestas() const { return tareasPospuestas; }
     [[nodiscard]] const Fecha& getFechaConsulta() const { return fechaConsulta; }
     [[nodiscard]] const std::vector<std::unique_ptr<Alerta>>& getAlertas() const { return alertas; }
 
@@ -45,6 +49,7 @@ private:
     Fecha fechaConsulta;
     std::vector<std::unique_ptr<Alerta>> alertas;
     int tareasAlDia = 0;
+    int tareasPospuestas = 0;
 };
 
 }  // namespace electroagenda

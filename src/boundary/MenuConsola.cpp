@@ -13,8 +13,10 @@
 #include <iomanip>
 #include <iostream>
 #include <optional>
+#include <vector>
 
 #include "electroagenda/boundary/FormatoConsola.h"
+#include "electroagenda/entity/AlertaMantenimiento.h"
 #include "electroagenda/entity/ErrorDeNegocio.h"
 
 namespace electroagenda {
@@ -338,9 +340,10 @@ void MenuConsola::pantallaPanelAlertas() {
     const PanelAlertas panel = alertas.generarPanel(hoy);
     std::cout << "  Vencidas: " << panel.contar(EstadoTarea::VENCIDA)
               << "   |   Proximas: " << panel.contar(EstadoTarea::PROXIMA)
-              << "   |   Tareas al dia: " << panel.getTareasAlDia() << "\n\n";
+              << "   |   Tareas al dia: " << panel.getTareasAlDia()
+              << "   |   Pospuestas: " << panel.getTareasPospuestas() << "\n\n";
     if (panel.estaVacio()) {
-        std::cout << "  No hay alertas: todos los mantenimientos estan al dia.\n";
+        std::cout << "  No hay alertas pendientes por atender.\n";
         return;
     }
     for (const auto& alerta : panel.getAlertas()) {
@@ -349,6 +352,38 @@ void MenuConsola::pantallaPanelAlertas() {
                   << "            " << alerta->getMensaje() << " - fecha limite " << alerta->getFechaObjetivo().aTexto()
                   << "\n";
     }
+    pantallaPosponerAlerta(panel, hoy);
+}
+
+// ----------------------------------------------------------------------------- CU-08 Posponer alerta
+
+void MenuConsola::pantallaPosponerAlerta(const PanelAlertas& panel, const Fecha& hoy) {
+    std::vector<const AlertaMantenimiento*> posponibles;  // Las alertas de garantia no se posponen.
+    for (const auto& alerta : panel.getAlertas()) {
+        if (const auto* mantenimientoPendiente = dynamic_cast<const AlertaMantenimiento*>(alerta.get())) {
+            posponibles.push_back(mantenimientoPendiente);
+        }
+    }
+    if (posponibles.empty() || !lector.confirmar("\nDesea posponer una alerta de mantenimiento?")) {
+        return;
+    }
+    std::cout << "  Alertas de mantenimiento:\n";
+    for (std::size_t i = 0; i < posponibles.size(); ++i) {
+        std::cout << "    " << (i + 1) << ". " << posponibles[i]->getEquipo().descripcionCorta() << " - "
+                  << posponibles[i]->getTarea().getNombre() << "\n";
+    }
+    const int eleccion =
+        lector.leerEntero("Numero de la alerta (0 = cancelar)", 0, static_cast<int>(posponibles.size()));
+    if (eleccion == 0) {
+        return;
+    }
+    const AlertaMantenimiento& alerta = *posponibles[static_cast<std::size_t>(eleccion - 1)];
+    const int dias = lector.leerEntero("Dias a posponer (1 a 30)", 1, TareaMantenimiento::DIAS_MAXIMOS_POSPOSICION);
+    const TareaMantenimiento tarea =
+        mantenimiento.posponerTarea(alerta.getEquipo().getId(), alerta.getTarea().getId(), dias, hoy);
+    std::cout << "\n[OK] La alerta \"" << tarea.getNombre() << "\" no se mostrara hasta el "
+              << tarea.getPospuestaHasta()->aTexto() << ".\n"
+              << "     La fecha del mantenimiento no cambia: " << tarea.calcularProximaFecha().aTexto() << ".\n";
 }
 
 // ----------------------------------------------------------------------------- CU-05 Registrar servicio
