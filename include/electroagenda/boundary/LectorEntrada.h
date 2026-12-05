@@ -33,7 +33,13 @@ public:
     /** @throws FinDeEntrada si la entrada estándar se cerró. */
     [[nodiscard]] std::string leerTexto(const std::string& etiqueta, bool obligatorio);
     [[nodiscard]] int leerEntero(const std::string& etiqueta, int minimo, int maximo);
-    [[nodiscard]] double leerDecimal(const std::string& etiqueta, double minimo);
+    /**
+     * @brief Lee un número decimal en el rango [@p minimo, @p maximo]; acepta coma o punto decimal.
+     *
+     * Rechaza textos no numéricos, valores no finitos (inf, nan) y valores fuera del rango, y
+     * vuelve a preguntar sin cerrar el programa (RNF-04).
+     */
+    [[nodiscard]] double leerDecimal(const std::string& etiqueta, double minimo, double maximo);
     [[nodiscard]] Fecha leerFecha(const std::string& etiqueta);
     [[nodiscard]] Fecha leerFechaConValorPorDefecto(const std::string& etiqueta, const Fecha& porDefecto);
     [[nodiscard]] std::optional<Fecha> leerFechaOpcional(const std::string& etiqueta);

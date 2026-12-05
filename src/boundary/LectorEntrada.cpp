@@ -4,6 +4,7 @@
  */
 #include "electroagenda/boundary/LectorEntrada.h"
 
+#include <cmath>
 #include <cstdlib>
 
 #include "electroagenda/entity/ErrorDeNegocio.h"
@@ -11,6 +12,15 @@
 namespace electroagenda {
 
 namespace {
+
+/** @brief Escribe un entero con punto como separador de miles (100000000 -> 100.000.000). */
+std::string conSeparadorDeMiles(long long valor) {
+    std::string digitos = std::to_string(valor < 0 ? -valor : valor);
+    for (auto posicion = static_cast<long long>(digitos.size()) - 3; posicion > 0; posicion -= 3) {
+        digitos.insert(static_cast<std::size_t>(posicion), ".");
+    }
+    return (valor < 0 ? "-" : "") + digitos;
+}
 
 std::string recortarEspacios(const std::string& texto) {
     const auto inicio = texto.find_first_not_of(" \t\r\n");
@@ -60,7 +70,7 @@ int LectorEntrada::leerEntero(const std::string& etiqueta, int minimo, int maxim
     }
 }
 
-double LectorEntrada::leerDecimal(const std::string& etiqueta, double minimo) {
+double LectorEntrada::leerDecimal(const std::string& etiqueta, double minimo, double maximo) {
     while (true) {
         std::string texto = leerLinea(etiqueta);
         for (char& caracter : texto) {
@@ -70,11 +80,11 @@ double LectorEntrada::leerDecimal(const std::string& etiqueta, double minimo) {
         }
         char* fin = nullptr;
         const double valor = std::strtod(texto.c_str(), &fin);
-        if (!texto.empty() && *fin == '\0' && valor >= minimo) {
+        if (!texto.empty() && *fin == '\0' && std::isfinite(valor) && valor >= minimo && valor <= maximo) {
             return valor;
         }
-        avisarError("Ingrese un valor numerico mayor o igual a " + std::to_string(static_cast<long long>(minimo)) +
-                    ".");
+        avisarError("Ingrese un valor numerico entre " + conSeparadorDeMiles(static_cast<long long>(minimo)) + " y " +
+                    conSeparadorDeMiles(static_cast<long long>(maximo)) + ".");
     }
 }
 
