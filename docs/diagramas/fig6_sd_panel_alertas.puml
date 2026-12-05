@@ -1,10 +1,11 @@
 @startuml fig6_sd_panel_alertas
 !include estilo_sd.iuml
-mainframe **sd** Consultar panel de alertas (CU-04)
+mainframe **sd** Consultar panel de alertas (CU-04) y posponer una alerta (CU-08)
 
 actor "propietario:\nPropietario" as P
 boundary "menu:\nMenuConsola" as M
 control "alertas:\nAlertaController" as A
+control "mantenimiento:\nMantenimientoController" as MC
 collections "repoEquipos:\nRepositorioElectrodomesticos" as RE
 entity "equipo:\nElectrodomestico" as E
 entity "tarea:\nTareaMantenimiento" as T
@@ -36,9 +37,18 @@ loop para cada equipo activo de equipos
     alt estado == AL_DIA
       A -> PA : registrarTareaAlDia() : void
     else estado == VENCIDA o PROXIMA
-      create entity "am:\nAlertaMantenimiento" as AM
-      A -> AM : <<create>> AlertaMantenimiento(equipo, tarea, hoy)
-      A -> PA : agregar(am) : void
+      A -> T : estaPospuesta(hoy) : bool
+      activate T
+      T --> A : pospuesta
+      deactivate T
+      alt pospuesta == true
+        A -> PA : registrarTareaPospuesta() : void
+        note right of PA : RF-13: la alerta no se muestra\nhasta que termine la posposición
+      else pospuesta == false
+        create entity "am:\nAlertaMantenimiento" as AM
+        A -> AM : <<create>> AlertaMantenimiento(equipo, tarea, hoy)
+        A -> PA : agregar(am) : void
+      end
     end
   end
   A -> E : getGarantia() : optional<Garantia>
@@ -63,12 +73,38 @@ deactivate A
 
 M -> PA : contar(VENCIDA) : int
 M -> PA : contar(PROXIMA) : int
+M -> PA : getTareasPospuestas() : int
 M -> PA : getAlertas() : vector<unique_ptr<Alerta>>
 loop para cada alerta del panel
   M -> AM : getMensaje() : string
   note right of M : Llamada polimórfica: AlertaMantenimiento\no AlertaGarantia responde según su tipo
 end
 M --> P : muestra el panel ordenado por urgencia
+
+opt hay alertas de mantenimiento y el propietario decide posponer una (CU-08 «extend»)
+  P -> M : elige la alerta y los días (1 a 30)
+  M -> MC : posponerTarea(idEquipo, idTarea, dias, hoy) : TareaMantenimiento
+  activate MC
+  MC -> RE : buscarPorId(idEquipo) : optional<Electrodomestico>
+  activate RE
+  RE --> MC : equipo
+  deactivate RE
+  MC -> E : buscarTarea(idTarea) : TareaMantenimiento*
+  activate E
+  E --> MC : tarea
+  deactivate E
+  MC -> T : posponer(dias, hoy) : void
+  activate T
+  T -> T : pospuestaHasta = hoy.sumarDias(dias)
+  deactivate T
+  MC -> RE : guardar(equipo) : void
+  activate RE
+  RE -> RE : persistir() (línea T con pospuestaHasta)
+  deactivate RE
+  MC --> M : tarea
+  deactivate MC
+  M --> P : «La alerta no se mostrará hasta el AAAA-MM-DD;\nla fecha del mantenimiento no cambia»
+end
 destroy PA
 destroy AM
 destroy AG

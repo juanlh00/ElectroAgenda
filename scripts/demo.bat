@@ -1,7 +1,7 @@
 @echo off
 REM ============================================================================
 REM Ejecuta ElectroAgenda en modo demostracion con la fecha fijada en 2026-11-25
-REM y una carpeta de datos limpia (datos_demo), tal como en el video del Sprint 1.
+REM y una carpeta de datos limpia (datos_demo), tal como en el video de la entrega final.
 REM ============================================================================
 setlocal
 cd /d "%~dp0.."

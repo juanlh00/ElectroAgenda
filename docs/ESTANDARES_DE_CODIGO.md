@@ -22,7 +22,7 @@ ElectroAgenda/
 │   ├── control/             «control»    Casos de uso
 │   ├── repository/          «repository» Interfaces y persistencia en archivos
 │   ├── entity/              «entity»     Modelo de dominio y reglas de negocio
-│   └── util/                «utility»    Servicios técnicos (SHA-256)
+│   └── util/                «utility»    Servicios técnicos (SHA-256, PDF, moneda)
 ├── src/                     Implementaciones (.cpp) con la misma división por capa
 │   └── main.cpp             Punto de entrada: solo ensambla las capas
 ├── tests/                   Pruebas automatizadas, separadas por capa

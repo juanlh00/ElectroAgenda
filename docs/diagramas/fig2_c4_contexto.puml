@@ -5,14 +5,14 @@ skinparam defaultFontName "DejaVu Sans"
 LAYOUT_TOP_DOWN()
 HIDE_STEREOTYPE()
 
-Person(propietario, "Propietario del hogar", "Registra sus electrodomésticos, programa mantenimientos, consulta alertas y registra servicios.")
-Person_Ext(tecnico, "Técnico de servicio", "Realiza los mantenimientos e informa al propietario el trabajo hecho, los repuestos y el costo.")
-System(electroagenda, "ElectroAgenda", "Aplicación de consola en C++17. Controla el inventario, el plan de mantenimiento preventivo, las alertas de vencimiento y el historial de servicios.")
+Person(propietario, "Propietario del hogar", "Registra sus electrodomésticos, programa mantenimientos, consulta y pospone alertas, registra servicios y revisa sus costos.")
+Person_Ext(tecnico, "Técnico de servicio", "Realiza los mantenimientos, informa el trabajo hecho y su costo, y recibe la hoja de vida del equipo.")
+System(electroagenda, "ElectroAgenda", "Aplicación de consola en C++17. Controla el inventario, el plan de mantenimiento preventivo, las alertas, el historial y los costos, y genera la hoja de vida de cada equipo en PDF.")
 System_Ext(so, "Sistema operativo", "Windows o Linux. Provee el reloj del sistema (fecha actual) y el sistema de archivos local.")
 
 Rel(propietario, electroagenda, "Registra equipos, tareas y servicios; consulta alertas e historial", "Teclado / terminal")
-Rel_Back(propietario, electroagenda, "Muestra menús, alertas, planes e historial", "Salida de consola")
-Rel_L(tecnico, propietario, "Informa el servicio realizado y su costo", "Presencial / factura")
-Rel(electroagenda, so, "Consulta la fecha actual; lee y escribe sus archivos de datos", "<ctime>, std::filesystem")
+Rel_Back(propietario, electroagenda, "Muestra alertas, historial y reportes; genera la hoja de vida en PDF", "Salida de consola / archivo PDF")
+BiRel_L(propietario, tecnico, "Envía la hoja de vida (PDF) / informa el servicio y su costo", "Correo o WhatsApp / factura")
+Rel(electroagenda, so, "Consulta la fecha actual; lee y escribe sus datos, documentos y bitácora", "<ctime>, std::filesystem")
 !include leyenda_c4_n1.iuml
 @enduml

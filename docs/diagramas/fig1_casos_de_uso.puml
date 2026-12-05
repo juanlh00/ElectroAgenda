@@ -5,10 +5,6 @@ skinparam packageStyle rectangle
 skinparam usecase {
   BackgroundColor #EEF4FB
   BorderColor #2B5C8A
-  BackgroundColor<<sprint2>> #F2F2F2
-  BorderColor<<sprint2>> #9A9A9A
-  FontColor<<sprint2>> #666666
-  StereotypeFontColor<<sprint2>> #888888
 }
 skinparam actor {
   BorderColor #2B5C8A
@@ -34,9 +30,9 @@ rectangle "Sistema ElectroAgenda" {
   usecase "Registrar\ntécnico nuevo" as TECN
   usecase "CU-06\nConsultar historial\ndel equipo" as CU06
   usecase "CU-07\nDar de baja\nelectrodoméstico" as CU07
-  usecase "CU-08\nPosponer alerta" <<sprint2>> as CU08
-  usecase "CU-09\nGenerar hoja\nde vida (PDF)" <<sprint2>> as CU09
-  usecase "CU-10\nConsultar reporte\nde costos" <<sprint2>> as CU10
+  usecase "CU-08\nPosponer alerta" as CU08
+  usecase "CU-09\nGenerar hoja\nde vida (PDF)" as CU09
+  usecase "CU-10\nConsultar reporte\nde costos" as CU10
 }
 
 actor "Técnico de\nservicio" as T
@@ -48,7 +44,6 @@ P --> CU04
 P --> CU05
 P --> CU06
 P --> CU07
-P --> CU08
 P --> CU09
 P --> CU10
 CU09 --> T
@@ -58,4 +53,5 @@ CU03 <.. SUG : <<extend>>
 CU03 ..> CALC : <<include>>
 CU05 ..> ACT : <<include>>
 CU05 <.. TECN : <<extend>>
+CU04 <.. CU08 : <<extend>>
 @enduml
