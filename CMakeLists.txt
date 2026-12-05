@@ -1,5 +1,5 @@
 # =============================================================================
-# ElectroAgenda - Sprint 1 (Nucleo funcional del MVP)
+# ElectroAgenda 2.0.0 - MVP final
 # Compilacion:  cmake -S . -B build  &&  cmake --build build
 # Pruebas:      ctest --test-dir build --output-on-failure
 # =============================================================================
