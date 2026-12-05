@@ -29,7 +29,9 @@ public:
     virtual void guardar(const Electrodomestico& equipo) = 0;
     /** @return Una copia del equipo o std::nullopt si no existe. */
     [[nodiscard]] virtual std::optional<Electrodomestico> buscarPorId(int id) const = 0;
+    /** @return Copias de todos los equipos, incluidos los dados de baja, en orden de código. */
     [[nodiscard]] virtual std::vector<Electrodomestico> listarTodos() const = 0;
+    /** @return Código disponible para un equipo nuevo. */
     [[nodiscard]] virtual int siguienteId() const = 0;
 
 protected:

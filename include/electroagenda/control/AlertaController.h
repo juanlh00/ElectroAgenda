@@ -21,6 +21,7 @@ namespace electroagenda {
  */
 class AlertaController final {
 public:
+    /** @param repositorio Fuente de los equipos que se revisan en cada consulta. */
     explicit AlertaController(const IRepositorioElectrodomesticos& repositorio);
 
     AlertaController(const AlertaController&) = delete;

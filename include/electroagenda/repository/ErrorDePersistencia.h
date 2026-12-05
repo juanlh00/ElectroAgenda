@@ -13,6 +13,7 @@ namespace electroagenda {
 /** @brief Se lanza cuando un archivo de datos no se puede crear, leer o reemplazar. */
 class ErrorDePersistencia : public std::runtime_error {
 public:
+    /** @param mensaje Descripción del archivo o la operación que falló. */
     explicit ErrorDePersistencia(const std::string& mensaje) : std::runtime_error(mensaje) {}
 };
 

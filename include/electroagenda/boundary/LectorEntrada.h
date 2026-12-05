@@ -17,6 +17,7 @@ namespace electroagenda {
 /** @brief Se lanza cuando la entrada estándar se cierra (Ctrl+Z / Ctrl+D), para salir de forma controlada. */
 class FinDeEntrada : public std::runtime_error {
 public:
+    /** @brief Crea la excepción con un mensaje fijo. */
     FinDeEntrada() : std::runtime_error("Fin de la entrada estandar") {}
 };
 
@@ -28,10 +29,20 @@ public:
  */
 class LectorEntrada final {
 public:
+    /**
+     * @param entrada Flujo del que se leen los datos (por defecto, el teclado).
+     * @param salida  Flujo donde se muestran las preguntas y los avisos.
+     */
     explicit LectorEntrada(std::istream& entrada = std::cin, std::ostream& salida = std::cout);
 
-    /** @throws FinDeEntrada si la entrada estándar se cerró. */
+    /**
+     * @brief Lee una línea de texto sin espacios sobrantes en los extremos.
+     * @param obligatorio Si es verdadero, vuelve a preguntar mientras el texto esté vacío.
+     * @throws FinDeEntrada si la entrada estándar se cerró (aplica a todos los métodos de lectura).
+     */
     [[nodiscard]] std::string leerTexto(const std::string& etiqueta, bool obligatorio);
+
+    /** @brief Lee un entero en [@p minimo, @p maximo]; ante letras o valores fuera de rango vuelve a preguntar. */
     [[nodiscard]] int leerEntero(const std::string& etiqueta, int minimo, int maximo);
     /**
      * @brief Lee un número decimal en el rango [@p minimo, @p maximo]; acepta coma o punto decimal.
@@ -40,9 +51,16 @@ public:
      * vuelve a preguntar sin cerrar el programa (RNF-04).
      */
     [[nodiscard]] double leerDecimal(const std::string& etiqueta, double minimo, double maximo);
+    /** @brief Lee una fecha AAAA-MM-DD que exista en el calendario. */
     [[nodiscard]] Fecha leerFecha(const std::string& etiqueta);
+
+    /** @brief Lee una fecha; si el usuario solo presiona Enter devuelve @p porDefecto. */
     [[nodiscard]] Fecha leerFechaConValorPorDefecto(const std::string& etiqueta, const Fecha& porDefecto);
+
+    /** @brief Lee una fecha opcional; si el usuario solo presiona Enter devuelve std::nullopt. */
     [[nodiscard]] std::optional<Fecha> leerFechaOpcional(const std::string& etiqueta);
+
+    /** @brief Pregunta sí o no; solo acepta s/S o n/N. */
     [[nodiscard]] bool confirmar(const std::string& pregunta);
 
 private:

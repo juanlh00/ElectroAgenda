@@ -15,6 +15,7 @@ public:
     /** @brief Días de anticipación con los que se avisa el vencimiento. */
     static constexpr int DIAS_AVISO = 30;
 
+    /** @param fechaVencimiento Último día cubierto por la garantía. */
     explicit Garantia(const Fecha& fechaVencimiento);
 
     /** @brief La garantía cubre el equipo en la fecha @p hoy. */

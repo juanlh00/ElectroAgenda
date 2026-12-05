@@ -39,6 +39,7 @@ public:
     [[nodiscard]] int getDiasRestantes() const { return diasRestantes; }
 
 protected:
+    /** @brief Solo las subclases crean alertas; calcula los días restantes hasta @p fechaObjetivo. */
     Alerta(const Electrodomestico& equipo, const Fecha& fechaObjetivo, const Fecha& hoy);
 
     const Electrodomestico* equipo;

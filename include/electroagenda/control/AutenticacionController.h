@@ -41,6 +41,7 @@ public:
     AutenticacionController& operator=(AutenticacionController&&) = delete;
     ~AutenticacionController() = default;
 
+    /** @brief Indica si ya se creó alguna cuenta (si no, el menú ofrece crearla en el primer uso). */
     [[nodiscard]] bool existeCuenta() const;
 
     /** @throws ErrorDeNegocio si el usuario ya existe o los datos no cumplen las reglas. */
@@ -52,10 +53,16 @@ public:
     /** @brief Indica si hay sesión activa; si expiró por inactividad, la cierra. */
     [[nodiscard]] bool sesionVigente();
 
+    /** @brief Reinicia el conteo de inactividad de la sesión. */
     void registrarActividad();
+
+    /** @brief Cierra la sesión activa, si existe. */
     void cerrarSesion();
 
+    /** @brief Intentos fallidos que quedan antes del bloqueo. */
     [[nodiscard]] int intentosRestantes() const { return MAX_INTENTOS - intentosFallidos; }
+
+    /** @brief Segundos que faltan para que termine el bloqueo (0 si no hay bloqueo). */
     [[nodiscard]] int segundosDeBloqueoRestantes() const;
 
     /** @throws ErrorDeNegocio si no hay sesión activa. */

@@ -28,6 +28,8 @@ namespace electroagenda {
 class RepositorioElectrodomesticos final : public IRepositorioElectrodomesticos {
 public:
     /**
+     * @brief Abre el archivo y carga los equipos con sus tareas y servicios.
+     * @param rutaArchivo         Ruta de electrodomesticos.txt.
      * @param repositorioTecnicos Se usa para enlazar cada servicio con su técnico compartido.
      */
     RepositorioElectrodomesticos(const std::filesystem::path& rutaArchivo,
@@ -38,6 +40,7 @@ public:
     [[nodiscard]] std::vector<Electrodomestico> listarTodos() const override;
     [[nodiscard]] int siguienteId() const override;
 
+    /** @brief Líneas dañadas ignoradas durante la última carga. */
     [[nodiscard]] int getLineasDescartadas() const { return lineasDescartadas; }
 
 private:
