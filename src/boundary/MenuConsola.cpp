@@ -255,7 +255,16 @@ int MenuConsola::seleccionarEquipo() {
     for (const auto& equipo : activos) {
         std::cout << "    " << equipo.descripcionCorta() << "\n";
     }
-    return lector.leerEntero("Codigo del electrodomestico", 1, kCodigoMaximo);
+    while (true) {  // HU-09: un codigo que no esta en la lista se vuelve a pedir sin perder lo escrito.
+        const int codigo = lector.leerEntero("Codigo del electrodomestico", 1, kCodigoMaximo);
+        const bool estaEnLista = std::any_of(activos.begin(), activos.end(), [codigo](const Electrodomestico& equipo) {
+            return equipo.getId() == codigo;
+        });
+        if (estaEnLista) {
+            return codigo;
+        }
+        std::cout << "  [!] El codigo " << codigo << " no esta en la lista.\n";
+    }
 }
 
 // ----------------------------------------------------------------------------- CU-03 Programar tarea
@@ -362,7 +371,14 @@ int MenuConsola::seleccionarTareaCumplida(const Electrodomestico& equipo, TipoSe
     if (tipo != TipoServicio::PREVENTIVO || equipo.getTareas().empty()) {
         return RegistroServicio::SIN_TAREA;
     }
-    return lector.leerEntero("Codigo de la tarea que cumple (0 = ninguna)", RegistroServicio::SIN_TAREA, kCodigoMaximo);
+    while (true) {  // HU-09: una tarea que no pertenece al equipo se vuelve a pedir.
+        const int codigo = lector.leerEntero("Codigo de la tarea que cumple (0 = ninguna)", RegistroServicio::SIN_TAREA,
+                                             kCodigoMaximo);
+        if (codigo == RegistroServicio::SIN_TAREA || equipo.buscarTarea(codigo) != nullptr) {
+            return codigo;
+        }
+        std::cout << "  [!] El equipo no tiene una tarea con el codigo " << codigo << ".\n";
+    }
 }
 
 int MenuConsola::seleccionarTecnico() {
