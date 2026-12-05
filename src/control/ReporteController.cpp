@@ -18,10 +18,6 @@ namespace electroagenda {
 
 namespace {
 
-// Anchos de columna (caracteres Courier) de las tablas de la hoja de vida; suman menos de 93.
-const std::vector<std::size_t> kColumnasTareas = {6, 38, 12, 13, 10};
-const std::vector<std::size_t> kColumnasServicios = {12, 12, 30, 22, 14};
-
 std::string valorODefecto(const std::string& valor) {
     return valor.empty() ? "-" : valor;
 }
@@ -50,6 +46,9 @@ std::filesystem::path ReporteController::generarHojaDeVida(int idEquipo, const F
 }
 
 DocumentoPdf ReporteController::construirHojaDeVida(const Electrodomestico& equipo, const Fecha& hoy) {
+    // Anchos de columna (caracteres Courier) de las tablas; cada fila mide menos de 93 caracteres.
+    const std::vector<std::size_t> columnasTareas = {6, 38, 12, 13, 10};
+    const std::vector<std::size_t> columnasServicios = {12, 12, 30, 22, 14};
     DocumentoPdf documento("Hoja de vida del equipo #" + std::to_string(equipo.getId()));
     documento.agregarLinea("Hoja de vida del electrodoméstico", EstiloLinea::TITULO);
     documento.agregarLinea("Generada por ElectroAgenda el " + hoy.aTexto() + ".");
@@ -80,12 +79,12 @@ DocumentoPdf ReporteController::construirHojaDeVida(const Electrodomestico& equi
     if (equipo.getTareas().empty()) {
         documento.agregarLinea("El equipo no tiene tareas programadas.");
     } else {
-        documento.agregarFilaTabla({"Cód.", "Tarea", "Cada", "Próxima", "Estado"}, kColumnasTareas, true);
+        documento.agregarFilaTabla({"Cód.", "Tarea", "Cada", "Próxima", "Estado"}, columnasTareas, true);
         for (const auto& tarea : equipo.getTareas()) {
             documento.agregarFilaTabla(
                 {std::to_string(tarea.getId()), tarea.getNombre(), std::to_string(tarea.getFrecuenciaDias()) + " días",
                  tarea.calcularProximaFecha().aTexto(), aTexto(tarea.obtenerEstado(hoy))},
-                kColumnasTareas);
+                columnasTareas);
         }
     }
     documento.agregarEspacio();
@@ -97,7 +96,7 @@ DocumentoPdf ReporteController::construirHojaDeVida(const Electrodomestico& equi
     if (equipo.getServicios().empty()) {
         documento.agregarLinea("Sin servicios registrados.");
     } else {
-        documento.agregarFilaTabla({"Fecha", "Tipo", "Descripción", "Técnico", "Costo"}, kColumnasServicios, true);
+        documento.agregarFilaTabla({"Fecha", "Tipo", "Descripción", "Técnico", "Costo"}, columnasServicios, true);
         for (const auto& servicio : equipo.serviciosEnOrdenCronologico()) {
             (servicio.esPreventivo() ? costoPreventivo : costoCorrectivo) += servicio.getCosto();
             const auto& tecnico = servicio.getTecnico();
@@ -107,7 +106,7 @@ DocumentoPdf ReporteController::construirHojaDeVida(const Electrodomestico& equi
             documento.agregarFilaTabla(
                 {servicio.getFecha().aTexto(), aTexto(servicio.getTipo()), servicio.getDescripcion(),
                  tecnico ? tecnico->getNombre() : "-", Moneda::formatear(servicio.getCosto())},
-                kColumnasServicios);
+                columnasServicios);
         }
     }
     documento.agregarEspacio();

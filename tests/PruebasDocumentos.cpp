@@ -94,7 +94,7 @@ void pruebasDocumentoPdf() {
                   "a 30 d\xED"
                   "as \x96 \x80",
               "Tildes, guion largo y simbolo del euro usan sus codigos WinAnsi");
-    verificar(DocumentoPdf::escaparCadena("a (b) \\c") == "a \\(b\\) \\\\c", "Escapa parentesis y barra invertida");
+    verificar(DocumentoPdf::escaparCadena(R"(a (b) \c)") == R"(a \(b\) \\c)", "Escapa parentesis y barra invertida");
 
     DocumentoPdf documento("Prueba");
     documento.agregarLinea("Titulo", EstiloLinea::TITULO);
@@ -122,7 +122,7 @@ void pruebasRepositorioDocumentos() {
     seccion("RepositorioDocumentos (RNF-03)");
     const auto carpeta = carpetaTemporal("documentos");
     RepositorioDocumentos repositorio(carpeta / "hojas_de_vida");
-    const std::string binario("A\nB\r\nC\0D", 9);
+    const std::string binario("A\nB\r\nC\0D", 8);
     const auto ruta = repositorio.guardar("equipo_1.pdf", binario);
     verificar(leerBinario(ruta) == binario, "Escribe los bytes exactos en modo binario (sin convertir saltos)");
     (void)repositorio.guardar("equipo_1.pdf", "nuevo");

@@ -240,8 +240,9 @@ std::vector<std::string> DocumentoPdf::construirPaginas() const {
                      ") Tj ET\n";
         if (linea.estilo == EstiloLinea::TITULO) {  // Línea horizontal bajo el título.
             const std::string altura = std::to_string(y - 6);
-            contenido += "0.8 w " + std::to_string(kMargen) + " " + altura + " m " +
-                         std::to_string(kAnchoPagina - kMargen) + " " + altura + " l S\n";
+            contenido += "0.8 w ";
+            contenido += std::to_string(kMargen) + " " + altura + " m ";
+            contenido += std::to_string(kAnchoPagina - kMargen) + " " + altura + " l S\n";
             y -= 6;
         }
     }
