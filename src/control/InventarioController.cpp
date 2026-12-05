@@ -51,6 +51,10 @@ std::vector<Electrodomestico> InventarioController::listarActivos() const {
     return activos;
 }
 
+std::vector<Electrodomestico> InventarioController::listarTodos() const {
+    return repositorio.listarTodos();
+}
+
 Electrodomestico InventarioController::obtenerEquipo(int idEquipo) const {
     auto equipo = repositorio.buscarPorId(idEquipo);
     if (!equipo.has_value()) {

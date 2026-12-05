@@ -40,6 +40,9 @@ public:
 
     [[nodiscard]] std::vector<Electrodomestico> listarActivos() const;
 
+    /** @brief Todos los equipos, incluidos los dados de baja, cuyo historial se conserva (RF-05, RF-12). */
+    [[nodiscard]] std::vector<Electrodomestico> listarTodos() const;
+
     /** @throws ErrorDeNegocio si el código no existe. */
     [[nodiscard]] Electrodomestico obtenerEquipo(int idEquipo) const;
 
