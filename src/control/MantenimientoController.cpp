@@ -66,6 +66,18 @@ std::vector<std::shared_ptr<Tecnico>> MantenimientoController::listarTecnicos() 
     return repositorioTecnicos.listarTodos();
 }
 
+TareaMantenimiento MantenimientoController::posponerTarea(int idEquipo, int idTarea, int dias, const Fecha& hoy) {
+    Electrodomestico equipo = obtenerEquipoActivo(idEquipo);
+    TareaMantenimiento* tarea = equipo.buscarTarea(idTarea);
+    if (tarea == nullptr) {
+        throw ErrorDeNegocio("El equipo no tiene una tarea con el codigo " + std::to_string(idTarea) + ".");
+    }
+    tarea->posponer(dias, hoy);
+    const TareaMantenimiento actualizada = *tarea;
+    repositorioEquipos.guardar(equipo);
+    return actualizada;
+}
+
 Electrodomestico MantenimientoController::consultarHistorial(int idEquipo) const {
     return obtenerEquipo(idEquipo);
 }

@@ -72,6 +72,32 @@ void pruebasElectrodomesticos() {
               "Una linea corrupta se descarta sin perder los demas registros");
 }
 
+void pruebasPosposicionPersistida() {
+    seccion("RepositorioElectrodomesticos: posposicion (HU-14)");
+    const auto carpeta = carpetaTemporal("posposicion");
+    {
+        RepositorioTecnicos tecnicos(carpeta / "tecnicos.txt");
+        RepositorioElectrodomesticos equipos(carpeta / "electrodomesticos.txt", tecnicos);
+        Electrodomestico lavadora(1, "Lavadora", "LG", "", "", "", Fecha(2025, 1, 1), std::nullopt);
+        (void)lavadora.agregarTarea("Limpiar filtro", 30, Fecha(2026, 10, 31));
+        lavadora.buscarTarea(1)->posponer(10, Fecha(2026, 11, 25));
+        equipos.guardar(lavadora);
+    }
+    RepositorioTecnicos tecnicos(carpeta / "tecnicos.txt");
+    RepositorioElectrodomesticos recargado(carpeta / "electrodomesticos.txt", tecnicos);
+    const auto equipo = recargado.buscarPorId(1);
+    verificar(equipo.has_value() && equipo->getTareas().front().getPospuestaHasta() == Fecha(2026, 12, 5),
+              "La posposicion se conserva al reiniciar (linea T con 7 campos)");
+
+    std::ofstream(carpeta / "sprint1.txt") << "E|1|Lavadora|LG|||Patio|2025-01-01|ACTIVO|-\n"
+                                              "T|1|1|Limpiar filtro|30|2026-10-31\n";
+    RepositorioElectrodomesticos formatoAnterior(carpeta / "sprint1.txt", tecnicos);
+    const auto anterior = formatoAnterior.buscarPorId(1);
+    verificar(formatoAnterior.getLineasDescartadas() == 0 && anterior.has_value() &&
+                  anterior->getTareas().size() == 1 && !anterior->getTareas().front().getPospuestaHasta().has_value(),
+              "Carga los datos del Sprint 1 (linea T con 6 campos)");
+}
+
 void pruebasPropietarios() {
     seccion("RepositorioPropietarios");
     const auto carpeta = carpetaTemporal("propietarios");
@@ -93,6 +119,7 @@ void pruebasPropietarios() {
 
 void ejecutarPruebasRepositorios() {
     pruebasElectrodomesticos();
+    pruebasPosposicionPersistida();
     pruebasPropietarios();
 }
 

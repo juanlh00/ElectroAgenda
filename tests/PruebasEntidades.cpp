@@ -52,6 +52,27 @@ void pruebasTarea() {
     verificar(lanzaErrorDeNegocio([] { TareaMantenimiento(1, "X", 0, Fecha(2026, 1, 1)); }), "Rechaza frecuencia 0");
 }
 
+void pruebasPosposicion() {
+    seccion("Posponer la alerta de una tarea (RF-13, HU-14)");
+    const Fecha hoy(2026, 11, 25);
+    TareaMantenimiento tarea(1, "Limpiar filtro de la bomba", 30, Fecha(2026, 10, 31));  // Vence 2026-11-30.
+    tarea.posponer(10, hoy);
+    verificar(tarea.getPospuestaHasta() == Fecha(2026, 12, 5), "Pospuesta 10 dias el 2026-11-25: hasta el 2026-12-05");
+    verificar(tarea.estaPospuesta(Fecha(2026, 12, 4)) && !tarea.estaPospuesta(Fecha(2026, 12, 5)),
+              "Sigue pospuesta el 2026-12-04 y vuelve el 2026-12-05");
+    verificar(tarea.calcularProximaFecha() == Fecha(2026, 11, 30) &&
+                  tarea.obtenerEstado(Fecha(2026, 12, 5)) == EstadoTarea::VENCIDA,
+              "La proxima fecha no cambia: vuelve con su estado real, VENCIDA");
+    tarea.registrarCumplimiento(Fecha(2026, 12, 1));
+    verificar(!tarea.getPospuestaHasta().has_value(), "Cumplir la tarea elimina la posposicion");
+    TareaMantenimiento vencida(2, "Revisar mangueras", 30, Fecha(2026, 9, 1));
+    verificar(lanzaErrorDeNegocio([&vencida, &hoy] { vencida.posponer(0, hoy); }) &&
+                  lanzaErrorDeNegocio([&vencida, &hoy] { vencida.posponer(31, hoy); }),
+              "Solo se pospone de 1 a 30 dias");
+    TareaMantenimiento alDia(3, "Cambiar filtro de aire", 90, Fecha(2026, 11, 1));
+    verificar(lanzaErrorDeNegocio([&alDia, &hoy] { alDia.posponer(5, hoy); }), "Una tarea al dia no se pospone");
+}
+
 void pruebasElectrodomestico() {
     seccion("Entidad Electrodomestico");
     Electrodomestico equipo(1, "Aire acondicionado", "LG", "Dual", "S1", "Alcoba", Fecha(2026, 1, 10),
@@ -154,6 +175,7 @@ void pruebasReporteCostos() {
 void ejecutarPruebasEntidades() {
     pruebasFecha();
     pruebasTarea();
+    pruebasPosposicion();
     pruebasElectrodomestico();
     pruebasGarantia();
     pruebasPropietario();

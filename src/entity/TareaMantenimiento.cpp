@@ -4,6 +4,7 @@
  */
 #include "electroagenda/entity/TareaMantenimiento.h"
 
+#include <string>
 #include <utility>
 
 #include "electroagenda/entity/ErrorDeNegocio.h"
@@ -45,6 +46,22 @@ void TareaMantenimiento::registrarCumplimiento(const Fecha& fecha) {
                              ") es anterior al ultimo mantenimiento de la tarea (" + fechaUltimo.aTexto() + ").");
     }
     fechaUltimo = fecha;
+    pospuestaHasta.reset();  // Cumplida la tarea, la posposición deja de tener sentido.
+}
+
+void TareaMantenimiento::posponer(int dias, const Fecha& hoy) {
+    if (dias < 1 || dias > DIAS_MAXIMOS_POSPOSICION) {
+        throw ErrorDeNegocio("Una alerta se puede posponer de 1 a " + std::to_string(DIAS_MAXIMOS_POSPOSICION) +
+                             " dias.");
+    }
+    if (obtenerEstado(hoy) == EstadoTarea::AL_DIA) {
+        throw ErrorDeNegocio("Solo se pueden posponer tareas vencidas o proximas: \"" + nombre + "\" esta al dia.");
+    }
+    pospuestaHasta = hoy.sumarDias(dias);
+}
+
+bool TareaMantenimiento::estaPospuesta(const Fecha& hoy) const {
+    return pospuestaHasta.has_value() && hoy < *pospuestaHasta;
 }
 
 }  // namespace electroagenda
