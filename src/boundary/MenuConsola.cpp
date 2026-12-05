@@ -220,11 +220,15 @@ void MenuConsola::mostrarResumenAlertas() {
     const int vencidas = panel.contar(EstadoTarea::VENCIDA);
     const int proximas = panel.contar(EstadoTarea::PROXIMA);
     if (vencidas + proximas == 0) {
-        std::cout << "  No tiene alertas pendientes.\n";
-        return;
+        std::cout << "  No tiene alertas pendientes.";
+    } else {
+        std::cout << "  Tiene " << vencidas << " alerta(s) vencida(s) y " << proximas
+                  << " proxima(s). Revise la opcion 4.";
     }
-    std::cout << "  Tiene " << vencidas << " alerta(s) vencida(s) y " << proximas
-              << " proxima(s). Revise la opcion 4.\n";
+    if (panel.getTareasPospuestas() > 0) {
+        std::cout << " (" << panel.getTareasPospuestas() << " pospuesta(s))";
+    }
+    std::cout << "\n";
 }
 
 // ----------------------------------------------------------------------------- CU-02 Registrar electrodomestico
@@ -509,7 +513,7 @@ void MenuConsola::mostrarCostos(const Electrodomestico& equipo) {
     double costoCorrectivo = 0.0;
     std::cout << "  " << std::left << std::setw(12) << "Fecha" << std::setw(12) << "Tipo" << std::setw(42)
               << "Descripcion" << std::setw(22) << "Tecnico" << "Costo\n";
-    for (const auto& servicio : equipo.getServicios()) {
+    for (const auto& servicio : equipo.serviciosEnOrdenCronologico()) {
         (servicio.esPreventivo() ? costoPreventivo : costoCorrectivo) += servicio.getCosto();
         const auto& tecnico = servicio.getTecnico();
         std::cout << "  " << std::left << std::setw(12) << servicio.getFecha().aTexto() << std::setw(12)

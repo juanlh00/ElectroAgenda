@@ -112,6 +112,15 @@ void pruebasElectrodomestico() {
     equipo.darDeBaja();
     verificar(lanzaErrorDeNegocio([&equipo] { (void)equipo.agregarTarea("Otra", 30, Fecha(2026, 2, 1)); }),
               "Un equipo dado de baja no admite tareas nuevas");
+
+    Electrodomestico conServicios(9, "Estufa", "Haceb", "", "", "", Fecha(2024, 1, 1), std::nullopt);
+    (void)conServicios.registrarServicio(Fecha(2026, 11, 25), TipoServicio::PREVENTIVO, "Segundo", 1.0,
+                                         RegistroServicio::SIN_TAREA, nullptr);
+    (void)conServicios.registrarServicio(Fecha(2026, 10, 10), TipoServicio::CORRECTIVO, "Primero", 1.0,
+                                         RegistroServicio::SIN_TAREA, nullptr);
+    const auto ordenados = conServicios.serviciosEnOrdenCronologico();
+    verificar(ordenados.front().getDescripcion() == "Primero" && ordenados.back().getDescripcion() == "Segundo",
+              "El historial se muestra en orden cronologico aunque se registre en otro orden");
 }
 
 void pruebasGarantia() {
