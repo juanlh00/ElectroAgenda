@@ -56,6 +56,7 @@ private:
     void pantallaHistorial();                   // CU-06
     void pantallaDarDeBaja();                   // CU-07
     void pantallaReporteCostos();               // CU-10
+    void pantallaHojaDeVida();                  // CU-09
 
     // Apoyo.
     [[nodiscard]] int mostrarMenuPrincipal();

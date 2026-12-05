@@ -147,7 +147,8 @@ void pruebasReportes() {
     deBaja.darDeBaja();
     repositorio.guardar(activo);
     repositorio.guardar(deBaja);
-    const ReporteController reportes(repositorio);
+    RepositorioDocumentosEnMemoria documentos;
+    const ReporteController reportes(repositorio, documentos);
 
     const auto reporte = reportes.generarReporteCostos(Fecha(2026, 1, 1), Fecha(2026, 12, 31));
     verificar(reporte.getLineas().size() == 2 && reporte.getTotalGeneral() == 80000.0,

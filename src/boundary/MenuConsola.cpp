@@ -32,10 +32,11 @@ enum class OpcionMenu : std::uint8_t {
     HISTORIAL = 6,
     DAR_DE_BAJA = 7,
     REPORTE_COSTOS = 8,
+    HOJA_DE_VIDA = 9,
 };
 
 constexpr int kOpcionMinima = static_cast<int>(OpcionMenu::SALIR);
-constexpr int kOpcionMaxima = static_cast<int>(OpcionMenu::REPORTE_COSTOS);
+constexpr int kOpcionMaxima = static_cast<int>(OpcionMenu::HOJA_DE_VIDA);
 constexpr int kCodigoMaximo = 999999;
 constexpr int kPedirEquipo = 0;  // pantallaProgramarTarea: el usuario elige el equipo.
 constexpr int kRegistrarTecnicoNuevo = -1;
@@ -97,6 +98,7 @@ int MenuConsola::mostrarMenuPrincipal() {
               << "  6. Consultar historial de un equipo\n"
               << "  7. Dar de baja un electrodomestico\n"
               << "  8. Reporte de costos por periodo\n"
+              << "  9. Generar hoja de vida de un equipo (PDF)\n"
               << "  0. Cerrar sesion y salir\n";
     return lector.leerEntero("Seleccione una opcion", kOpcionMinima, kOpcionMaxima);
 }
@@ -127,6 +129,9 @@ void MenuConsola::ejecutarOpcion(int opcion) {
                 break;
             case OpcionMenu::REPORTE_COSTOS:
                 pantallaReporteCostos();
+                break;
+            case OpcionMenu::HOJA_DE_VIDA:
+                pantallaHojaDeVida();
                 break;
             case OpcionMenu::SALIR:
                 break;
@@ -512,6 +517,16 @@ void MenuConsola::pantallaReporteCostos() {
               << "  " << std::left << std::setw(49) << "TOTAL" << std::setw(16)
               << formato::moneda(reporte.getTotalPreventivo()) << std::setw(16)
               << formato::moneda(reporte.getTotalCorrectivo()) << formato::moneda(reporte.getTotalGeneral()) << "\n";
+}
+
+// ----------------------------------------------------------------------------- CU-09 Hoja de vida en PDF
+
+void MenuConsola::pantallaHojaDeVida() {
+    formato::titulo(std::cout, "HOJA DE VIDA DEL EQUIPO (PDF)");
+    const int idEquipo = seleccionarEquipo(true);  // Tambien se puede documentar un equipo dado de baja.
+    const auto ruta = reportes.generarHojaDeVida(idEquipo, Fecha::hoy());
+    std::cout << "\n[OK] Hoja de vida generada en:\n     " << ruta.string() << "\n"
+              << "     Puede abrirla con cualquier lector de PDF y enviarla al tecnico.\n";
 }
 
 }  // namespace electroagenda
