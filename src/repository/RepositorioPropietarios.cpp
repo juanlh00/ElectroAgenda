@@ -6,8 +6,11 @@
 
 #include <algorithm>
 #include <exception>
+#include <optional>
 #include <stdexcept>
 #include <vector>
+
+#include "electroagenda/repository/ErrorDePersistencia.h"
 
 namespace electroagenda {
 
@@ -50,8 +53,18 @@ void RepositorioPropietarios::persistir() const {
 }
 
 void RepositorioPropietarios::guardar(const Propietario& propietario) {
+    const std::optional<Propietario> anterior = buscarPorUsuario(propietario.getUsuario());
     propietarios.insert_or_assign(propietario.getUsuario(), propietario);
-    persistir();
+    try {
+        persistir();
+    } catch (const ErrorDePersistencia&) {
+        if (anterior.has_value()) {
+            propietarios.insert_or_assign(propietario.getUsuario(), *anterior);
+        } else {
+            propietarios.erase(propietario.getUsuario());
+        }
+        throw;
+    }
 }
 
 std::optional<Propietario> RepositorioPropietarios::buscarPorUsuario(const std::string& usuario) const {

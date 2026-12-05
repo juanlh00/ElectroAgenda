@@ -18,6 +18,7 @@
 #include "electroagenda/boundary/FormatoConsola.h"
 #include "electroagenda/entity/AlertaMantenimiento.h"
 #include "electroagenda/entity/ErrorDeNegocio.h"
+#include "electroagenda/repository/ErrorDePersistencia.h"
 
 namespace electroagenda {
 
@@ -38,6 +39,7 @@ enum class OpcionMenu : std::uint8_t {
 };
 
 constexpr int kOpcionMinima = static_cast<int>(OpcionMenu::SALIR);
+constexpr char kVersion[] = "2.0.0";
 constexpr int kOpcionMaxima = static_cast<int>(OpcionMenu::HOJA_DE_VIDA);
 constexpr int kCodigoMaximo = 999999;
 constexpr int kPedirEquipo = 0;  // pantallaProgramarTarea: el usuario elige el equipo.
@@ -48,19 +50,21 @@ constexpr char kSalirDelAcceso[] = "0";
 }  // namespace
 
 MenuConsola::MenuConsola(AutenticacionController& autenticacion, InventarioController& inventario,
-                         MantenimientoController& mantenimiento, AlertaController& alertas, ReporteController& reportes)
+                         MantenimientoController& mantenimiento, AlertaController& alertas, ReporteController& reportes,
+                         BitacoraErrores& bitacora)
     : autenticacion(autenticacion),
       inventario(inventario),
       mantenimiento(mantenimiento),
       alertas(alertas),
-      reportes(reportes) {}
+      reportes(reportes),
+      bitacora(bitacora) {}
 
 // ----------------------------------------------------------------------------- ciclo principal
 
 void MenuConsola::ejecutar() {
     std::cout << "================================================================\n"
               << "  ELECTROAGENDA - Mantenimiento preventivo de electrodomesticos\n"
-              << "  Sprint 1 - Nucleo funcional del MVP\n"
+              << "  Version " << kVersion << " - MVP final\n"
               << "================================================================\n";
     try {
         while (true) {
@@ -87,6 +91,10 @@ void MenuConsola::ejecutar() {
         }
     } catch (const FinDeEntrada&) {
         std::cout << "\n\nEntrada finalizada. ElectroAgenda se cierra de forma segura.\n";
+    } catch (const std::exception& error) {  // Fallo fuera de una opcion del menu (p. ej., al crear la cuenta).
+        bitacora.registrar("sesion", error.what());
+        std::cout << "\n[!] ElectroAgenda encontro un problema y debe cerrarse. Los datos ya guardados se conservan.\n"
+                  << "    El detalle tecnico quedo registrado en " << bitacora.getRuta().string() << ".\n";
     }
 }
 
@@ -142,8 +150,17 @@ void MenuConsola::ejecutarOpcion(int opcion) {
         std::cout << "\n[!] No se pudo completar la operacion: " << error.what() << "\n";
     } catch (const FinDeEntrada&) {
         throw;  // Se maneja en ejecutar().
+    } catch (const ErrorDePersistencia& error) {
+        // RNF-04: el usuario recibe una explicacion y una accion; la causa tecnica va a la bitacora.
+        bitacora.registrar("persistencia", error.what());
+        std::cout << "\n[!] No se pudieron guardar los cambios en el disco. Los datos anteriores se conservan.\n"
+                  << "    Cierre los archivos de ElectroAgenda abiertos en otros programas (por ejemplo, un PDF),\n"
+                  << "    verifique que haya espacio disponible e intente de nuevo.\n"
+                  << "    El detalle tecnico quedo registrado en " << bitacora.getRuta().string() << ".\n";
     } catch (const std::exception& error) {
-        std::cout << "\n[!] Error inesperado: " << error.what() << "\n";
+        bitacora.registrar("inesperado", error.what());
+        std::cout << "\n[!] Ocurrio un error inesperado y la operacion se cancelo. Puede seguir usando ElectroAgenda.\n"
+                  << "    El detalle tecnico quedo registrado en " << bitacora.getRuta().string() << ".\n";
     }
 }
 

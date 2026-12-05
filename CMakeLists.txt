@@ -4,7 +4,7 @@
 # Pruebas:      ctest --test-dir build --output-on-failure
 # =============================================================================
 cmake_minimum_required(VERSION 3.16)
-project(ElectroAgenda VERSION 1.0.0 LANGUAGES CXX)
+project(ElectroAgenda VERSION 2.0.0 LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -52,6 +52,7 @@ add_library(electroagenda_nucleo STATIC
     src/repository/RepositorioElectrodomesticos.cpp
     src/repository/CatalogoPlantillas.cpp
     src/repository/RepositorioDocumentos.cpp
+    src/repository/BitacoraErrores.cpp
     src/control/AutenticacionController.cpp
     src/control/InventarioController.cpp
     src/control/MantenimientoController.cpp
