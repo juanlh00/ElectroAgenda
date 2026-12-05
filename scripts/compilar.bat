@@ -14,7 +14,7 @@ echo Compilando la aplicacion...
 g++ %OPCIONES% src\main.cpp src\boundary\*.cpp %NUCLEO% -o bin\electroagenda.exe || goto :error
 
 echo Compilando las pruebas...
-g++ %OPCIONES% -Itests tests\*.cpp %NUCLEO% -o bin\pruebas.exe || goto :error
+g++ %OPCIONES% -Itests tests\*.cpp src\boundary\LectorEntrada.cpp %NUCLEO% -o bin\pruebas.exe || goto :error
 
 echo.
 echo Compilacion exitosa.

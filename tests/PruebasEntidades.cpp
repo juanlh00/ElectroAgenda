@@ -2,6 +2,7 @@
  * @file PruebasEntidades.cpp
  * @brief Pruebas de la capa entity: reglas de negocio puras.
  */
+#include <limits>
 #include <string>
 
 #include "MarcoPruebas.h"
@@ -19,6 +20,7 @@ using electroagenda::EstadoTarea;
 using electroagenda::Fecha;
 using electroagenda::Garantia;
 using electroagenda::Propietario;
+using electroagenda::RegistroServicio;
 using electroagenda::TareaMantenimiento;
 using electroagenda::TipoServicio;
 
@@ -67,6 +69,16 @@ void pruebasElectrodomestico() {
                                                  nullptr);
               }),
               "Rechaza un servicio anterior al ultimo mantenimiento");
+    verificar(lanzaErrorDeNegocio([&equipo] {
+                  (void)equipo.registrarServicio(Fecha(2027, 1, 5), TipoServicio::CORRECTIVO, "Revision",
+                                                 std::numeric_limits<double>::infinity(), 0, nullptr);
+              }),
+              "Rechaza un costo que no es un numero finito (HU-08)");
+    verificar(lanzaErrorDeNegocio([&equipo] {
+                  (void)equipo.registrarServicio(Fecha(2027, 1, 5), TipoServicio::CORRECTIVO, "Revision",
+                                                 RegistroServicio::COSTO_MAXIMO + 1.0, 0, nullptr);
+              }),
+              "Rechaza un costo mayor al maximo permitido (HU-08)");
     verificar(equipo.getServicios().size() == 1, "Los servicios rechazados no quedan registrados (todo o nada)");
     verificar(
         lanzaErrorDeNegocio([&equipo] { (void)equipo.agregarTarea("Cambiar filtro de aire", 30, Fecha(2026, 2, 1)); }),

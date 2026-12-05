@@ -39,7 +39,7 @@ ctest --test-dir build --output-on-failure
 
 ```bash
 g++ -std=c++17 -Wall -Wextra -Iinclude src/main.cpp src/*/*.cpp -o electroagenda
-g++ -std=c++17 -Wall -Wextra -Iinclude -Itests tests/*.cpp src/entity/*.cpp src/control/*.cpp src/repository/*.cpp src/util/*.cpp -o pruebas
+g++ -std=c++17 -Wall -Wextra -Iinclude -Itests tests/*.cpp src/boundary/LectorEntrada.cpp src/entity/*.cpp src/control/*.cpp src/repository/*.cpp src/util/*.cpp -o pruebas
 ```
 
 Los datos se guardan en la carpeta `datos/`, que se crea en el lugar desde donde se ejecuta el programa.

@@ -64,6 +64,7 @@ inline std::filesystem::path carpetaTemporal(const std::string& nombre) {
 void ejecutarPruebasEntidades();
 void ejecutarPruebasRepositorios();
 void ejecutarPruebasControladores();
+void ejecutarPruebasEntrada();
 void ejecutarPruebasRendimiento();
 
 }  // namespace pruebas

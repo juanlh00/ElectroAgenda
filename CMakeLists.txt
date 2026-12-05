@@ -79,7 +79,9 @@ add_executable(pruebas
     tests/PruebasEntidades.cpp
     tests/PruebasRepositorios.cpp
     tests/PruebasControladores.cpp
+    tests/PruebasEntrada.cpp
     tests/PruebasRendimiento.cpp
+    src/boundary/LectorEntrada.cpp
 )
 target_include_directories(pruebas PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/tests)
 target_link_libraries(pruebas PRIVATE electroagenda_nucleo electroagenda_opciones)

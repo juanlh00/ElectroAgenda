@@ -14,7 +14,7 @@ echo "Compilando la aplicacion..."
 g++ "${OPCIONES[@]}" src/main.cpp src/boundary/*.cpp "${NUCLEO[@]}" -o bin/electroagenda
 
 echo "Compilando las pruebas..."
-g++ "${OPCIONES[@]}" -Itests tests/*.cpp "${NUCLEO[@]}" -o bin/pruebas
+g++ "${OPCIONES[@]}" -Itests tests/*.cpp src/boundary/LectorEntrada.cpp "${NUCLEO[@]}" -o bin/pruebas
 
 echo
 echo "Compilacion exitosa."

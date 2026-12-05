@@ -341,7 +341,7 @@ void MenuConsola::pantallaRegistrarServicio() {
     const TipoServicio tipo = opcionTipo == 1 ? TipoServicio::PREVENTIVO : TipoServicio::CORRECTIVO;
     const int idTarea = seleccionarTareaCumplida(equipo, tipo);
     const std::string descripcion = lector.leerTexto("Descripcion del trabajo realizado", true);
-    const double costo = lector.leerDecimal("Costo en pesos", 0.0);
+    const double costo = lector.leerDecimal("Costo en pesos", 0.0, RegistroServicio::COSTO_MAXIMO);
     const int idTecnico = seleccionarTecnico();
 
     const RegistroServicio servicio =

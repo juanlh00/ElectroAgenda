@@ -12,6 +12,7 @@ int main() {
     pruebas::ejecutarPruebasEntidades();
     pruebas::ejecutarPruebasRepositorios();
     pruebas::ejecutarPruebasControladores();
+    pruebas::ejecutarPruebasEntrada();
     pruebas::ejecutarPruebasRendimiento();
     std::cout << "\nResultado: " << pruebas::resultados().exitosas << " pruebas exitosas, "
               << pruebas::resultados().fallidas << " fallidas.\n";
