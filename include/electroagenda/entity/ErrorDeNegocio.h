@@ -18,6 +18,7 @@ namespace electroagenda {
  */
 class ErrorDeNegocio : public std::runtime_error {
 public:
+    /** @param mensaje Motivo legible para el usuario. */
     explicit ErrorDeNegocio(const std::string& mensaje) : std::runtime_error(mensaje) {}
 };
 

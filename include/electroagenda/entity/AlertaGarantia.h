@@ -15,8 +15,10 @@ namespace electroagenda {
 /** @brief <<entity>> Aviso de garantía próxima a vencer. */
 class AlertaGarantia final : public Alerta {
 public:
+    /** @brief Crea el aviso con los días que faltan para que venza @p garantia. */
     AlertaGarantia(const Electrodomestico& equipo, const Garantia& garantia, const Fecha& hoy);
 
+    /** @brief "La garantia vence en N dia(s)". */
     [[nodiscard]] std::string getMensaje() const override;
     [[nodiscard]] EstadoTarea getNivel() const override { return EstadoTarea::PROXIMA; }
 };

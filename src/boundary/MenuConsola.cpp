@@ -36,6 +36,7 @@ enum class OpcionMenu : std::uint8_t {
 constexpr int kOpcionMinima = static_cast<int>(OpcionMenu::SALIR);
 constexpr int kOpcionMaxima = static_cast<int>(OpcionMenu::DAR_DE_BAJA);
 constexpr int kCodigoMaximo = 999999;
+constexpr int kPedirEquipo = 0;  // pantallaProgramarTarea: el usuario elige el equipo.
 constexpr int kRegistrarTecnicoNuevo = -1;
 constexpr int kSinTecnico = 0;
 constexpr char kSalirDelAcceso[] = "0";
@@ -104,7 +105,7 @@ void MenuConsola::ejecutarOpcion(int opcion) {
                 pantallaInventario();
                 break;
             case OpcionMenu::PROGRAMAR_TAREA:
-                pantallaProgramarTarea(0);
+                pantallaProgramarTarea(kPedirEquipo);
                 break;
             case OpcionMenu::PANEL_ALERTAS:
                 pantallaPanelAlertas();
@@ -272,7 +273,7 @@ int MenuConsola::seleccionarEquipo(bool incluirDadosDeBaja) {
 
 void MenuConsola::pantallaProgramarTarea(int idEquipo) {
     formato::titulo(std::cout, "PROGRAMAR TAREA DE MANTENIMIENTO");
-    if (idEquipo == 0) {
+    if (idEquipo == kPedirEquipo) {
         idEquipo = seleccionarEquipo();
     }
     const Electrodomestico equipo = inventario.obtenerEquipo(idEquipo);

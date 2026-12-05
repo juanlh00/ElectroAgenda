@@ -28,8 +28,11 @@ public:
 
     /** @brief Inserta o reemplaza la cuenta y la persiste de inmediato. */
     virtual void guardar(const Propietario& propietario) = 0;
+    /** @return La cuenta con ese usuario o std::nullopt si no existe. */
     [[nodiscard]] virtual std::optional<Propietario> buscarPorUsuario(const std::string& usuario) const = 0;
+    /** @return Verdadero si hay al menos una cuenta registrada. */
     [[nodiscard]] virtual bool existeAlguno() const = 0;
+    /** @return Código disponible para una cuenta nueva. */
     [[nodiscard]] virtual int siguienteId() const = 0;
 
 protected:

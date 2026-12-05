@@ -21,6 +21,7 @@ class TareaMantenimiento final {
 public:
     /** @brief Días antes del vencimiento en que la tarea pasa a estado PROXIMA. */
     static constexpr int DIAS_ANTICIPACION = 7;
+    /** @brief Frecuencia máxima permitida, en días (10 años). */
     static constexpr int FRECUENCIA_MAXIMA = 3650;
 
     /** @throws ErrorDeNegocio si el nombre está vacío o la frecuencia está fuera de 1..3650 días. */

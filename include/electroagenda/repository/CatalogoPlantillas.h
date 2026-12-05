@@ -15,6 +15,7 @@ namespace electroagenda {
 /** @brief <<repository>> Catálogo en memoria de plantillas de tareas (compone sus plantillas). */
 class CatalogoPlantillas final {
 public:
+    /** @brief Carga las plantillas con las frecuencias recomendadas por los fabricantes. */
     CatalogoPlantillas();
 
     /** @brief Tipos de electrodoméstico que tienen sugerencias, sin repetir y en orden de aparición. */

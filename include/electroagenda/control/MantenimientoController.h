@@ -23,6 +23,11 @@ namespace electroagenda {
  */
 class MantenimientoController final {
 public:
+    /**
+     * @param repositorioEquipos  Persistencia de los equipos y sus planes.
+     * @param repositorioTecnicos Persistencia de los técnicos compartidos.
+     * @param catalogo            Plantillas de tareas sugeridas.
+     */
     MantenimientoController(IRepositorioElectrodomesticos& repositorioEquipos,
                             IRepositorioTecnicos& repositorioTecnicos, const CatalogoPlantillas& catalogo);
 
@@ -57,6 +62,7 @@ public:
     /** @brief Registra un técnico reutilizable en servicios futuros. */
     std::shared_ptr<Tecnico> registrarTecnico(const std::string& nombre, const std::string& telefono);
 
+    /** @brief Técnicos registrados, en orden de código. */
     [[nodiscard]] std::vector<std::shared_ptr<Tecnico>> listarTecnicos() const;
 
     /** @brief Equipo con su garantía, plan y servicios (RF-12); incluye equipos dados de baja. */

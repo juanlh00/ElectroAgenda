@@ -23,6 +23,7 @@ namespace electroagenda {
  */
 class MenuConsola final {
 public:
+    /** @brief Recibe los controladores ya construidos (inyección de dependencias desde main). */
     MenuConsola(AutenticacionController& autenticacion, InventarioController& inventario,
                 MantenimientoController& mantenimiento, AlertaController& alertas);
 
@@ -47,7 +48,7 @@ private:
     void pantallaCrearCuenta();                 // CU-01 <<extend>>
     void pantallaRegistrarEquipo();             // CU-02
     void pantallaInventario();                  // RF-04
-    void pantallaProgramarTarea(int idEquipo);  // CU-03
+    void pantallaProgramarTarea(int idEquipo);  // CU-03 (kPedirEquipo = el usuario elige el equipo)
     void pantallaPanelAlertas();                // CU-04
     void pantallaRegistrarServicio();           // CU-05
     void pantallaHistorial();                   // CU-06

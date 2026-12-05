@@ -15,8 +15,10 @@ namespace electroagenda {
 /** @brief <<entity>> Aviso de una tarea VENCIDA o PROXIMA. Se asocia a la tarea sin poseerla. */
 class AlertaMantenimiento final : public Alerta {
 public:
+    /** @brief Crea el aviso con la próxima fecha y el estado de @p tarea en la fecha @p hoy. */
     AlertaMantenimiento(const Electrodomestico& equipo, const TareaMantenimiento& tarea, const Fecha& hoy);
 
+    /** @brief Nombre de la tarea y días de atraso o días que faltan. */
     [[nodiscard]] std::string getMensaje() const override;
     [[nodiscard]] EstadoTarea getNivel() const override { return nivel; }
     [[nodiscard]] const TareaMantenimiento& getTarea() const { return *tarea; }
