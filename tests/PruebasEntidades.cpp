@@ -10,6 +10,7 @@
 #include "electroagenda/entity/Fecha.h"
 #include "electroagenda/entity/Garantia.h"
 #include "electroagenda/entity/Propietario.h"
+#include "electroagenda/entity/ReporteCostos.h"
 #include "electroagenda/entity/TareaMantenimiento.h"
 #include "electroagenda/util/Sha256.h"
 
@@ -21,6 +22,7 @@ using electroagenda::Fecha;
 using electroagenda::Garantia;
 using electroagenda::Propietario;
 using electroagenda::RegistroServicio;
+using electroagenda::ReporteCostos;
 using electroagenda::TareaMantenimiento;
 using electroagenda::TipoServicio;
 
@@ -116,6 +118,37 @@ void pruebasPropietario() {
               "Rechaza usuarios con espacios");
 }
 
+void pruebasReporteCostos() {
+    seccion("Entidad ReporteCostos (RF-15, HU-12)");
+    Electrodomestico lavadora(1, "Lavadora", "Samsung", "WW90", "SN-1", "Patio", Fecha(2025, 6, 15), std::nullopt);
+    (void)lavadora.registrarServicio(Fecha(2026, 10, 10), TipoServicio::CORRECTIVO, "Cambio de bomba", 150000.0,
+                                     RegistroServicio::SIN_TAREA, nullptr);
+    (void)lavadora.registrarServicio(Fecha(2026, 11, 25), TipoServicio::PREVENTIVO, "Descalcificacion", 60000.0,
+                                     RegistroServicio::SIN_TAREA, nullptr);
+    (void)lavadora.registrarServicio(Fecha(2026, 12, 2), TipoServicio::PREVENTIVO, "Fuera del periodo", 40000.0,
+                                     RegistroServicio::SIN_TAREA, nullptr);
+    ReporteCostos reporte(Fecha(2026, 10, 1), Fecha(2026, 11, 30));
+    reporte.incluirEquipo(lavadora);
+    const auto& lineas = reporte.getLineas();
+    verificar(lineas.size() == 1 && lineas[0].costoPreventivo == 60000.0 && lineas[0].costoCorrectivo == 150000.0 &&
+                  lineas[0].costoTotal() == 210000.0,
+              "Suma preventivo $60.000 y correctivo $150.000: total $210.000");
+    verificar(lineas.size() == 1 && lineas[0].cantidadServicios == 2, "Un servicio fuera del periodo no se cuenta");
+    verificar(reporte.getTotalGeneral() == reporte.getTotalPreventivo() + reporte.getTotalCorrectivo(),
+              "El total general coincide con la suma de los totales por tipo");
+
+    ReporteCostos limites(Fecha(2026, 10, 10), Fecha(2026, 11, 25));
+    limites.incluirEquipo(lavadora);
+    verificar(!limites.estaVacio() && limites.getLineas()[0].cantidadServicios == 2,
+              "Los limites del periodo son inclusivos");
+
+    ReporteCostos vacio(Fecha(2025, 1, 1), Fecha(2025, 1, 31));
+    vacio.incluirEquipo(lavadora);
+    verificar(vacio.estaVacio(), "Un periodo sin servicios produce un reporte vacio");
+    verificar(lanzaErrorDeNegocio([] { ReporteCostos(Fecha(2026, 11, 30), Fecha(2026, 10, 1)); }),
+              "Rechaza un periodo con la fecha final anterior a la inicial");
+}
+
 }  // namespace
 
 void ejecutarPruebasEntidades() {
@@ -124,6 +157,7 @@ void ejecutarPruebasEntidades() {
     pruebasElectrodomestico();
     pruebasGarantia();
     pruebasPropietario();
+    pruebasReporteCostos();
 }
 
 }  // namespace pruebas

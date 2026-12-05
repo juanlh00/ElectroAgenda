@@ -12,6 +12,7 @@
 #include "electroagenda/control/AutenticacionController.h"
 #include "electroagenda/control/InventarioController.h"
 #include "electroagenda/control/MantenimientoController.h"
+#include "electroagenda/control/ReporteController.h"
 
 namespace electroagenda {
 
@@ -25,7 +26,7 @@ class MenuConsola final {
 public:
     /** @brief Recibe los controladores ya construidos (inyección de dependencias desde main). */
     MenuConsola(AutenticacionController& autenticacion, InventarioController& inventario,
-                MantenimientoController& mantenimiento, AlertaController& alertas);
+                MantenimientoController& mantenimiento, AlertaController& alertas, ReporteController& reportes);
 
     MenuConsola(const MenuConsola&) = delete;
     MenuConsola& operator=(const MenuConsola&) = delete;
@@ -41,6 +42,7 @@ private:
     InventarioController& inventario;
     MantenimientoController& mantenimiento;
     AlertaController& alertas;
+    ReporteController& reportes;
     LectorEntrada lector;
 
     // Pantallas (una por caso de uso).
@@ -53,6 +55,7 @@ private:
     void pantallaRegistrarServicio();           // CU-05
     void pantallaHistorial();                   // CU-06
     void pantallaDarDeBaja();                   // CU-07
+    void pantallaReporteCostos();               // CU-10
 
     // Apoyo.
     [[nodiscard]] int mostrarMenuPrincipal();

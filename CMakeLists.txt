@@ -45,6 +45,7 @@ add_library(electroagenda_nucleo STATIC
     src/entity/AlertaMantenimiento.cpp
     src/entity/AlertaGarantia.cpp
     src/entity/PanelAlertas.cpp
+    src/entity/ReporteCostos.cpp
     src/repository/ArchivoDeTexto.cpp
     src/repository/RepositorioPropietarios.cpp
     src/repository/RepositorioTecnicos.cpp
@@ -54,6 +55,7 @@ add_library(electroagenda_nucleo STATIC
     src/control/InventarioController.cpp
     src/control/MantenimientoController.cpp
     src/control/AlertaController.cpp
+    src/control/ReporteController.cpp
     src/util/Sha256.cpp
 )
 target_include_directories(electroagenda_nucleo PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/include)

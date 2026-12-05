@@ -15,6 +15,7 @@
 #include "electroagenda/control/AutenticacionController.h"
 #include "electroagenda/control/InventarioController.h"
 #include "electroagenda/control/MantenimientoController.h"
+#include "electroagenda/control/ReporteController.h"
 #include "electroagenda/repository/CatalogoPlantillas.h"
 #include "electroagenda/repository/RepositorioElectrodomesticos.h"
 #include "electroagenda/repository/RepositorioPropietarios.h"
@@ -33,8 +34,9 @@ int main() {
         InventarioController inventario(repositorioEquipos, catalogo);
         MantenimientoController mantenimiento(repositorioEquipos, repositorioTecnicos, catalogo);
         AlertaController alertas(repositorioEquipos);
+        ReporteController reportes(repositorioEquipos);
 
-        MenuConsola menu(autenticacion, inventario, mantenimiento, alertas);
+        MenuConsola menu(autenticacion, inventario, mantenimiento, alertas, reportes);
         menu.ejecutar();
     } catch (const std::exception& error) {
         std::cerr << "Error critico al iniciar ElectroAgenda: " << error.what() << "\n";
