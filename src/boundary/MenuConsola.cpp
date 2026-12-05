@@ -246,18 +246,19 @@ void MenuConsola::pantallaInventario() {
     }
 }
 
-int MenuConsola::seleccionarEquipo() {
-    const auto activos = inventario.listarActivos();
-    if (activos.empty()) {
-        throw ErrorDeNegocio("No hay electrodomesticos activos. Registre uno primero (opcion 1).");
+int MenuConsola::seleccionarEquipo(bool incluirDadosDeBaja) {
+    const auto equipos = incluirDadosDeBaja ? inventario.listarTodos() : inventario.listarActivos();
+    if (equipos.empty()) {
+        throw ErrorDeNegocio(std::string("No hay electrodomesticos ") +
+                             (incluirDadosDeBaja ? "registrados" : "activos") + ". Registre uno primero (opcion 1).");
     }
-    std::cout << "  Electrodomesticos activos:\n";
-    for (const auto& equipo : activos) {
-        std::cout << "    " << equipo.descripcionCorta() << "\n";
+    std::cout << (incluirDadosDeBaja ? "  Electrodomesticos registrados:\n" : "  Electrodomesticos activos:\n");
+    for (const auto& equipo : equipos) {
+        std::cout << "    " << equipo.descripcionCorta() << (equipo.estaActivo() ? "" : "  [DADO DE BAJA]") << "\n";
     }
     while (true) {  // HU-09: un codigo que no esta en la lista se vuelve a pedir sin perder lo escrito.
         const int codigo = lector.leerEntero("Codigo del electrodomestico", 1, kCodigoMaximo);
-        const bool estaEnLista = std::any_of(activos.begin(), activos.end(), [codigo](const Electrodomestico& equipo) {
+        const bool estaEnLista = std::any_of(equipos.begin(), equipos.end(), [codigo](const Electrodomestico& equipo) {
             return equipo.getId() == codigo;
         });
         if (estaEnLista) {
@@ -409,7 +410,7 @@ int MenuConsola::seleccionarTecnico() {
 
 void MenuConsola::pantallaHistorial() {
     formato::titulo(std::cout, "HISTORIAL DEL ELECTRODOMESTICO");
-    const int idEquipo = seleccionarEquipo();
+    const int idEquipo = seleccionarEquipo(true);  // HU-10: el historial de los equipos dados de baja se conserva.
     const Electrodomestico equipo = mantenimiento.consultarHistorial(idEquipo);
     const Fecha hoy = Fecha::hoy();
     std::cout << "\n  " << equipo.descripcionCorta() << "\n"

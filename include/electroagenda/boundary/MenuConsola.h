@@ -58,7 +58,7 @@ private:
     void ejecutarOpcion(int opcion);
     void mostrarResumenAlertas();
     [[nodiscard]] std::string seleccionarTipoEquipo();
-    [[nodiscard]] int seleccionarEquipo();
+    [[nodiscard]] int seleccionarEquipo(bool incluirDadosDeBaja = false);
     [[nodiscard]] int seleccionarTecnico();
     [[nodiscard]] int seleccionarTareaCumplida(const Electrodomestico& equipo, TipoServicio tipo);
     void programarUnaTarea(int idEquipo, const Electrodomestico& equipo);

@@ -52,6 +52,9 @@ void pruebasInventario() {
     inventario.darDeBaja(id);
     verificar(inventario.listarActivos().empty() && repositorio.buscarPorId(id).has_value(),
               "Dar de baja lo saca del inventario activo y conserva su registro");
+    const auto todos = inventario.listarTodos();
+    verificar(todos.size() == 1 && !todos.front().estaActivo(),
+              "El equipo dado de baja sigue disponible para consultar su historial (HU-10)");
 }
 
 void pruebasMantenimiento() {
