@@ -24,9 +24,13 @@ public:
     /** @brief Valor de idTarea cuando el servicio no cumple ninguna tarea del plan. */
     static constexpr int SIN_TAREA = 0;
 
+    /** @brief Costo máximo aceptado para un servicio, en pesos (HU-08). */
+    static constexpr double COSTO_MAXIMO = 100000000.0;
+
     /**
-     * @throws ErrorDeNegocio si la descripción está vacía, el costo es negativo o un servicio
-     *         correctivo intenta cumplir una tarea del plan preventivo.
+     * @throws ErrorDeNegocio si la descripción está vacía, el costo no es un número finito, es
+     *         negativo o supera COSTO_MAXIMO, o un servicio correctivo intenta cumplir una tarea
+     *         del plan preventivo.
      */
     RegistroServicio(int id, const Fecha& fecha, TipoServicio tipo, std::string descripcion, double costo, int idTarea,
                      std::shared_ptr<Tecnico> tecnico);
