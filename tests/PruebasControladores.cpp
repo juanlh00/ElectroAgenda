@@ -11,6 +11,7 @@
 #include "electroagenda/control/AutenticacionController.h"
 #include "electroagenda/control/InventarioController.h"
 #include "electroagenda/control/MantenimientoController.h"
+#include "electroagenda/control/ReporteController.h"
 #include "electroagenda/repository/CatalogoPlantillas.h"
 
 namespace pruebas {
@@ -25,6 +26,7 @@ using electroagenda::InventarioController;
 using electroagenda::MantenimientoController;
 using electroagenda::PanelAlertas;
 using electroagenda::RegistroServicio;
+using electroagenda::ReporteController;
 using electroagenda::ResultadoAcceso;
 using electroagenda::TipoServicio;
 
@@ -133,6 +135,29 @@ void pruebasAutenticacion() {
     verificar(!autenticacion.sesionVigente(), "La sesion expira por inactividad");
 }
 
+void pruebasReportes() {
+    seccion("ReporteController (CU-10, HU-12)");
+    RepositorioElectrodomesticosEnMemoria repositorio;
+    Electrodomestico activo(1, "Nevera", "LG", "", "", "Cocina", Fecha(2024, 1, 10), std::nullopt);
+    (void)activo.registrarServicio(Fecha(2026, 3, 5), TipoServicio::PREVENTIVO, "Limpieza", 50000.0,
+                                   RegistroServicio::SIN_TAREA, nullptr);
+    Electrodomestico deBaja(2, "Estufa", "Haceb", "", "", "Cocina", Fecha(2020, 1, 1), std::nullopt);
+    (void)deBaja.registrarServicio(Fecha(2026, 2, 1), TipoServicio::CORRECTIVO, "Cambio de perilla", 30000.0,
+                                   RegistroServicio::SIN_TAREA, nullptr);
+    deBaja.darDeBaja();
+    repositorio.guardar(activo);
+    repositorio.guardar(deBaja);
+    const ReporteController reportes(repositorio);
+
+    const auto reporte = reportes.generarReporteCostos(Fecha(2026, 1, 1), Fecha(2026, 12, 31));
+    verificar(reporte.getLineas().size() == 2 && reporte.getTotalGeneral() == 80000.0,
+              "El reporte incluye los equipos dados de baja con servicios en el periodo");
+    verificar(!reporte.getLineas()[1].equipoActivo, "El equipo dado de baja queda marcado en su linea");
+    verificar(lanzaErrorDeNegocio(
+                  [&reportes] { (void)reportes.generarReporteCostos(Fecha(2026, 12, 31), Fecha(2026, 1, 1)); }),
+              "Rechaza un periodo invertido");
+}
+
 }  // namespace
 
 void ejecutarPruebasControladores() {
@@ -140,6 +165,7 @@ void ejecutarPruebasControladores() {
     pruebasMantenimiento();
     pruebasAlertas();
     pruebasAutenticacion();
+    pruebasReportes();
 }
 
 }  // namespace pruebas

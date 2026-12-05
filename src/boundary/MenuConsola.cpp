@@ -31,10 +31,11 @@ enum class OpcionMenu : std::uint8_t {
     REGISTRAR_SERVICIO = 5,
     HISTORIAL = 6,
     DAR_DE_BAJA = 7,
+    REPORTE_COSTOS = 8,
 };
 
 constexpr int kOpcionMinima = static_cast<int>(OpcionMenu::SALIR);
-constexpr int kOpcionMaxima = static_cast<int>(OpcionMenu::DAR_DE_BAJA);
+constexpr int kOpcionMaxima = static_cast<int>(OpcionMenu::REPORTE_COSTOS);
 constexpr int kCodigoMaximo = 999999;
 constexpr int kPedirEquipo = 0;  // pantallaProgramarTarea: el usuario elige el equipo.
 constexpr int kRegistrarTecnicoNuevo = -1;
@@ -44,8 +45,12 @@ constexpr char kSalirDelAcceso[] = "0";
 }  // namespace
 
 MenuConsola::MenuConsola(AutenticacionController& autenticacion, InventarioController& inventario,
-                         MantenimientoController& mantenimiento, AlertaController& alertas)
-    : autenticacion(autenticacion), inventario(inventario), mantenimiento(mantenimiento), alertas(alertas) {}
+                         MantenimientoController& mantenimiento, AlertaController& alertas, ReporteController& reportes)
+    : autenticacion(autenticacion),
+      inventario(inventario),
+      mantenimiento(mantenimiento),
+      alertas(alertas),
+      reportes(reportes) {}
 
 // ----------------------------------------------------------------------------- ciclo principal
 
@@ -91,6 +96,7 @@ int MenuConsola::mostrarMenuPrincipal() {
               << "  5. Registrar servicio tecnico\n"
               << "  6. Consultar historial de un equipo\n"
               << "  7. Dar de baja un electrodomestico\n"
+              << "  8. Reporte de costos por periodo\n"
               << "  0. Cerrar sesion y salir\n";
     return lector.leerEntero("Seleccione una opcion", kOpcionMinima, kOpcionMaxima);
 }
@@ -118,6 +124,9 @@ void MenuConsola::ejecutarOpcion(int opcion) {
                 break;
             case OpcionMenu::DAR_DE_BAJA:
                 pantallaDarDeBaja();
+                break;
+            case OpcionMenu::REPORTE_COSTOS:
+                pantallaReporteCostos();
                 break;
             case OpcionMenu::SALIR:
                 break;
@@ -468,6 +477,41 @@ void MenuConsola::pantallaDarDeBaja() {
     }
     inventario.darDeBaja(idEquipo);
     std::cout << "[OK] El equipo fue dado de baja. Su historial se conserva.\n";
+}
+
+// ----------------------------------------------------------------------------- CU-10 Reporte de costos
+
+void MenuConsola::pantallaReporteCostos() {
+    formato::titulo(std::cout, "REPORTE DE COSTOS POR PERIODO");
+    const Fecha hoy = Fecha::hoy();
+    Fecha desde = hoy;
+    Fecha hasta = hoy;
+    while (true) {  // Un periodo invertido se vuelve a pedir.
+        desde = lector.leerFechaConValorPorDefecto("Fecha inicial", Fecha(hoy.getAnio(), 1, 1));
+        hasta = lector.leerFechaConValorPorDefecto("Fecha final", hoy);
+        if (desde <= hasta) {
+            break;
+        }
+        std::cout << "  [!] La fecha final es anterior a la inicial. Ingrese el periodo de nuevo.\n";
+    }
+    const ReporteCostos reporte = reportes.generarReporteCostos(desde, hasta);
+    std::cout << "\n  Periodo: " << reporte.getDesde().aTexto() << " a " << reporte.getHasta().aTexto() << "\n\n";
+    if (reporte.estaVacio()) {
+        std::cout << "  No hay servicios en el periodo.\n";
+        return;
+    }
+    std::cout << "  " << std::left << std::setw(38) << "Equipo" << std::setw(11) << "Servicios" << std::setw(16)
+              << "Preventivo" << std::setw(16) << "Correctivo" << "Total\n";
+    for (const auto& linea : reporte.getLineas()) {
+        const std::string equipo = linea.descripcion + (linea.equipoActivo ? "" : " [BAJA]");
+        std::cout << "  " << std::left << std::setw(38) << formato::recortar(equipo, 37) << std::setw(11)
+                  << linea.cantidadServicios << std::setw(16) << formato::moneda(linea.costoPreventivo) << std::setw(16)
+                  << formato::moneda(linea.costoCorrectivo) << formato::moneda(linea.costoTotal()) << "\n";
+    }
+    std::cout << "  " << std::string(85, '-') << "\n"
+              << "  " << std::left << std::setw(49) << "TOTAL" << std::setw(16)
+              << formato::moneda(reporte.getTotalPreventivo()) << std::setw(16)
+              << formato::moneda(reporte.getTotalCorrectivo()) << formato::moneda(reporte.getTotalGeneral()) << "\n";
 }
 
 }  // namespace electroagenda
