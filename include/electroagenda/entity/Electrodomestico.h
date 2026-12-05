@@ -72,6 +72,9 @@ public:
 
     /** @brief Suma de los costos de todos los servicios (atributo derivado /costoTotal). */
     [[nodiscard]] double calcularCostoTotal() const;
+
+    /** @brief Copia de los servicios ordenada por fecha; los del mismo día conservan su orden de registro. */
+    [[nodiscard]] std::vector<RegistroServicio> serviciosEnOrdenCronologico() const;
     [[nodiscard]] bool estaActivo() const { return estado == EstadoEquipo::ACTIVO; }
 
     /** @brief Texto corto para listas: "#id tipo marca modelo (ubicación)". */

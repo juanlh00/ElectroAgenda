@@ -98,7 +98,7 @@ DocumentoPdf ReporteController::construirHojaDeVida(const Electrodomestico& equi
         documento.agregarLinea("Sin servicios registrados.");
     } else {
         documento.agregarFilaTabla({"Fecha", "Tipo", "Descripción", "Técnico", "Costo"}, kColumnasServicios, true);
-        for (const auto& servicio : equipo.getServicios()) {
+        for (const auto& servicio : equipo.serviciosEnOrdenCronologico()) {
             (servicio.esPreventivo() ? costoPreventivo : costoCorrectivo) += servicio.getCosto();
             const auto& tecnico = servicio.getTecnico();
             if (tecnico) {

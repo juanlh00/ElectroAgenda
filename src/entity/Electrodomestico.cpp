@@ -107,6 +107,13 @@ double Electrodomestico::calcularCostoTotal() const {
                            [](double total, const RegistroServicio& servicio) { return total + servicio.getCosto(); });
 }
 
+std::vector<RegistroServicio> Electrodomestico::serviciosEnOrdenCronologico() const {
+    std::vector<RegistroServicio> ordenados = servicios;
+    std::stable_sort(ordenados.begin(), ordenados.end(),
+                     [](const RegistroServicio& a, const RegistroServicio& b) { return a.getFecha() < b.getFecha(); });
+    return ordenados;
+}
+
 std::string Electrodomestico::descripcionCorta() const {
     std::string texto = "#" + std::to_string(id) + " " + tipo + " " + marca;
     if (!modelo.empty()) {
