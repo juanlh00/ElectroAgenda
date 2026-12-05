@@ -13,9 +13,12 @@
 #include <iomanip>
 #include <iostream>
 #include <optional>
+#include <vector>
 
 #include "electroagenda/boundary/FormatoConsola.h"
+#include "electroagenda/entity/AlertaMantenimiento.h"
 #include "electroagenda/entity/ErrorDeNegocio.h"
+#include "electroagenda/repository/ErrorDePersistencia.h"
 
 namespace electroagenda {
 
@@ -31,11 +34,15 @@ enum class OpcionMenu : std::uint8_t {
     REGISTRAR_SERVICIO = 5,
     HISTORIAL = 6,
     DAR_DE_BAJA = 7,
+    REPORTE_COSTOS = 8,
+    HOJA_DE_VIDA = 9,
 };
 
 constexpr int kOpcionMinima = static_cast<int>(OpcionMenu::SALIR);
-constexpr int kOpcionMaxima = static_cast<int>(OpcionMenu::DAR_DE_BAJA);
+constexpr char kVersion[] = "2.0.0";
+constexpr int kOpcionMaxima = static_cast<int>(OpcionMenu::HOJA_DE_VIDA);
 constexpr int kCodigoMaximo = 999999;
+constexpr int kPedirEquipo = 0;  // pantallaProgramarTarea: el usuario elige el equipo.
 constexpr int kRegistrarTecnicoNuevo = -1;
 constexpr int kSinTecnico = 0;
 constexpr char kSalirDelAcceso[] = "0";
@@ -43,15 +50,21 @@ constexpr char kSalirDelAcceso[] = "0";
 }  // namespace
 
 MenuConsola::MenuConsola(AutenticacionController& autenticacion, InventarioController& inventario,
-                         MantenimientoController& mantenimiento, AlertaController& alertas)
-    : autenticacion(autenticacion), inventario(inventario), mantenimiento(mantenimiento), alertas(alertas) {}
+                         MantenimientoController& mantenimiento, AlertaController& alertas, ReporteController& reportes,
+                         BitacoraErrores& bitacora)
+    : autenticacion(autenticacion),
+      inventario(inventario),
+      mantenimiento(mantenimiento),
+      alertas(alertas),
+      reportes(reportes),
+      bitacora(bitacora) {}
 
 // ----------------------------------------------------------------------------- ciclo principal
 
 void MenuConsola::ejecutar() {
     std::cout << "================================================================\n"
               << "  ELECTROAGENDA - Mantenimiento preventivo de electrodomesticos\n"
-              << "  Sprint 1 - Nucleo funcional del MVP\n"
+              << "  Version " << kVersion << " - MVP final\n"
               << "================================================================\n";
     try {
         while (true) {
@@ -78,6 +91,10 @@ void MenuConsola::ejecutar() {
         }
     } catch (const FinDeEntrada&) {
         std::cout << "\n\nEntrada finalizada. ElectroAgenda se cierra de forma segura.\n";
+    } catch (const std::exception& error) {  // Fallo fuera de una opcion del menu (p. ej., al crear la cuenta).
+        bitacora.registrar("sesion", error.what());
+        std::cout << "\n[!] ElectroAgenda encontro un problema y debe cerrarse. Los datos ya guardados se conservan.\n"
+                  << "    El detalle tecnico quedo registrado en " << bitacora.getRuta().string() << ".\n";
     }
 }
 
@@ -90,6 +107,8 @@ int MenuConsola::mostrarMenuPrincipal() {
               << "  5. Registrar servicio tecnico\n"
               << "  6. Consultar historial de un equipo\n"
               << "  7. Dar de baja un electrodomestico\n"
+              << "  8. Reporte de costos por periodo\n"
+              << "  9. Generar hoja de vida de un equipo (PDF)\n"
               << "  0. Cerrar sesion y salir\n";
     return lector.leerEntero("Seleccione una opcion", kOpcionMinima, kOpcionMaxima);
 }
@@ -104,7 +123,7 @@ void MenuConsola::ejecutarOpcion(int opcion) {
                 pantallaInventario();
                 break;
             case OpcionMenu::PROGRAMAR_TAREA:
-                pantallaProgramarTarea(0);
+                pantallaProgramarTarea(kPedirEquipo);
                 break;
             case OpcionMenu::PANEL_ALERTAS:
                 pantallaPanelAlertas();
@@ -118,6 +137,12 @@ void MenuConsola::ejecutarOpcion(int opcion) {
             case OpcionMenu::DAR_DE_BAJA:
                 pantallaDarDeBaja();
                 break;
+            case OpcionMenu::REPORTE_COSTOS:
+                pantallaReporteCostos();
+                break;
+            case OpcionMenu::HOJA_DE_VIDA:
+                pantallaHojaDeVida();
+                break;
             case OpcionMenu::SALIR:
                 break;
         }
@@ -125,8 +150,17 @@ void MenuConsola::ejecutarOpcion(int opcion) {
         std::cout << "\n[!] No se pudo completar la operacion: " << error.what() << "\n";
     } catch (const FinDeEntrada&) {
         throw;  // Se maneja en ejecutar().
+    } catch (const ErrorDePersistencia& error) {
+        // RNF-04: el usuario recibe una explicacion y una accion; la causa tecnica va a la bitacora.
+        bitacora.registrar("persistencia", error.what());
+        std::cout << "\n[!] No se pudieron guardar los cambios en el disco. Los datos anteriores se conservan.\n"
+                  << "    Cierre los archivos de ElectroAgenda abiertos en otros programas (por ejemplo, un PDF),\n"
+                  << "    verifique que haya espacio disponible e intente de nuevo.\n"
+                  << "    El detalle tecnico quedo registrado en " << bitacora.getRuta().string() << ".\n";
     } catch (const std::exception& error) {
-        std::cout << "\n[!] Error inesperado: " << error.what() << "\n";
+        bitacora.registrar("inesperado", error.what());
+        std::cout << "\n[!] Ocurrio un error inesperado y la operacion se cancelo. Puede seguir usando ElectroAgenda.\n"
+                  << "    El detalle tecnico quedo registrado en " << bitacora.getRuta().string() << ".\n";
     }
 }
 
@@ -186,11 +220,15 @@ void MenuConsola::mostrarResumenAlertas() {
     const int vencidas = panel.contar(EstadoTarea::VENCIDA);
     const int proximas = panel.contar(EstadoTarea::PROXIMA);
     if (vencidas + proximas == 0) {
-        std::cout << "  No tiene alertas pendientes.\n";
-        return;
+        std::cout << "  No tiene alertas pendientes.";
+    } else {
+        std::cout << "  Tiene " << vencidas << " alerta(s) vencida(s) y " << proximas
+                  << " proxima(s). Revise la opcion 4.";
     }
-    std::cout << "  Tiene " << vencidas << " alerta(s) vencida(s) y " << proximas
-              << " proxima(s). Revise la opcion 4.\n";
+    if (panel.getTareasPospuestas() > 0) {
+        std::cout << " (" << panel.getTareasPospuestas() << " pospuesta(s))";
+    }
+    std::cout << "\n";
 }
 
 // ----------------------------------------------------------------------------- CU-02 Registrar electrodomestico
@@ -246,23 +284,33 @@ void MenuConsola::pantallaInventario() {
     }
 }
 
-int MenuConsola::seleccionarEquipo() {
-    const auto activos = inventario.listarActivos();
-    if (activos.empty()) {
-        throw ErrorDeNegocio("No hay electrodomesticos activos. Registre uno primero (opcion 1).");
+int MenuConsola::seleccionarEquipo(bool incluirDadosDeBaja) {
+    const auto equipos = incluirDadosDeBaja ? inventario.listarTodos() : inventario.listarActivos();
+    if (equipos.empty()) {
+        throw ErrorDeNegocio(std::string("No hay electrodomesticos ") +
+                             (incluirDadosDeBaja ? "registrados" : "activos") + ". Registre uno primero (opcion 1).");
     }
-    std::cout << "  Electrodomesticos activos:\n";
-    for (const auto& equipo : activos) {
-        std::cout << "    " << equipo.descripcionCorta() << "\n";
+    std::cout << (incluirDadosDeBaja ? "  Electrodomesticos registrados:\n" : "  Electrodomesticos activos:\n");
+    for (const auto& equipo : equipos) {
+        std::cout << "    " << equipo.descripcionCorta() << (equipo.estaActivo() ? "" : "  [DADO DE BAJA]") << "\n";
     }
-    return lector.leerEntero("Codigo del electrodomestico", 1, kCodigoMaximo);
+    while (true) {  // HU-09: un codigo que no esta en la lista se vuelve a pedir sin perder lo escrito.
+        const int codigo = lector.leerEntero("Codigo del electrodomestico", 1, kCodigoMaximo);
+        const bool estaEnLista = std::any_of(equipos.begin(), equipos.end(), [codigo](const Electrodomestico& equipo) {
+            return equipo.getId() == codigo;
+        });
+        if (estaEnLista) {
+            return codigo;
+        }
+        std::cout << "  [!] El codigo " << codigo << " no esta en la lista.\n";
+    }
 }
 
 // ----------------------------------------------------------------------------- CU-03 Programar tarea
 
 void MenuConsola::pantallaProgramarTarea(int idEquipo) {
     formato::titulo(std::cout, "PROGRAMAR TAREA DE MANTENIMIENTO");
-    if (idEquipo == 0) {
+    if (idEquipo == kPedirEquipo) {
         idEquipo = seleccionarEquipo();
     }
     const Electrodomestico equipo = inventario.obtenerEquipo(idEquipo);
@@ -313,9 +361,10 @@ void MenuConsola::pantallaPanelAlertas() {
     const PanelAlertas panel = alertas.generarPanel(hoy);
     std::cout << "  Vencidas: " << panel.contar(EstadoTarea::VENCIDA)
               << "   |   Proximas: " << panel.contar(EstadoTarea::PROXIMA)
-              << "   |   Tareas al dia: " << panel.getTareasAlDia() << "\n\n";
+              << "   |   Tareas al dia: " << panel.getTareasAlDia()
+              << "   |   Pospuestas: " << panel.getTareasPospuestas() << "\n\n";
     if (panel.estaVacio()) {
-        std::cout << "  No hay alertas: todos los mantenimientos estan al dia.\n";
+        std::cout << "  No hay alertas pendientes por atender.\n";
         return;
     }
     for (const auto& alerta : panel.getAlertas()) {
@@ -324,6 +373,38 @@ void MenuConsola::pantallaPanelAlertas() {
                   << "            " << alerta->getMensaje() << " - fecha limite " << alerta->getFechaObjetivo().aTexto()
                   << "\n";
     }
+    pantallaPosponerAlerta(panel, hoy);
+}
+
+// ----------------------------------------------------------------------------- CU-08 Posponer alerta
+
+void MenuConsola::pantallaPosponerAlerta(const PanelAlertas& panel, const Fecha& hoy) {
+    std::vector<const AlertaMantenimiento*> posponibles;  // Las alertas de garantia no se posponen.
+    for (const auto& alerta : panel.getAlertas()) {
+        if (const auto* mantenimientoPendiente = dynamic_cast<const AlertaMantenimiento*>(alerta.get())) {
+            posponibles.push_back(mantenimientoPendiente);
+        }
+    }
+    if (posponibles.empty() || !lector.confirmar("\nDesea posponer una alerta de mantenimiento?")) {
+        return;
+    }
+    std::cout << "  Alertas de mantenimiento:\n";
+    for (std::size_t i = 0; i < posponibles.size(); ++i) {
+        std::cout << "    " << (i + 1) << ". " << posponibles[i]->getEquipo().descripcionCorta() << " - "
+                  << posponibles[i]->getTarea().getNombre() << "\n";
+    }
+    const int eleccion =
+        lector.leerEntero("Numero de la alerta (0 = cancelar)", 0, static_cast<int>(posponibles.size()));
+    if (eleccion == 0) {
+        return;
+    }
+    const AlertaMantenimiento& alerta = *posponibles[static_cast<std::size_t>(eleccion - 1)];
+    const int dias = lector.leerEntero("Dias a posponer (1 a 30)", 1, TareaMantenimiento::DIAS_MAXIMOS_POSPOSICION);
+    const TareaMantenimiento tarea =
+        mantenimiento.posponerTarea(alerta.getEquipo().getId(), alerta.getTarea().getId(), dias, hoy);
+    std::cout << "\n[OK] La alerta \"" << tarea.getNombre() << "\" no se mostrara hasta el "
+              << tarea.getPospuestaHasta().value_or(hoy).aTexto() << ".\n"
+              << "     La fecha del mantenimiento no cambia: " << tarea.calcularProximaFecha().aTexto() << ".\n";
 }
 
 // ----------------------------------------------------------------------------- CU-05 Registrar servicio
@@ -341,7 +422,7 @@ void MenuConsola::pantallaRegistrarServicio() {
     const TipoServicio tipo = opcionTipo == 1 ? TipoServicio::PREVENTIVO : TipoServicio::CORRECTIVO;
     const int idTarea = seleccionarTareaCumplida(equipo, tipo);
     const std::string descripcion = lector.leerTexto("Descripcion del trabajo realizado", true);
-    const double costo = lector.leerDecimal("Costo en pesos", 0.0);
+    const double costo = lector.leerDecimal("Costo en pesos", 0.0, RegistroServicio::COSTO_MAXIMO);
     const int idTecnico = seleccionarTecnico();
 
     const RegistroServicio servicio =
@@ -362,7 +443,14 @@ int MenuConsola::seleccionarTareaCumplida(const Electrodomestico& equipo, TipoSe
     if (tipo != TipoServicio::PREVENTIVO || equipo.getTareas().empty()) {
         return RegistroServicio::SIN_TAREA;
     }
-    return lector.leerEntero("Codigo de la tarea que cumple (0 = ninguna)", RegistroServicio::SIN_TAREA, kCodigoMaximo);
+    while (true) {  // HU-09: una tarea que no pertenece al equipo se vuelve a pedir.
+        const int codigo = lector.leerEntero("Codigo de la tarea que cumple (0 = ninguna)", RegistroServicio::SIN_TAREA,
+                                             kCodigoMaximo);
+        if (codigo == RegistroServicio::SIN_TAREA || equipo.buscarTarea(codigo) != nullptr) {
+            return codigo;
+        }
+        std::cout << "  [!] El equipo no tiene una tarea con el codigo " << codigo << ".\n";
+    }
 }
 
 int MenuConsola::seleccionarTecnico() {
@@ -393,7 +481,7 @@ int MenuConsola::seleccionarTecnico() {
 
 void MenuConsola::pantallaHistorial() {
     formato::titulo(std::cout, "HISTORIAL DEL ELECTRODOMESTICO");
-    const int idEquipo = seleccionarEquipo();
+    const int idEquipo = seleccionarEquipo(true);  // HU-10: el historial de los equipos dados de baja se conserva.
     const Electrodomestico equipo = mantenimiento.consultarHistorial(idEquipo);
     const Fecha hoy = Fecha::hoy();
     std::cout << "\n  " << equipo.descripcionCorta() << "\n"
@@ -425,7 +513,7 @@ void MenuConsola::mostrarCostos(const Electrodomestico& equipo) {
     double costoCorrectivo = 0.0;
     std::cout << "  " << std::left << std::setw(12) << "Fecha" << std::setw(12) << "Tipo" << std::setw(42)
               << "Descripcion" << std::setw(22) << "Tecnico" << "Costo\n";
-    for (const auto& servicio : equipo.getServicios()) {
+    for (const auto& servicio : equipo.serviciosEnOrdenCronologico()) {
         (servicio.esPreventivo() ? costoPreventivo : costoCorrectivo) += servicio.getCosto();
         const auto& tecnico = servicio.getTecnico();
         std::cout << "  " << std::left << std::setw(12) << servicio.getFecha().aTexto() << std::setw(12)
@@ -450,6 +538,51 @@ void MenuConsola::pantallaDarDeBaja() {
     }
     inventario.darDeBaja(idEquipo);
     std::cout << "[OK] El equipo fue dado de baja. Su historial se conserva.\n";
+}
+
+// ----------------------------------------------------------------------------- CU-10 Reporte de costos
+
+void MenuConsola::pantallaReporteCostos() {
+    formato::titulo(std::cout, "REPORTE DE COSTOS POR PERIODO");
+    const Fecha hoy = Fecha::hoy();
+    Fecha desde = hoy;
+    Fecha hasta = hoy;
+    while (true) {  // Un periodo invertido se vuelve a pedir.
+        desde = lector.leerFechaConValorPorDefecto("Fecha inicial", Fecha(hoy.getAnio(), 1, 1));
+        hasta = lector.leerFechaConValorPorDefecto("Fecha final", hoy);
+        if (desde <= hasta) {
+            break;
+        }
+        std::cout << "  [!] La fecha final es anterior a la inicial. Ingrese el periodo de nuevo.\n";
+    }
+    const ReporteCostos reporte = reportes.generarReporteCostos(desde, hasta);
+    std::cout << "\n  Periodo: " << reporte.getDesde().aTexto() << " a " << reporte.getHasta().aTexto() << "\n\n";
+    if (reporte.estaVacio()) {
+        std::cout << "  No hay servicios en el periodo.\n";
+        return;
+    }
+    std::cout << "  " << std::left << std::setw(38) << "Equipo" << std::setw(11) << "Servicios" << std::setw(16)
+              << "Preventivo" << std::setw(16) << "Correctivo" << "Total\n";
+    for (const auto& linea : reporte.getLineas()) {
+        const std::string equipo = linea.descripcion + (linea.equipoActivo ? "" : " [BAJA]");
+        std::cout << "  " << std::left << std::setw(38) << formato::recortar(equipo, 37) << std::setw(11)
+                  << linea.cantidadServicios << std::setw(16) << formato::moneda(linea.costoPreventivo) << std::setw(16)
+                  << formato::moneda(linea.costoCorrectivo) << formato::moneda(linea.costoTotal()) << "\n";
+    }
+    std::cout << "  " << std::string(85, '-') << "\n"
+              << "  " << std::left << std::setw(49) << "TOTAL" << std::setw(16)
+              << formato::moneda(reporte.getTotalPreventivo()) << std::setw(16)
+              << formato::moneda(reporte.getTotalCorrectivo()) << formato::moneda(reporte.getTotalGeneral()) << "\n";
+}
+
+// ----------------------------------------------------------------------------- CU-09 Hoja de vida en PDF
+
+void MenuConsola::pantallaHojaDeVida() {
+    formato::titulo(std::cout, "HOJA DE VIDA DEL EQUIPO (PDF)");
+    const int idEquipo = seleccionarEquipo(true);  // Tambien se puede documentar un equipo dado de baja.
+    const auto ruta = reportes.generarHojaDeVida(idEquipo, Fecha::hoy());
+    std::cout << "\n[OK] Hoja de vida generada en:\n     " << ruta.string() << "\n"
+              << "     Puede abrirla con cualquier lector de PDF y enviarla al tecnico.\n";
 }
 
 }  // namespace electroagenda

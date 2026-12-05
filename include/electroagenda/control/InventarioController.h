@@ -18,6 +18,10 @@ namespace electroagenda {
 /** @brief <<control>> Registra, lista, consulta y da de baja electrodomésticos. */
 class InventarioController final {
 public:
+    /**
+     * @param repositorio Persistencia de los equipos.
+     * @param catalogo    Fuente de los tipos de electrodoméstico sugeridos.
+     */
     InventarioController(IRepositorioElectrodomesticos& repositorio, const CatalogoPlantillas& catalogo);
 
     InventarioController(const InventarioController&) = delete;
@@ -26,6 +30,7 @@ public:
     InventarioController& operator=(InventarioController&&) = delete;
     ~InventarioController() = default;
 
+    /** @brief Tipos de electrodoméstico que tienen tareas sugeridas en el catálogo. */
     [[nodiscard]] std::vector<std::string> listarTiposSugeridos() const;
 
     /**
@@ -38,7 +43,11 @@ public:
                                   const std::string& numeroSerie, const std::string& ubicacion,
                                   const Fecha& fechaCompra, const std::optional<Fecha>& vencimientoGarantia);
 
+    /** @brief Equipos activos del inventario (RF-04). */
     [[nodiscard]] std::vector<Electrodomestico> listarActivos() const;
+
+    /** @brief Todos los equipos, incluidos los dados de baja, cuyo historial se conserva (RF-05, RF-12). */
+    [[nodiscard]] std::vector<Electrodomestico> listarTodos() const;
 
     /** @throws ErrorDeNegocio si el código no existe. */
     [[nodiscard]] Electrodomestico obtenerEquipo(int idEquipo) const;

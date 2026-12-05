@@ -8,12 +8,14 @@
 #ifndef ELECTROAGENDA_TESTS_DOBLES_REPOSITORIOS_EN_MEMORIA_H
 #define ELECTROAGENDA_TESTS_DOBLES_REPOSITORIOS_EN_MEMORIA_H
 
+#include <filesystem>
 #include <map>
 #include <memory>
 #include <optional>
 #include <string>
 #include <vector>
 
+#include "electroagenda/repository/IRepositorioDocumentos.h"
 #include "electroagenda/repository/IRepositorioElectrodomesticos.h"
 #include "electroagenda/repository/IRepositorioPropietarios.h"
 #include "electroagenda/repository/IRepositorioTecnicos.h"
@@ -85,6 +87,17 @@ public:
 
 private:
     std::map<int, electroagenda::Electrodomestico> datos;
+};
+
+class RepositorioDocumentosEnMemoria final : public electroagenda::IRepositorioDocumentos {
+public:
+    std::filesystem::path guardar(const std::string& nombreArchivo, const std::string& contenido) override {
+        documentos.insert_or_assign(nombreArchivo, contenido);
+        return nombreArchivo;
+    }
+
+    /** @brief Documentos guardados, por nombre de archivo. */
+    std::map<std::string, std::string> documentos;
 };
 
 }  // namespace pruebas

@@ -23,6 +23,11 @@ namespace electroagenda {
  */
 class MantenimientoController final {
 public:
+    /**
+     * @param repositorioEquipos  Persistencia de los equipos y sus planes.
+     * @param repositorioTecnicos Persistencia de los técnicos compartidos.
+     * @param catalogo            Plantillas de tareas sugeridas.
+     */
     MantenimientoController(IRepositorioElectrodomesticos& repositorioEquipos,
                             IRepositorioTecnicos& repositorioTecnicos, const CatalogoPlantillas& catalogo);
 
@@ -57,7 +62,16 @@ public:
     /** @brief Registra un técnico reutilizable en servicios futuros. */
     std::shared_ptr<Tecnico> registrarTecnico(const std::string& nombre, const std::string& telefono);
 
+    /** @brief Técnicos registrados, en orden de código. */
     [[nodiscard]] std::vector<std::shared_ptr<Tecnico>> listarTecnicos() const;
+
+    /**
+     * @brief Pospone @p dias días la alerta de una tarea vencida o próxima (RF-13, CU-08).
+     * @return La tarea actualizada, con su fecha de fin de posposición.
+     * @throws ErrorDeNegocio si el equipo no existe o está dado de baja, si la tarea no existe,
+     *         si la tarea está al día o si @p dias está fuera de 1..30.
+     */
+    TareaMantenimiento posponerTarea(int idEquipo, int idTarea, int dias, const Fecha& hoy);
 
     /** @brief Equipo con su garantía, plan y servicios (RF-12); incluye equipos dados de baja. */
     [[nodiscard]] Electrodomestico consultarHistorial(int idEquipo) const;

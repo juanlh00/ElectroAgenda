@@ -31,11 +31,14 @@ class MenuConsola <<boundary>> {
   - pantallaRegistrarServicio() : void
   - pantallaHistorial() : void
   - pantallaDarDeBaja() : void
+  - pantallaPosponerAlerta(panel : PanelAlertas, hoy : Fecha) : void
+  - pantallaReporteCostos() : void
+  - pantallaHojaDeVida() : void
 }
 class LectorEntrada <<boundary>> {
   + leerTexto(etiqueta : string, obligatorio : bool) : string
   + leerEntero(etiqueta : string, minimo : int, maximo : int) : int
-  + leerDecimal(etiqueta : string, minimo : double) : double
+  + leerDecimal(etiqueta : string, minimo : double, maximo : double) : double
   + leerFecha(etiqueta : string) : Fecha
   + leerFechaConValorPorDefecto(etiqueta : string, porDefecto : Fecha) : Fecha
   + leerFechaOpcional(etiqueta : string) : optional<Fecha>
@@ -76,11 +79,17 @@ class MantenimientoController <<control>> {
   + registrarServicio(idEquipo : int, fecha : Fecha, tipo : TipoServicio,\n      descripcion : string, costo : double, idTarea : int,\n      idTecnico : int) : RegistroServicio
   + registrarTecnico(nombre : string, telefono : string) : shared_ptr<Tecnico>
   + listarTecnicos() : vector<shared_ptr<Tecnico>>
+  + posponerTarea(idEquipo : int, idTarea : int, dias : int,\n      hoy : Fecha) : TareaMantenimiento
   + consultarHistorial(idEquipo : int) : Electrodomestico
 }
 class AlertaController <<control>> {
   - equiposConsultados : vector<Electrodomestico>
   + generarPanel(hoy : Fecha) : PanelAlertas
+}
+class ReporteController <<control>> {
+  + generarReporteCostos(desde : Fecha, hasta : Fecha) : ReporteCostos
+  + generarHojaDeVida(idEquipo : int, hoy : Fecha) : path
+  + {static} construirHojaDeVida(equipo : Electrodomestico,\n      hoy : Fecha) : DocumentoPdf
 }
 enum ResultadoAcceso <<enumeration>> {
   EXITOSO
@@ -106,6 +115,17 @@ interface IRepositorioTecnicos <<interface>> {
   + {abstract} buscarPorId(id : int) : shared_ptr<Tecnico>
   + {abstract} listarTodos() : vector<shared_ptr<Tecnico>>
   + {abstract} siguienteId() : int
+}
+interface IRepositorioDocumentos <<interface>> {
+  + {abstract} guardar(nombreArchivo : string, contenido : string) : path
+}
+class RepositorioDocumentos <<repository>> {
+  - carpeta : path
+  + guardar(nombreArchivo : string, contenido : string) : path
+}
+class BitacoraErrores <<repository>> {
+  - ruta : path
+  + registrar(origen : string, detalle : string) : void
 }
 class RepositorioPropietarios <<repository>> {
   - lineasDescartadas : int
@@ -174,6 +194,7 @@ class Electrodomestico <<entity>> {
   + darDeBaja() : void
   + buscarTarea(idTarea : int) : TareaMantenimiento*
   + calcularCostoTotal() : double
+  + serviciosEnOrdenCronologico() : vector<RegistroServicio>
   + estaActivo() : bool
 }
 class Garantia <<entity>> {
@@ -188,13 +209,17 @@ class TareaMantenimiento <<entity>> {
   - nombre : string
   - frecuenciaDias : int
   - fechaUltimo : Fecha
+  - pospuestaHasta : optional<Fecha>
   - /proximaFecha : Fecha
   + {static} DIAS_ANTICIPACION : int = 7
   + {static} FRECUENCIA_MAXIMA : int = 3650
+  + {static} DIAS_MAXIMOS_POSPOSICION : int = 30
   + calcularProximaFecha() : Fecha
   + diasParaVencer(hoy : Fecha) : int
   + obtenerEstado(hoy : Fecha) : EstadoTarea
   + registrarCumplimiento(fecha : Fecha) : void
+  + posponer(dias : int, hoy : Fecha) : void
+  + estaPospuesta(hoy : Fecha) : bool
 }
 class RegistroServicio <<entity>> {
   - id : int
@@ -204,6 +229,7 @@ class RegistroServicio <<entity>> {
   - costo : double
   - idTarea : int
   + {static} SIN_TAREA : int = 0
+  + {static} COSTO_MAXIMO : double = 100000000
   + esPreventivo() : bool
   + cumpleTarea() : bool
 }
@@ -221,8 +247,10 @@ class PlantillaTarea <<entity>> {
 class PanelAlertas <<entity>> {
   - fechaConsulta : Fecha
   - tareasAlDia : int
+  - tareasPospuestas : int
   + agregar(alerta : unique_ptr<Alerta>) : void
   + registrarTareaAlDia() : void
+  + registrarTareaPospuesta() : void
   + ordenarPorUrgencia() : void
   + contar(nivel : EstadoTarea) : int
   + estaVacio() : bool
@@ -241,6 +269,25 @@ class AlertaMantenimiento <<entity>> {
 class AlertaGarantia <<entity>> {
   + getMensaje() : string
   + getNivel() : EstadoTarea
+}
+class ReporteCostos <<entity>> {
+  - desde : Fecha
+  - hasta : Fecha
+  + incluirEquipo(equipo : Electrodomestico) : void
+  + contiene(fecha : Fecha) : bool
+  + getTotalPreventivo() : double
+  + getTotalCorrectivo() : double
+  + getTotalGeneral() : double
+  + estaVacio() : bool
+}
+class LineaReporteCostos <<dataType>> {
+  + idEquipo : int
+  + descripcion : string
+  + equipoActivo : bool
+  + cantidadServicios : int
+  + costoPreventivo : double
+  + costoCorrectivo : double
+  + costoTotal() : double
 }
 class Fecha <<dataType>> {
   - anio : int
@@ -265,6 +312,26 @@ enum TipoServicio <<enumeration>> {
   PREVENTIVO
   CORRECTIVO
 }
+class DocumentoPdf <<utility>> {
+  - tituloDocumento : string
+  - lineas : vector<Linea>
+  + agregarLinea(texto : string, estilo : EstiloLinea) : void
+  + agregarFilaTabla(celdas : vector<string>, anchos : vector<size_t>,\n      esEncabezado : bool) : void
+  + agregarEspacio() : void
+  + generar() : string
+  + {static} aWinAnsi(texto : string) : string
+  + {static} escaparCadena(texto : string) : string
+}
+enum EstiloLinea <<enumeration>> {
+  TITULO
+  SUBTITULO
+  NORMAL
+  TABLA
+  ENCABEZADO_TABLA
+}
+class Moneda <<utility>> {
+  + {static} formatear(valor : double) : string
+}
 class Sha256 <<utility>> {
   + {static} calcularHex(datos : string) : string
   + {static} generarSalHex(bytes : int) : string
@@ -276,6 +343,8 @@ MenuConsola "1" --> "1" AutenticacionController : autenticacion
 MenuConsola "1" --> "1" InventarioController : inventario
 MenuConsola "1" --> "1" MantenimientoController : mantenimiento
 MenuConsola "1" --> "1" AlertaController : alertas
+MenuConsola "1" --> "1" ReporteController : reportes
+MenuConsola "1" --> "1" BitacoraErrores : bitacora
 
 AutenticacionController "1" --> "1" IRepositorioPropietarios : repositorio
 AutenticacionController "1" --> "0..1" Propietario : propietarioActivo
@@ -287,10 +356,16 @@ MantenimientoController "1" --> "1" IRepositorioTecnicos : repositorioTecnicos
 MantenimientoController "1" --> "1" CatalogoPlantillas : catalogo
 AlertaController "1" --> "1" IRepositorioElectrodomesticos : repositorio
 AlertaController ..> PanelAlertas : <<create>>
+ReporteController "1" --> "1" IRepositorioElectrodomesticos : repositorioEquipos
+ReporteController "1" --> "1" IRepositorioDocumentos : repositorioDocumentos
+ReporteController ..> ReporteCostos : <<create>>
+ReporteController ..> DocumentoPdf : <<create>>
+ReporteController ..> Moneda : <<use>>
 
 IRepositorioPropietarios <|.. RepositorioPropietarios
 IRepositorioElectrodomesticos <|.. RepositorioElectrodomesticos
 IRepositorioTecnicos <|.. RepositorioTecnicos
+IRepositorioDocumentos <|.. RepositorioDocumentos
 RepositorioPropietarios "1" *-- "1" ArchivoDeTexto : archivo
 RepositorioElectrodomesticos "1" *-- "1" ArchivoDeTexto : archivo
 RepositorioTecnicos "1" *-- "1" ArchivoDeTexto : archivo
@@ -312,6 +387,10 @@ Alerta "0..*" --> "1" Electrodomestico : equipo
 AlertaMantenimiento "0..*" --> "1" TareaMantenimiento : tarea
 Propietario ..> Sha256 : <<use>>
 MenuConsola ..> FormatoConsola : <<use>>
+FormatoConsola ..> Moneda : <<use>>
+ReporteCostos "1" *-- "0..*" LineaReporteCostos : lineas
+ReporteCostos ..> Electrodomestico : <<use>>
+DocumentoPdf ..> EstiloLinea
 Electrodomestico ..> EstadoEquipo
 TareaMantenimiento ..> EstadoTarea
 RegistroServicio ..> TipoServicio

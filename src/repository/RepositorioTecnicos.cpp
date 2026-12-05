@@ -8,6 +8,8 @@
 #include <stdexcept>
 #include <string>
 
+#include "electroagenda/repository/ErrorDePersistencia.h"
+
 namespace electroagenda {
 
 namespace {
@@ -49,8 +51,18 @@ void RepositorioTecnicos::persistir() const {
 }
 
 void RepositorioTecnicos::guardar(const std::shared_ptr<Tecnico>& tecnico) {
+    const std::shared_ptr<Tecnico> anterior = buscarPorId(tecnico->getId());
     tecnicos.insert_or_assign(tecnico->getId(), tecnico);
-    persistir();
+    try {
+        persistir();
+    } catch (const ErrorDePersistencia&) {
+        if (anterior) {
+            tecnicos.insert_or_assign(tecnico->getId(), anterior);
+        } else {
+            tecnicos.erase(tecnico->getId());
+        }
+        throw;
+    }
 }
 
 std::shared_ptr<Tecnico> RepositorioTecnicos::buscarPorId(int id) const {

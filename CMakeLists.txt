@@ -1,10 +1,10 @@
 # =============================================================================
-# ElectroAgenda - Sprint 1 (Nucleo funcional del MVP)
+# ElectroAgenda 2.0.0 - MVP final
 # Compilacion:  cmake -S . -B build  &&  cmake --build build
 # Pruebas:      ctest --test-dir build --output-on-failure
 # =============================================================================
 cmake_minimum_required(VERSION 3.16)
-project(ElectroAgenda VERSION 1.0.0 LANGUAGES CXX)
+project(ElectroAgenda VERSION 2.0.0 LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -45,16 +45,22 @@ add_library(electroagenda_nucleo STATIC
     src/entity/AlertaMantenimiento.cpp
     src/entity/AlertaGarantia.cpp
     src/entity/PanelAlertas.cpp
+    src/entity/ReporteCostos.cpp
     src/repository/ArchivoDeTexto.cpp
     src/repository/RepositorioPropietarios.cpp
     src/repository/RepositorioTecnicos.cpp
     src/repository/RepositorioElectrodomesticos.cpp
     src/repository/CatalogoPlantillas.cpp
+    src/repository/RepositorioDocumentos.cpp
+    src/repository/BitacoraErrores.cpp
     src/control/AutenticacionController.cpp
     src/control/InventarioController.cpp
     src/control/MantenimientoController.cpp
     src/control/AlertaController.cpp
+    src/control/ReporteController.cpp
     src/util/Sha256.cpp
+    src/util/Moneda.cpp
+    src/util/DocumentoPdf.cpp
 )
 target_include_directories(electroagenda_nucleo PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/include)
 target_link_libraries(electroagenda_nucleo PRIVATE electroagenda_opciones)
@@ -79,7 +85,10 @@ add_executable(pruebas
     tests/PruebasEntidades.cpp
     tests/PruebasRepositorios.cpp
     tests/PruebasControladores.cpp
+    tests/PruebasEntrada.cpp
+    tests/PruebasDocumentos.cpp
     tests/PruebasRendimiento.cpp
+    src/boundary/LectorEntrada.cpp
 )
 target_include_directories(pruebas PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/tests)
 target_link_libraries(pruebas PRIVATE electroagenda_nucleo electroagenda_opciones)

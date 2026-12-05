@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # =============================================================================
 # Ejecuta ElectroAgenda en modo demostracion con la fecha fijada en 2026-11-25
-# y una carpeta de datos limpia (datos_demo), tal como en el video del Sprint 1.
+# y una carpeta de datos limpia (datos_demo), tal como en el video de la entrega final.
 # =============================================================================
 set -euo pipefail
 cd "$(dirname "$0")/.."

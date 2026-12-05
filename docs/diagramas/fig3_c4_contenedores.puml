@@ -6,13 +6,16 @@ LAYOUT_TOP_DOWN()
 HIDE_STEREOTYPE()
 
 Person(propietario, "Propietario del hogar", "Usa la aplicación desde la terminal de su computador.")
+Person_Ext(tecnico, "Técnico de servicio", "Recibe la hoja de vida del equipo antes de atenderlo.")
 System_Ext(so, "Reloj del sistema operativo", "Entrega la fecha actual con la que se calculan las alertas.")
 
 Boundary(ea, "ElectroAgenda", "Sistema de software") {
-  Container(app, "Aplicación de consola", "C++17, ejecutable nativo", "Capas boundary (menú y lectura validada), control (casos de uso), entity (reglas de negocio) y repository (persistencia).")
+  Container(app, "Aplicación de consola", "C++17, ejecutable nativo", "Capas boundary (menú y lectura validada), control (casos de uso y reportes), entity (reglas de negocio) y repository (persistencia, documentos y bitácora).")
   ContainerDb(fprop, "propietarios.txt", "Archivo de texto delimitado por |", "Cuentas de usuario: nombre, usuario, sal y hash SHA-256 de la contraseña.")
   ContainerDb(fequipos, "electrodomesticos.txt", "Archivo de texto delimitado por |", "Equipos (E) con su garantía, tareas de mantenimiento (T) y servicios (S).")
   ContainerDb(ftec, "tecnicos.txt", "Archivo de texto delimitado por |", "Técnicos y empresas de servicio reutilizables.")
+  ContainerDb(fpdf, "hojas_de_vida/equipo_N.pdf", "PDF 1.4 generado sin librerías", "Hoja de vida de cada equipo: datos, garantía, plan, servicios y costos.")
+  ContainerDb(flog, "errores.log", "Archivo de texto", "Bitácora técnica: fecha, origen y detalle de cada error.")
 }
 
 Rel(propietario, app, "Digita opciones y datos", "stdin / teclado")
@@ -20,6 +23,9 @@ Rel_Back(propietario, app, "Muestra menús, alertas e historial", "stdout / term
 BiRel(app, fprop, "Lee al iniciar; escribe al crear la cuenta", "std::fstream, escritura atómica")
 BiRel(app, fequipos, "Lee al iniciar; reescribe en cada cambio", "std::fstream, escritura atómica")
 BiRel(app, ftec, "Lee al iniciar; escribe al registrar un técnico", "std::fstream, escritura atómica")
+Rel(app, fpdf, "Genera o reemplaza la hoja de vida", "std::ofstream binario, escritura atómica")
+Rel(app, flog, "Agrega el detalle técnico de los errores", "std::ofstream, modo append")
+Rel(propietario, tecnico, "Envía la hoja de vida", "Correo o WhatsApp")
 Rel_R(app, so, "Consulta la fecha actual", "<ctime>, localtime")
 !include leyenda_c4_n2.iuml
 @enduml

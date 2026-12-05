@@ -22,6 +22,7 @@ namespace electroagenda {
  */
 class RepositorioTecnicos final : public IRepositorioTecnicos {
 public:
+    /** @brief Abre el archivo y carga los técnicos existentes. */
     explicit RepositorioTecnicos(const std::filesystem::path& rutaArchivo);
 
     void guardar(const std::shared_ptr<Tecnico>& tecnico) override;
@@ -29,6 +30,7 @@ public:
     [[nodiscard]] std::vector<std::shared_ptr<Tecnico>> listarTodos() const override;
     [[nodiscard]] int siguienteId() const override;
 
+    /** @brief Líneas dañadas ignoradas durante la última carga. */
     [[nodiscard]] int getLineasDescartadas() const { return lineasDescartadas; }
 
 private:

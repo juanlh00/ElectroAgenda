@@ -9,6 +9,7 @@ collections "repoTecnicos:\nRepositorioTecnicos" as RT
 collections "repoEquipos:\nRepositorioElectrodomesticos" as RE
 entity "equipo:\nElectrodomestico" as E
 entity "tarea:\nTareaMantenimiento" as T
+collections "bitacora:\nBitacoraErrores" as B
 
 P -> M : seleccionarOpcion(5)
 activate M
@@ -58,13 +59,21 @@ else fecha válida
   C -> RE : guardar(equipo) : void
   activate RE
   RE -> RE : persistir() : void\n[ArchivoDeTexto::escribirAtomico: .tmp + rename]
-  RE --> C
-  deactivate RE
-  C --> M : servicio
-  destroy E
-  destroy S
-  deactivate C
-  M --> P : "[OK] Servicio registrado.\nPlan actualizado: próxima fecha"
+  alt la escritura en disco falla (archivo bloqueado o disco lleno)
+    RE -> RE : restaura en memoria el equipo anterior
+    RE --> C : throw ErrorDePersistencia(detalle técnico)
+    C --> M : throw ErrorDePersistencia
+    M -> B : registrar("persistencia", detalle) : void
+    M --> P : "[!] No se pudieron guardar los cambios en el disco.\nLos datos anteriores se conservan." (sin trazas técnicas)
+  else escritura exitosa
+    RE --> C
+    deactivate RE
+    C --> M : servicio
+    destroy E
+    destroy S
+    deactivate C
+    M --> P : "[OK] Servicio registrado.\nPlan actualizado: próxima fecha"
+  end
 end
 deactivate M
 @enduml

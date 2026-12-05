@@ -11,6 +11,7 @@
 #include "electroagenda/control/AutenticacionController.h"
 #include "electroagenda/control/InventarioController.h"
 #include "electroagenda/control/MantenimientoController.h"
+#include "electroagenda/control/ReporteController.h"
 #include "electroagenda/repository/CatalogoPlantillas.h"
 
 namespace pruebas {
@@ -25,6 +26,7 @@ using electroagenda::InventarioController;
 using electroagenda::MantenimientoController;
 using electroagenda::PanelAlertas;
 using electroagenda::RegistroServicio;
+using electroagenda::ReporteController;
 using electroagenda::ResultadoAcceso;
 using electroagenda::TipoServicio;
 
@@ -52,6 +54,9 @@ void pruebasInventario() {
     inventario.darDeBaja(id);
     verificar(inventario.listarActivos().empty() && repositorio.buscarPorId(id).has_value(),
               "Dar de baja lo saca del inventario activo y conserva su registro");
+    const auto todos = inventario.listarTodos();
+    verificar(todos.size() == 1 && !todos.front().estaActivo(),
+              "El equipo dado de baja sigue disponible para consultar su historial (HU-10)");
 }
 
 void pruebasMantenimiento() {
@@ -106,6 +111,33 @@ void pruebasAlertas() {
     verificar(panel.getAlertas().front()->getDiasRestantes() < 0, "La alerta mas urgente aparece primero");
 }
 
+void pruebasPosponerAlertas() {
+    seccion("Posponer alertas (CU-08, HU-14)");
+    RepositorioElectrodomesticosEnMemoria equipos;
+    RepositorioTecnicosEnMemoria tecnicos;
+    const CatalogoPlantillas catalogo;
+    MantenimientoController mantenimiento(equipos, tecnicos, catalogo);
+    AlertaController alertas(equipos);
+    Electrodomestico lavadora(1, "Lavadora", "Samsung", "WW90", "", "Patio", Fecha(2025, 6, 15), std::nullopt);
+    const int idTarea = lavadora.agregarTarea("Limpiar filtro de la bomba", 30, Fecha(2026, 10, 31)).getId();
+    equipos.guardar(lavadora);
+    const Fecha hoy(2026, 11, 25);
+
+    (void)mantenimiento.posponerTarea(1, idTarea, 10, hoy);
+    const PanelAlertas durante = alertas.generarPanel(Fecha(2026, 12, 1));
+    verificar(durante.estaVacio() && durante.getTareasPospuestas() == 1,
+              "Mientras esta pospuesta no aparece y el panel la cuenta como pospuesta");
+    const PanelAlertas despues = alertas.generarPanel(Fecha(2026, 12, 5));
+    verificar(despues.contar(EstadoTarea::VENCIDA) == 1 && despues.getTareasPospuestas() == 0,
+              "El 2026-12-05 vuelve al panel como VENCIDA");
+    verificar(lanzaErrorDeNegocio([&mantenimiento, &hoy] { (void)mantenimiento.posponerTarea(1, 99, 5, hoy); }),
+              "Rechaza una tarea inexistente");
+
+    (void)mantenimiento.registrarServicio(1, hoy, TipoServicio::PREVENTIVO, "Limpieza del filtro", 40000, idTarea, 0);
+    verificar(!mantenimiento.consultarHistorial(1).buscarTarea(idTarea)->getPospuestaHasta().has_value(),
+              "El servicio preventivo que cumple la tarea elimina la posposicion");
+}
+
 void pruebasAutenticacion() {
     seccion("AutenticacionController (CU-01, RNF-01)");
     RepositorioPropietariosEnMemoria repositorio;
@@ -130,13 +162,39 @@ void pruebasAutenticacion() {
     verificar(!autenticacion.sesionVigente(), "La sesion expira por inactividad");
 }
 
+void pruebasReportes() {
+    seccion("ReporteController (CU-10, HU-12)");
+    RepositorioElectrodomesticosEnMemoria repositorio;
+    Electrodomestico activo(1, "Nevera", "LG", "", "", "Cocina", Fecha(2024, 1, 10), std::nullopt);
+    (void)activo.registrarServicio(Fecha(2026, 3, 5), TipoServicio::PREVENTIVO, "Limpieza", 50000.0,
+                                   RegistroServicio::SIN_TAREA, nullptr);
+    Electrodomestico deBaja(2, "Estufa", "Haceb", "", "", "Cocina", Fecha(2020, 1, 1), std::nullopt);
+    (void)deBaja.registrarServicio(Fecha(2026, 2, 1), TipoServicio::CORRECTIVO, "Cambio de perilla", 30000.0,
+                                   RegistroServicio::SIN_TAREA, nullptr);
+    deBaja.darDeBaja();
+    repositorio.guardar(activo);
+    repositorio.guardar(deBaja);
+    RepositorioDocumentosEnMemoria documentos;
+    const ReporteController reportes(repositorio, documentos);
+
+    const auto reporte = reportes.generarReporteCostos(Fecha(2026, 1, 1), Fecha(2026, 12, 31));
+    verificar(reporte.getLineas().size() == 2 && reporte.getTotalGeneral() == 80000.0,
+              "El reporte incluye los equipos dados de baja con servicios en el periodo");
+    verificar(!reporte.getLineas()[1].equipoActivo, "El equipo dado de baja queda marcado en su linea");
+    verificar(lanzaErrorDeNegocio(
+                  [&reportes] { (void)reportes.generarReporteCostos(Fecha(2026, 12, 31), Fecha(2026, 1, 1)); }),
+              "Rechaza un periodo invertido");
+}
+
 }  // namespace
 
 void ejecutarPruebasControladores() {
     pruebasInventario();
     pruebasMantenimiento();
     pruebasAlertas();
+    pruebasPosponerAlertas();
     pruebasAutenticacion();
+    pruebasReportes();
 }
 
 }  // namespace pruebas

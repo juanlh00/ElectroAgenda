@@ -57,16 +57,24 @@ public:
 
     /// @name Reconstrucción desde la capa repository (no aplica reglas de actualización)
     /// @{
+    /** @brief Agrega una tarea leída del archivo de datos. */
     void restaurarTarea(const TareaMantenimiento& tarea);
+    /** @brief Agrega un servicio leído del archivo de datos. */
     void restaurarServicio(const RegistroServicio& servicio);
+    /** @brief Asigna el estado leído del archivo de datos. */
     void restaurarEstado(EstadoEquipo nuevoEstado);
     /// @}
 
+    /** @brief Tarea con el código @p idTarea, o nullptr si no pertenece al equipo. */
     [[nodiscard]] TareaMantenimiento* buscarTarea(int idTarea);
+    /** @copydoc buscarTarea(int) */
     [[nodiscard]] const TareaMantenimiento* buscarTarea(int idTarea) const;
 
     /** @brief Suma de los costos de todos los servicios (atributo derivado /costoTotal). */
     [[nodiscard]] double calcularCostoTotal() const;
+
+    /** @brief Copia de los servicios ordenada por fecha; los del mismo día conservan su orden de registro. */
+    [[nodiscard]] std::vector<RegistroServicio> serviciosEnOrdenCronologico() const;
     [[nodiscard]] bool estaActivo() const { return estado == EstadoEquipo::ACTIVO; }
 
     /** @brief Texto corto para listas: "#id tipo marca modelo (ubicación)". */

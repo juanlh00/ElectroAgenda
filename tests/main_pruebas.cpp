@@ -8,10 +8,12 @@
 #include "MarcoPruebas.h"
 
 int main() {
-    std::cout << "PRUEBAS AUTOMATIZADAS - ELECTROAGENDA SPRINT 1\n";
+    std::cout << "PRUEBAS AUTOMATIZADAS - ELECTROAGENDA v2.0.0\n";
     pruebas::ejecutarPruebasEntidades();
     pruebas::ejecutarPruebasRepositorios();
     pruebas::ejecutarPruebasControladores();
+    pruebas::ejecutarPruebasEntrada();
+    pruebas::ejecutarPruebasDocumentos();
     pruebas::ejecutarPruebasRendimiento();
     std::cout << "\nResultado: " << pruebas::resultados().exitosas << " pruebas exitosas, "
               << pruebas::resultados().fallidas << " fallidas.\n";

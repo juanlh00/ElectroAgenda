@@ -30,7 +30,9 @@ public:
     virtual void guardar(const std::shared_ptr<Tecnico>& tecnico) = 0;
     /** @return El técnico o nullptr si no existe. */
     [[nodiscard]] virtual std::shared_ptr<Tecnico> buscarPorId(int id) const = 0;
+    /** @return Todos los técnicos, en orden de código. */
     [[nodiscard]] virtual std::vector<std::shared_ptr<Tecnico>> listarTodos() const = 0;
+    /** @return Código disponible para un técnico nuevo. */
     [[nodiscard]] virtual int siguienteId() const = 0;
 
 protected:

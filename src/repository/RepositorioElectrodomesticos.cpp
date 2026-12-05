@@ -6,7 +6,10 @@
 
 #include <cstdio>
 #include <exception>
+#include <optional>
 #include <stdexcept>
+
+#include "electroagenda/repository/ErrorDePersistencia.h"
 
 namespace electroagenda {
 
@@ -17,7 +20,9 @@ constexpr char kRegistroTarea[] = "T";
 constexpr char kRegistroServicio[] = "S";
 constexpr char kSinGarantia[] = "-";
 constexpr std::size_t kCamposEquipo = 10;
-constexpr std::size_t kCamposTarea = 6;
+constexpr std::size_t kCamposTareaSprint1 = 6;  // Formato anterior, sin posposición.
+constexpr std::size_t kCamposTarea = 7;
+constexpr char kSinPosposicion[] = "-";
 constexpr std::size_t kCamposServicio = 9;
 
 std::string formatearCosto(double costo) {
@@ -101,10 +106,15 @@ void RepositorioElectrodomesticos::cargarEquipo(const std::vector<std::string>& 
 }
 
 void RepositorioElectrodomesticos::cargarTarea(const std::vector<std::string>& campos) {
-    exigirCampos(campos, kCamposTarea);
+    if (campos.size() != kCamposTareaSprint1) {
+        exigirCampos(campos, kCamposTarea);
+    }
     Electrodomestico& equipo = equipoExistente(campos[1]);
-    equipo.restaurarTarea(
-        TareaMantenimiento(std::stoi(campos[2]), campos[3], std::stoi(campos[4]), Fecha::desdeTexto(campos[5])));
+    TareaMantenimiento tarea(std::stoi(campos[2]), campos[3], std::stoi(campos[4]), Fecha::desdeTexto(campos[5]));
+    if (campos.size() == kCamposTarea && campos[6] != kSinPosposicion) {
+        tarea.restaurarPosposicion(Fecha::desdeTexto(campos[6]));
+    }
+    equipo.restaurarTarea(tarea);
 }
 
 void RepositorioElectrodomesticos::cargarServicio(const std::vector<std::string>& campos) {
@@ -135,10 +145,11 @@ void RepositorioElectrodomesticos::persistir() const {
              equipo.getFechaCompra().aTexto(), aTexto(equipo.getEstado()),
              garantia ? garantia->getFechaVencimiento().aTexto() : kSinGarantia}));
         for (const auto& tarea : equipo.getTareas()) {
-            lineas.push_back(ArchivoDeTexto::unirCampos({kRegistroTarea, idEquipo, std::to_string(tarea.getId()),
-                                                         ArchivoDeTexto::limpiarCampo(tarea.getNombre()),
-                                                         std::to_string(tarea.getFrecuenciaDias()),
-                                                         tarea.getFechaUltimo().aTexto()}));
+            lineas.push_back(ArchivoDeTexto::unirCampos(
+                {kRegistroTarea, idEquipo, std::to_string(tarea.getId()),
+                 ArchivoDeTexto::limpiarCampo(tarea.getNombre()), std::to_string(tarea.getFrecuenciaDias()),
+                 tarea.getFechaUltimo().aTexto(),
+                 tarea.getPospuestaHasta() ? tarea.getPospuestaHasta()->aTexto() : kSinPosposicion}));
         }
         for (const auto& servicio : equipo.getServicios()) {
             const int idTecnico = servicio.getTecnico() ? servicio.getTecnico()->getId() : 0;
@@ -153,8 +164,19 @@ void RepositorioElectrodomesticos::persistir() const {
 }
 
 void RepositorioElectrodomesticos::guardar(const Electrodomestico& equipo) {
+    const std::optional<Electrodomestico> anterior = buscarPorId(equipo.getId());
     equipos.insert_or_assign(equipo.getId(), equipo);
-    persistir();
+    try {
+        persistir();
+    } catch (const ErrorDePersistencia&) {
+        // El archivo no cambió (escritura atómica): la memoria vuelve al mismo estado.
+        if (anterior.has_value()) {
+            equipos.insert_or_assign(equipo.getId(), *anterior);
+        } else {
+            equipos.erase(equipo.getId());
+        }
+        throw;
+    }
 }
 
 std::optional<Electrodomestico> RepositorioElectrodomesticos::buscarPorId(int id) const {

@@ -22,17 +22,26 @@ namespace electroagenda {
  */
 class PanelAlertas final {
 public:
+    /** @param fechaConsulta Fecha con la que se evaluaron las alertas. */
     explicit PanelAlertas(const Fecha& fechaConsulta);
 
+    /** @brief Toma posesión de @p alerta (composición). */
     void agregar(std::unique_ptr<Alerta> alerta);
+
+    /** @brief Cuenta una tarea que no genera alerta porque está al día. */
     void registrarTareaAlDia();
+
+    /** @brief Cuenta una tarea vencida o próxima cuya alerta está pospuesta (RF-13). */
+    void registrarTareaPospuesta();
 
     /** @brief Ordena de la más urgente (menos días restantes) a la menos urgente. */
     void ordenarPorUrgencia();
 
+    /** @brief Cantidad de alertas con el nivel indicado. */
     [[nodiscard]] int contar(EstadoTarea nivel) const;
     [[nodiscard]] bool estaVacio() const { return alertas.empty(); }
     [[nodiscard]] int getTareasAlDia() const { return tareasAlDia; }
+    [[nodiscard]] int getTareasPospuestas() const { return tareasPospuestas; }
     [[nodiscard]] const Fecha& getFechaConsulta() const { return fechaConsulta; }
     [[nodiscard]] const std::vector<std::unique_ptr<Alerta>>& getAlertas() const { return alertas; }
 
@@ -40,6 +49,7 @@ private:
     Fecha fechaConsulta;
     std::vector<std::unique_ptr<Alerta>> alertas;
     int tareasAlDia = 0;
+    int tareasPospuestas = 0;
 };
 
 }  // namespace electroagenda

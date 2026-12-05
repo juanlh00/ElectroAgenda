@@ -22,7 +22,7 @@ ElectroAgenda/
 │   ├── control/             «control»    Casos de uso
 │   ├── repository/          «repository» Interfaces y persistencia en archivos
 │   ├── entity/              «entity»     Modelo de dominio y reglas de negocio
-│   └── util/                «utility»    Servicios técnicos (SHA-256)
+│   └── util/                «utility»    Servicios técnicos (SHA-256, PDF, moneda)
 ├── src/                     Implementaciones (.cpp) con la misma división por capa
 │   └── main.cpp             Punto de entrada: solo ensambla las capas
 ├── tests/                   Pruebas automatizadas, separadas por capa
@@ -105,7 +105,7 @@ Los parámetros del constructor pueden llamarse igual que el atributo que inicia
 
 ## 7. Documentación y comentarios
 
-- Cada clase y cada método público se documentan con Doxygen: `@brief`, y cuando aplica `@param`, `@return` y `@throws`.
+- Cada clase y cada método público se documentan con Doxygen: `@brief`, y cuando aplica `@param`, `@return` y `@throws`. Solo se exceptúan los accesores `get` triviales y las sobrescrituras (`override`), que heredan la documentación de su interfaz.
 - El estereotipo UML de cada clase se indica en su comentario (`<<entity>>`, `<<control>>`, …) para mantener la trazabilidad con el diagrama de clases.
 - Los comentarios explican el **porqué** de una decisión, no repiten lo que el código ya dice.
 - La documentación HTML se genera con `doxygen docs/Doxyfile`.

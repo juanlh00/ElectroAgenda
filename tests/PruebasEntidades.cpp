@@ -2,6 +2,7 @@
  * @file PruebasEntidades.cpp
  * @brief Pruebas de la capa entity: reglas de negocio puras.
  */
+#include <limits>
 #include <string>
 
 #include "MarcoPruebas.h"
@@ -9,6 +10,7 @@
 #include "electroagenda/entity/Fecha.h"
 #include "electroagenda/entity/Garantia.h"
 #include "electroagenda/entity/Propietario.h"
+#include "electroagenda/entity/ReporteCostos.h"
 #include "electroagenda/entity/TareaMantenimiento.h"
 #include "electroagenda/util/Sha256.h"
 
@@ -19,6 +21,8 @@ using electroagenda::EstadoTarea;
 using electroagenda::Fecha;
 using electroagenda::Garantia;
 using electroagenda::Propietario;
+using electroagenda::RegistroServicio;
+using electroagenda::ReporteCostos;
 using electroagenda::TareaMantenimiento;
 using electroagenda::TipoServicio;
 
@@ -48,6 +52,27 @@ void pruebasTarea() {
     verificar(lanzaErrorDeNegocio([] { TareaMantenimiento(1, "X", 0, Fecha(2026, 1, 1)); }), "Rechaza frecuencia 0");
 }
 
+void pruebasPosposicion() {
+    seccion("Posponer la alerta de una tarea (RF-13, HU-14)");
+    const Fecha hoy(2026, 11, 25);
+    TareaMantenimiento tarea(1, "Limpiar filtro de la bomba", 30, Fecha(2026, 10, 31));  // Vence 2026-11-30.
+    tarea.posponer(10, hoy);
+    verificar(tarea.getPospuestaHasta() == Fecha(2026, 12, 5), "Pospuesta 10 dias el 2026-11-25: hasta el 2026-12-05");
+    verificar(tarea.estaPospuesta(Fecha(2026, 12, 4)) && !tarea.estaPospuesta(Fecha(2026, 12, 5)),
+              "Sigue pospuesta el 2026-12-04 y vuelve el 2026-12-05");
+    verificar(tarea.calcularProximaFecha() == Fecha(2026, 11, 30) &&
+                  tarea.obtenerEstado(Fecha(2026, 12, 5)) == EstadoTarea::VENCIDA,
+              "La proxima fecha no cambia: vuelve con su estado real, VENCIDA");
+    tarea.registrarCumplimiento(Fecha(2026, 12, 1));
+    verificar(!tarea.getPospuestaHasta().has_value(), "Cumplir la tarea elimina la posposicion");
+    TareaMantenimiento vencida(2, "Revisar mangueras", 30, Fecha(2026, 9, 1));
+    verificar(lanzaErrorDeNegocio([&vencida, &hoy] { vencida.posponer(0, hoy); }) &&
+                  lanzaErrorDeNegocio([&vencida, &hoy] { vencida.posponer(31, hoy); }),
+              "Solo se pospone de 1 a 30 dias");
+    TareaMantenimiento alDia(3, "Cambiar filtro de aire", 90, Fecha(2026, 11, 1));
+    verificar(lanzaErrorDeNegocio([&alDia, &hoy] { alDia.posponer(5, hoy); }), "Una tarea al dia no se pospone");
+}
+
 void pruebasElectrodomestico() {
     seccion("Entidad Electrodomestico");
     Electrodomestico equipo(1, "Aire acondicionado", "LG", "Dual", "S1", "Alcoba", Fecha(2026, 1, 10),
@@ -67,6 +92,16 @@ void pruebasElectrodomestico() {
                                                  nullptr);
               }),
               "Rechaza un servicio anterior al ultimo mantenimiento");
+    verificar(lanzaErrorDeNegocio([&equipo] {
+                  (void)equipo.registrarServicio(Fecha(2027, 1, 5), TipoServicio::CORRECTIVO, "Revision",
+                                                 std::numeric_limits<double>::infinity(), 0, nullptr);
+              }),
+              "Rechaza un costo que no es un numero finito (HU-08)");
+    verificar(lanzaErrorDeNegocio([&equipo] {
+                  (void)equipo.registrarServicio(Fecha(2027, 1, 5), TipoServicio::CORRECTIVO, "Revision",
+                                                 RegistroServicio::COSTO_MAXIMO + 1.0, 0, nullptr);
+              }),
+              "Rechaza un costo mayor al maximo permitido (HU-08)");
     verificar(equipo.getServicios().size() == 1, "Los servicios rechazados no quedan registrados (todo o nada)");
     verificar(
         lanzaErrorDeNegocio([&equipo] { (void)equipo.agregarTarea("Cambiar filtro de aire", 30, Fecha(2026, 2, 1)); }),
@@ -77,6 +112,15 @@ void pruebasElectrodomestico() {
     equipo.darDeBaja();
     verificar(lanzaErrorDeNegocio([&equipo] { (void)equipo.agregarTarea("Otra", 30, Fecha(2026, 2, 1)); }),
               "Un equipo dado de baja no admite tareas nuevas");
+
+    Electrodomestico conServicios(9, "Estufa", "Haceb", "", "", "", Fecha(2024, 1, 1), std::nullopt);
+    (void)conServicios.registrarServicio(Fecha(2026, 11, 25), TipoServicio::PREVENTIVO, "Segundo", 1.0,
+                                         RegistroServicio::SIN_TAREA, nullptr);
+    (void)conServicios.registrarServicio(Fecha(2026, 10, 10), TipoServicio::CORRECTIVO, "Primero", 1.0,
+                                         RegistroServicio::SIN_TAREA, nullptr);
+    const auto ordenados = conServicios.serviciosEnOrdenCronologico();
+    verificar(ordenados.front().getDescripcion() == "Primero" && ordenados.back().getDescripcion() == "Segundo",
+              "El historial se muestra en orden cronologico aunque se registre en otro orden");
 }
 
 void pruebasGarantia() {
@@ -104,14 +148,47 @@ void pruebasPropietario() {
               "Rechaza usuarios con espacios");
 }
 
+void pruebasReporteCostos() {
+    seccion("Entidad ReporteCostos (RF-15, HU-12)");
+    Electrodomestico lavadora(1, "Lavadora", "Samsung", "WW90", "SN-1", "Patio", Fecha(2025, 6, 15), std::nullopt);
+    (void)lavadora.registrarServicio(Fecha(2026, 10, 10), TipoServicio::CORRECTIVO, "Cambio de bomba", 150000.0,
+                                     RegistroServicio::SIN_TAREA, nullptr);
+    (void)lavadora.registrarServicio(Fecha(2026, 11, 25), TipoServicio::PREVENTIVO, "Descalcificacion", 60000.0,
+                                     RegistroServicio::SIN_TAREA, nullptr);
+    (void)lavadora.registrarServicio(Fecha(2026, 12, 2), TipoServicio::PREVENTIVO, "Fuera del periodo", 40000.0,
+                                     RegistroServicio::SIN_TAREA, nullptr);
+    ReporteCostos reporte(Fecha(2026, 10, 1), Fecha(2026, 11, 30));
+    reporte.incluirEquipo(lavadora);
+    const auto& lineas = reporte.getLineas();
+    verificar(lineas.size() == 1 && lineas[0].costoPreventivo == 60000.0 && lineas[0].costoCorrectivo == 150000.0 &&
+                  lineas[0].costoTotal() == 210000.0,
+              "Suma preventivo $60.000 y correctivo $150.000: total $210.000");
+    verificar(lineas.size() == 1 && lineas[0].cantidadServicios == 2, "Un servicio fuera del periodo no se cuenta");
+    verificar(reporte.getTotalGeneral() == reporte.getTotalPreventivo() + reporte.getTotalCorrectivo(),
+              "El total general coincide con la suma de los totales por tipo");
+
+    ReporteCostos limites(Fecha(2026, 10, 10), Fecha(2026, 11, 25));
+    limites.incluirEquipo(lavadora);
+    verificar(!limites.estaVacio() && limites.getLineas()[0].cantidadServicios == 2,
+              "Los limites del periodo son inclusivos");
+
+    ReporteCostos vacio(Fecha(2025, 1, 1), Fecha(2025, 1, 31));
+    vacio.incluirEquipo(lavadora);
+    verificar(vacio.estaVacio(), "Un periodo sin servicios produce un reporte vacio");
+    verificar(lanzaErrorDeNegocio([] { ReporteCostos(Fecha(2026, 11, 30), Fecha(2026, 10, 1)); }),
+              "Rechaza un periodo con la fecha final anterior a la inicial");
+}
+
 }  // namespace
 
 void ejecutarPruebasEntidades() {
     pruebasFecha();
     pruebasTarea();
+    pruebasPosposicion();
     pruebasElectrodomestico();
     pruebasGarantia();
     pruebasPropietario();
+    pruebasReporteCostos();
 }
 
 }  // namespace pruebas
