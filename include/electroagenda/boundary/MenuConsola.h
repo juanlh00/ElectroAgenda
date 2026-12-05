@@ -15,6 +15,7 @@
 #include "electroagenda/control/ReporteController.h"
 #include "electroagenda/entity/Fecha.h"
 #include "electroagenda/entity/PanelAlertas.h"
+#include "electroagenda/repository/BitacoraErrores.h"
 
 namespace electroagenda {
 
@@ -26,9 +27,13 @@ namespace electroagenda {
  */
 class MenuConsola final {
 public:
-    /** @brief Recibe los controladores ya construidos (inyección de dependencias desde main). */
+    /**
+     * @brief Recibe los controladores ya construidos (inyección de dependencias desde main).
+     * @param bitacora Destino del detalle técnico de los errores; al usuario solo se le muestra un mensaje claro.
+     */
     MenuConsola(AutenticacionController& autenticacion, InventarioController& inventario,
-                MantenimientoController& mantenimiento, AlertaController& alertas, ReporteController& reportes);
+                MantenimientoController& mantenimiento, AlertaController& alertas, ReporteController& reportes,
+                BitacoraErrores& bitacora);
 
     MenuConsola(const MenuConsola&) = delete;
     MenuConsola& operator=(const MenuConsola&) = delete;
@@ -45,6 +50,7 @@ private:
     MantenimientoController& mantenimiento;
     AlertaController& alertas;
     ReporteController& reportes;
+    BitacoraErrores& bitacora;
     LectorEntrada lector;
 
     // Pantallas (una por caso de uso).

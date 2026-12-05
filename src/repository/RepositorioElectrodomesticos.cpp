@@ -6,7 +6,10 @@
 
 #include <cstdio>
 #include <exception>
+#include <optional>
 #include <stdexcept>
+
+#include "electroagenda/repository/ErrorDePersistencia.h"
 
 namespace electroagenda {
 
@@ -161,8 +164,19 @@ void RepositorioElectrodomesticos::persistir() const {
 }
 
 void RepositorioElectrodomesticos::guardar(const Electrodomestico& equipo) {
+    const std::optional<Electrodomestico> anterior = buscarPorId(equipo.getId());
     equipos.insert_or_assign(equipo.getId(), equipo);
-    persistir();
+    try {
+        persistir();
+    } catch (const ErrorDePersistencia&) {
+        // El archivo no cambió (escritura atómica): la memoria vuelve al mismo estado.
+        if (anterior.has_value()) {
+            equipos.insert_or_assign(equipo.getId(), *anterior);
+        } else {
+            equipos.erase(equipo.getId());
+        }
+        throw;
+    }
 }
 
 std::optional<Electrodomestico> RepositorioElectrodomesticos::buscarPorId(int id) const {
